@@ -42,7 +42,7 @@ export const DATOS_PERSONALES = {
 
   // Redes sociales profesionales
   redesSociales: {
-    linkedin: 'https://www.linkedin.com/in/elvis-velasquez-28b9a3251/',
+    linkedin: 'https://www.linkedin.com/in/elvisvelasquez-dev',
     github: 'https://github.com/ElvisVE98'
   },
 
