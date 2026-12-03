@@ -35,7 +35,7 @@ export const PROYECTOS: Proyecto[] = [
       }
     ],
     etiquetas: ['Python', 'Django', 'PostgreSQL', 'Business Intelligence', 'Scrum', 'Gemini AI'],
-    enlaceDemo: 'https://clickbot.store/'
+    enlaceDemo: 'https://clickbot-demo.netlify.app/'
   },
 
 
@@ -153,16 +153,7 @@ export const PROYECTOS: Proyecto[] = [
     etiquetas: ['TypeScript', 'Vite', 'Chart.js', 'REST API', 'Netlify'],
     enlaceDemo: 'https://conversor-cl.netlify.app/'
   },
-  {
-    id: 'blackjack',
-    titulo: 'BlackJack — Juego de Cartas',
-    categoria: 'frontend',
-    rutaImagen: '/img/projects/blackjack.png',
-    descripcion:
-      'Juego de BlackJack interactivo construido con JavaScript puro aplicando el patrón módulo (IIFE) para encapsulación del estado. Lógica completa de turnos, cálculo de puntos y condiciones de victoria sin dependencias de frameworks.',
-    etiquetas: ['JavaScript', 'Patrón Módulo', 'IIFE', 'Bootstrap 4'],
-    enlaceDemo: 'https://blackjack-gamecard.netlify.app'
-  },
+
   {
     id: 'evenprod',
     titulo: 'EvenProd — Landing Page de Eventos',
