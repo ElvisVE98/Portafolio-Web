@@ -7,9 +7,17 @@ import { DATOS_PERSONALES } from '../../data/personal.data';
  * ============================================================================
  * ARCHIVO: src/components/layout/Footer.tsx
  * PROPÓSITO: Pie de página que se fusiona con la sección de contacto en púrpura.
+ *
+ * MAPA VISUAL (última franja de la página):
+ *   - Izquierda: "Diseñado & Desarrollado por ..." + tecnologías y año
+ *   - Derecha: íconos de LinkedIn, GitHub, correo y botón ↑ "Volver arriba"
+ *   En celular todo queda centrado y en columna.
+ *
+ * ¿DÓNDE SE EDITA? Nombre, correo y links → src/data/personal.data.ts
  * ============================================================================
  */
 export const Footer: React.FC = () => {
+  // Año actual calculado automáticamente (no hay que cambiarlo cada año)
   const anioActual = new Date().getFullYear();
 
   // Función para subir suavemente al inicio de la página
@@ -33,6 +41,7 @@ export const Footer: React.FC = () => {
 
         {/* Enlaces a redes sociales y botón para volver arriba */}
         <div className="flex items-center gap-3">
+          {/* Ícono LinkedIn */}
           <a
             href={DATOS_PERSONALES.redesSociales.linkedin}
             target="_blank"
@@ -43,6 +52,7 @@ export const Footer: React.FC = () => {
             <LinkedinIcon className="w-4 h-4" />
           </a>
 
+          {/* Ícono GitHub */}
           <a
             href={DATOS_PERSONALES.redesSociales.github}
             target="_blank"
@@ -53,6 +63,7 @@ export const Footer: React.FC = () => {
             <GithubIcon className="w-4 h-4" />
           </a>
 
+          {/* Ícono de correo (mailto: abre el programa de correo del visitante) */}
           <a
             href={`mailto:${DATOS_PERSONALES.correo}`}
             className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-purple-400 hover:border-purple-500/40 transition-all"
@@ -61,6 +72,7 @@ export const Footer: React.FC = () => {
             <Mail className="w-4 h-4" />
           </a>
 
+          {/* Botón morado ↑ "Volver arriba" (ejecuta la función irArriba) */}
           <button
             onClick={irArriba}
             className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 hover:border-purple-400 hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all ml-2"

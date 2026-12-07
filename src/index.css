@@ -70,13 +70,13 @@ body {
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 32s linear infinite;
+  animation: marquee-left 25s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 32s linear infinite;
+  animation: marquee-right 25s linear infinite;
 }
 
 /* Pausar la animación cuando el usuario pasa el mouse por encima */
@@ -108,3 +108,41 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
 }
+
+
+/* ==========================================================================
+   Animación Linternas en Cards
+   ========================================================================== */
+
+   .interactive-card {
+    position: relative; /* Referencia para que ::before cubra solo esta card */
+    overflow: hidden;   /* Recorta el brillo respetando el border-radius */
+  }
+  
+  .interactive-card::before {
+    content: '';
+    pointer-events: none; /* CRÍTICO: deja pasar los clics a botones y enlaces */
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 280ms ease;
+  
+    /* Foco circular de 460px centrado en la posición del cursor */
+    background: radial-gradient(
+      460px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+      rgba(168, 85, 247, 0.25),
+      transparent 65%
+    );
+  }
+  
+  .interactive-card:hover::before {
+    opacity: 1;
+  }
+  
+  /* Accesibilidad: sin transición si el usuario prefiere menos movimiento */
+  @media (prefers-reduced-motion: reduce) {
+    .interactive-card::before {
+      transition: none;
+    }
+  }

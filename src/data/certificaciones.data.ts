@@ -8,6 +8,8 @@
 import { ItemCertificacion } from '../types/certificaciones.types';
 
 export const CERTIFICACIONES: ItemCertificacion[] = [
+
+// Titulo Profesional
   {
     id: 'duoc-degree',
     nombre: 'Ingeniero en Informática',
@@ -22,6 +24,24 @@ export const CERTIFICACIONES: ItemCertificacion[] = [
     textoEnlace: 'Ver Certificado (PDF)',
     esEnlaceExterno: true
   },
+
+
+// Curso Claude
+  {
+    id: 'udemy-ClaudeCode',
+    nombre: 'Claude Code: Guía completa para desarrolladores de software',
+    institucion: 'UDEMY',
+    colorInstitucion: 'emerald',
+    fecha: 'Nov. 2026',
+    descripcion:
+      'Desarrollo asistido por IA con Claude Code: Spec Driven Design, skills y comandos personalizados, subagentes, hooks y servidores MCP como Playwright, trabajo en paralelo con Git Worktrees y despliegue a producción con Supabase.',
+    habilidades: ['Claude Code', 'Spec Driven Design (SSD)', 'Agentes IA', 'MCP', 'Hooks', 'Git Worktrees'],
+    enlaceUrl: 'https://www.udemy.com/certificate/UC-4b70e182-9c59-4ea4-8c18-9b374e3c4ae3/',
+    textoEnlace: 'Validar Credencial',
+    esEnlaceExterno: true
+  },
+
+// Curso Typescript
   {
     id: 'udemy-typescript',
     nombre: 'TypeScript: Tu completa guía y manual de mano',
@@ -35,6 +55,8 @@ export const CERTIFICACIONES: ItemCertificacion[] = [
     textoEnlace: 'Validar Credencial',
     esEnlaceExterno: true
   },
+
+// Curso Javascript
   {
     id: 'udemy-javascript',
     nombre: 'JavaScript Moderno: Guía para dominar el lenguaje',
@@ -48,6 +70,8 @@ export const CERTIFICACIONES: ItemCertificacion[] = [
     textoEnlace: 'Validar Credencial',
     esEnlaceExterno: true
   },
+
+  // Curso NodeJS
   {
     id: 'udemy-nodejs',
     nombre: 'Node.js: De Cero a Experto',
@@ -61,6 +85,8 @@ export const CERTIFICACIONES: ItemCertificacion[] = [
     textoEnlace: 'Validar Credencial',
     esEnlaceExterno: true
   },
+
+  // Curso Python
   {
     id: 'cisco-python',
     nombre: 'PCAP: Programming Essentials in Python',
@@ -71,6 +97,8 @@ export const CERTIFICACIONES: ItemCertificacion[] = [
       'Certificación oficial en fundamentos y programación esencial con Python, estructuras de datos y programación orientada a objetos.',
     habilidades: ['Python Core', 'OOP', 'Data Structures']
   },
+
+  // Certificacion TOEIC
   {
     id: 'ets-toeic',
     nombre: 'TOEIC — Inglés Profesional',

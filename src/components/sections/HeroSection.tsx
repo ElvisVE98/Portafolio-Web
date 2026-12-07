@@ -7,10 +7,30 @@ import profilePhoto from '../../assets/images/FOTO_RETRATO2.jpeg';
  * ============================================================================
  * ARCHIVO: src/components/sections/HeroSection.tsx
  * PROPÓSITO: Sección principal de bienvenida a pantalla completa.
+ *
+ * MAPA VISUAL (lo primero que se ve al abrir el sitio):
+ *   - Fondo: imagen public/hero.jpg + capa oscura encima para que se lea el texto
+ *   - COLUMNA IZQUIERDA (en PC ocupa 7 de 12 columnas):
+ *       1. Punto parpadeante + texto de disponibilidad
+ *       2. Título grande (2 líneas, la segunda en morado)
+ *       3. Párrafo "Hola, soy ..."
+ *       4. Tres mini-cards: Ubicación / Título / Enfoque
+ *       5. Botones "Ver Proyectos" (blanco) y "Contáctame" (oscuro)
+ *   - COLUMNA DERECHA (5 de 12 columnas): foto de perfil con marco,
+ *     esquinas decorativas y etiqueta flotante con tu nombre
+ *   - Abajo al centro: "Explorar" con flecha que rebota
+ *   En celular las dos columnas quedan una debajo de la otra.
+ *
+ * ¿DÓNDE SE EDITA EL CONTENIDO?
+ *   - Nombre, títulos, ubicación, disponibilidad → src/data/personal.data.ts
+ *   - Foto de perfil → src/assets/images/FOTO_RETRATO2.jpeg
+ *   - Párrafo de biografía y textos de las mini-cards → directamente en este archivo
  * ============================================================================
  */
 export const HeroSection: React.FC = () => {
   return (
+    // id="hero" es el ancla del link "Inicio" y del logo del Navbar.
+    // min-h-screen = ocupa como mínimo toda la altura de la pantalla
     <section
       id="hero"
       className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 overflow-hidden bg-cover bg-center"
@@ -19,7 +39,9 @@ export const HeroSection: React.FC = () => {
       {/* Capa Overlay: Oscurece la foto con degradado para legibilidad perfecta */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/40 z-0 pointer-events-none" />
 
+      {/* Contenedor centrado. relative z-10 lo pone POR ENCIMA de la capa oscura */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto relative z-10">
+        {/* Grilla de 2 columnas: 1 columna en celular, 12 columnas virtuales desde lg (PC) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* =================================================================
@@ -29,6 +51,7 @@ export const HeroSection: React.FC = () => {
             
             {/* Texto de disponibilidad con degradado llamativo */}
             <div className="flex items-center gap-2.5">
+              {/* Punto verde con onda morada (animate-ping = efecto de radar) */}
               <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-600" />
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
@@ -52,8 +75,9 @@ export const HeroSection: React.FC = () => {
               Hola, soy <strong className="font-semibold text-white">{DATOS_PERSONALES.nombre}</strong>. Ingeniero en Informática egresado de <strong className="font-semibold text-white">Duoc UC</strong>, enfocado en desarrollo Full Stack y tecnologías web modernas. Construyo aplicaciones rápidas, escalables y orientadas a resolver problemas reales de negocio.
             </p>
 
-            {/* Micro-tarjetas de datos rápidos */}
+            {/* Micro-tarjetas de datos rápidos (3 en fila desde sm:, una debajo de otra en celular) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {/* Mini-card 1: Ubicación */}
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
                 <MapPin className="w-4 h-4 text-purple-400 shrink-0" />
                 <div>
@@ -62,6 +86,7 @@ export const HeroSection: React.FC = () => {
                 </div>
               </div>
 
+              {/* Mini-card 2: Título profesional */}
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
                 <GraduationCap className="w-4 h-4 text-purple-400 shrink-0" />
                 <div>
@@ -70,6 +95,7 @@ export const HeroSection: React.FC = () => {
                 </div>
               </div>
 
+              {/* Mini-card 3: Enfoque */}
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
                 <Code2 className="w-4 h-4 text-purple-400 shrink-0" />
                 <div>
@@ -81,6 +107,7 @@ export const HeroSection: React.FC = () => {
 
             {/* Botones de Acción */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* Botón blanco: salta a la sección de Proyectos (#projects) */}
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-800 hover:shadow-[0_0_20px_rgba(168,85,247,1.9)] hover:text-white text-zinc-950 font-bold text-xs sm:text-sm font-mono shadow-lg transition-all"
@@ -89,6 +116,7 @@ export const HeroSection: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </a>
 
+              {/* Botón oscuro: salta a la sección de Contacto (#contact) */}
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-purple-500/40 text-zinc-300 hover:text-white font-semibold text-xs sm:text-sm font-mono transition-all"
@@ -118,7 +146,7 @@ export const HeroSection: React.FC = () => {
                   className="w-72 h-80 sm:w-80 sm:h-96 object-cover rounded-xl"
                 />
 
-                {/* Etiqueta flotante inferior */}
+                {/* Etiqueta flotante inferior (sobre la foto): nombre + "Software Developer" + punto verde */}
                 <div className="absolute bottom-5 left-5 right-5 p-3 rounded-xl bg-[#09090b]/90 backdrop-blur-md border border-zinc-800 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-bold text-white leading-none">{DATOS_PERSONALES.nombre}</p>
@@ -134,7 +162,8 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Indicador de scroll inferior animado */}
+      {/* Indicador de scroll inferior animado: "Explorar" + flecha que rebota (animate-bounce).
+          Al hacer clic salta a la cinta de tecnologías (#tech-stack) */}
       <div className="w-full flex justify-center pt-8 relative z-10">
         <a
           href="#tech-stack"

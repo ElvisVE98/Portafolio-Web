@@ -8,10 +8,24 @@ import { SectionTitle } from '../ui/SectionTitle';
  * ============================================================================
  * ARCHIVO: src/components/sections/ProjectsSection.tsx
  * PROPÓSITO: Grilla de proyectos con filtro interactivo por categoría e imágenes.
+ *
+ * MAPA VISUAL (de arriba hacia abajo en pantalla):
+ *   1. Título "Proyectos Destacados"  → <SectionTitle>
+ *   2. CARD GRANDE del proyecto estrella (el que tiene esDestacado: true):
+ *        insignia, botón "Ver Proyecto en Vivo", título, descripción,
+ *        3 columnas de detalle técnico y etiquetas (#tag)
+ *   3. Barra de filtros: "Explorar por Categoría" + botones (Todos, Full Stack...)
+ *   4. GRILLA de proyectos (1 / 2 / 3 columnas). Una CARD por proyecto con:
+ *        captura de pantalla, botón flotante al demo, categoría, título,
+ *        descripción y etiquetas al pie
+ *
+ * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/proyectos.data.ts
+ * Capturas de pantalla → public/img/projects/*.png
  * ============================================================================
  */
 export const ProjectsSection: React.FC = () => {
-  // Estado para la categoría de filtro seleccionada
+  // Estado para la categoría de filtro seleccionada (empieza en 'todos').
+  // Al hacer clic en un botón del filtro se llama a setCategoriaActiva y la grilla se redibuja.
   const [categoriaActiva, setCategoriaActiva] = useState<CategoriaProyecto>('todos');
 
   // Buscamos el proyecto estrella principal
@@ -23,7 +37,9 @@ export const ProjectsSection: React.FC = () => {
     return proyecto.categoria === categoriaActiva;
   });
 
-  // Lista de botones de categorías
+  // Lista de botones de categorías.
+  // clave    = valor interno que se compara con proyecto.categoria
+  // etiqueta = texto que se ve en el botón
   const categorias: { clave: CategoriaProyecto; etiqueta: string }[] = [
     { clave: 'todos', etiqueta: 'Todos los Proyectos' },
     { clave: 'fullstack', etiqueta: 'Full Stack' },
@@ -32,8 +48,10 @@ export const ProjectsSection: React.FC = () => {
   ];
 
   return (
+    // id="projects" es el ancla del link "Proyectos" del Navbar y del botón "Ver Proyectos" del Hero
     <section id="projects" className="py-24 bg-gradient-to-b from-[#140d22] via-[#1b1030] to-[#140d22] relative">
-      
+
+      {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-6xl) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Encabezado de la sección */}
@@ -46,11 +64,16 @@ export const ProjectsSection: React.FC = () => {
         {/* ==================================================================
             PROYECTO ESTRELLA (Clickbot Platform Showcase)
            ================================================================== */}
+        {/* Solo se dibuja si algún proyecto tiene esDestacado: true */}
         {proyectoEstrella && (
+          // Envoltorio: solo agrega margen inferior (mb-14) para separarla del filtro
           <div className="mb-14">
+            {/* LA CARD del proyecto estrella */}
             <div className="relative rounded-2xl p-6 sm:p-8 bg-[#121215] border border-purple-500/30 shadow-2xl backdrop-blur-xl group">
               
-              {/* Encabezado del proyecto estrella */}
+              {/* Encabezado del proyecto estrella: insignia morada a la izquierda,
+                  botón "Ver Proyecto en Vivo" a la derecha (solo si tiene enlaceDemo).
+                  "a || b" = usa insigniaDestacado y, si está vacío, el texto 'PROYECTO ESTRELLA' */}
               <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-bold bg-purple-500/10 text-purple-300 border border-purple-500/30">
                   {proyectoEstrella.insigniaDestacado || 'PROYECTO ESTRELLA'}
@@ -78,7 +101,9 @@ export const ProjectsSection: React.FC = () => {
                 {proyectoEstrella.descripcion}
               </p>
 
-              {/* Columnas de desglose técnico */}
+              {/* Columnas de desglose técnico (caja oscura con 3 columnas).
+                  Primer .map = una columna por cada elemento de columnasDetalle;
+                  segundo .map = un punto "•" por cada elemento dentro de la columna */}
               {proyectoEstrella.columnasDetalle && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-xl bg-[#09090b] border border-zinc-800 mb-6">
                   {proyectoEstrella.columnasDetalle.map((col, idx) => (
@@ -118,6 +143,7 @@ export const ProjectsSection: React.FC = () => {
             FILTRO INTERACTIVO DE CATEGORÍAS
            ================================================================== */}
         <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
+          {/* Lado izquierdo: ícono + texto "Explorar por Categoría:" */}
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-purple-400" />
             <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">
@@ -125,6 +151,8 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
+          {/* Lado derecho: un botón por cada categoría.
+              El botón activo se pinta blanco con brillo; los demás, oscuros */}
           <div className="flex flex-wrap gap-2">
             {categorias.map((cat) => (
               <button
@@ -145,16 +173,23 @@ export const ProjectsSection: React.FC = () => {
         {/* ==================================================================
             GRILLA DE TARJETAS DE PROYECTOS
            ================================================================== */}
+        {/* Contenedor de la grilla: 1 columna en celular, 2 en tablet (md), 3 en PC (lg) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* .filter extra: con el filtro en 'todos' se oculta el proyecto estrella,
+              porque ya aparece arriba en su card grande (así no sale repetido).
+              Luego .map dibuja una card por cada proyecto que quede */}
           {proyectosFiltrados
             .filter((p) => !p.esDestacado || categoriaActiva !== 'todos')
             .map((proyecto) => (
+              // LA CARD de cada proyecto ("group" permite que los hijos reaccionen al hover de la card)
               <div
                 key={proyecto.id}
                 className="group rounded-2xl bg-[#121215]/90 border border-zinc-800 hover:border-purple-500/40 shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  {/* Espacio para la vista previa / captura de pantalla */}
+                  {/* Espacio para la vista previa / captura de pantalla (proporción 16:9).
+                      Al pasar el mouse, la imagen hace zoom (group-hover:scale-105).
+                      onError: si la imagen no carga, la oculta y muestra el placeholder */}
                   <div className="relative aspect-video w-full bg-zinc-950 border-b border-zinc-800/80 overflow-hidden flex items-center justify-center">
                     {proyecto.rutaImagen ? (
                       <img
@@ -175,7 +210,7 @@ export const ProjectsSection: React.FC = () => {
                       <span className="text-[10px] font-mono text-zinc-600 uppercase">Vista previa</span>
                     </div>
 
-                    {/* Botón flotante directo al demo */}
+                    {/* Botón flotante directo al demo (esquina superior derecha de la imagen) */}
                     {proyecto.enlaceDemo && (
                       <a
                         href={proyecto.enlaceDemo}
@@ -189,8 +224,10 @@ export const ProjectsSection: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Contenido de la tarjeta */}
+                  {/* Contenido de la tarjeta: categoría, título y descripción */}
                   <div className="p-6">
+                    {/* Categoría: traduce el valor interno a texto legible
+                        ('fullstack' → 'Full Stack', 'frontend' → 'Frontend', otro → 'Backend & Datos') */}
                     <div className="flex items-center gap-2 mb-2 text-zinc-400">
                       <FolderGit2 className="w-4 h-4 text-purple-400" />
                       <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
