@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, FileDown } from 'lucide-react';
 import { DATOS_PERSONALES } from '../../data/personal.data';
-import logo from '../../assets/images/logo.png'
+import logo from '../../assets/images/logo.webp'; // generado por npm run optimizar-imagenes
 
 /**
  * ============================================================================
@@ -18,7 +18,8 @@ import logo from '../../assets/images/logo.png'
  *   - Links del menú → arreglo enlacesNavegacion (más abajo en este archivo).
  *     Cada "ruta" (#hero, #experience...) debe coincidir con el id de una <section>
  *   - Archivo del CV → DATOS_PERSONALES.rutaCv en src/data/personal.data.ts
- *   - Logo → src/assets/images/logo.png
+ *   - Logo → original en recursos-originales/logo.png → npm run optimizar-imagenes
+ *     (genera src/assets/images/logo.webp, que es el que se importa aquí)
  *   - Colores → tokens del @theme en src/index.css (bg-fondo, text-texto-suave,
  *     text-acento-suave...). Aquí NO se escriben colores a mano.
  *     El apellido usa un degradado de firma con tokens (acento-suave → acento).
@@ -72,10 +73,13 @@ export const Navbar: React.FC = () => {
           className="flex items-center gap-2.5 group text-texto font-bold text-base tracking-tight transition-colors">
 
           {/*LOGO*/}
+          {/* alt="" = imagen DECORATIVA: el enlace ya dice "Elvis Velásquez" en texto,
+              así el lector de pantalla no repite el nombre dos veces.
+              motion-safe: = el zoom solo ocurre si la persona no pidió "menos movimiento" */}
           <img
           src={logo}
-          alt='Logo Elvis Velasquez'
-          className="w-8 h-8 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105">
+          alt=""
+          className="w-8 h-8 object-contain rounded-lg transition-transform duration-300 motion-safe:group-hover:scale-105">
           </img>
            
           {/*NOMBRE*/}
@@ -93,7 +97,8 @@ export const Navbar: React.FC = () => {
 
         {/* Enlaces para pantalla de computador.
             "hidden md:flex" = oculto en celular, visible desde md (tablet/PC) */}
-        <nav className="hidden md:flex items-center gap-7">
+        {/* aria-label: nombre del menú para lectores de pantalla ("navegación principal") */}
+        <nav aria-label="Principal" className="hidden md:flex items-center gap-7">
           {enlacesNavegacion.map((enlace) => (
             <a
               key={enlace.nombre}
@@ -111,7 +116,7 @@ export const Navbar: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             download="CV - Evelasquez.pdf"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-texto hover:bg-superficie-alta hover:shadow-brillo hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-texto hover:bg-superficie-alta hover:shadow-brillo motion-safe:hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all"
           >
             <FileDown className="w-3.5 h-3.5" />
             <span>Descargar CV</span>
@@ -119,12 +124,19 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Botón hamburguesa para celulares ("md:hidden" = se oculta desde md).
-            Al hacer clic invierte estaAbierto; muestra ✕ si está abierto y ☰ si está cerrado */}
+            Al hacer clic invierte estaAbierto; muestra ✕ si está abierto y ☰ si está cerrado.
+            Accesibilidad:
+              - aria-expanded: le dice al lector de pantalla si el menú está abierto o cerrado
+              - aria-controls: indica QUÉ elemento abre (el menú con id="menu-movil")
+              - aria-label cambia según el estado ("Abrir" / "Cerrar")
+              - Sin focus:outline-none: el foco se ve con el estilo común de index.css (bloque 6) */}
         <div className="md:hidden">
           <button
             onClick={() => setEstaAbierto(!estaAbierto)}
-            className="p-2 rounded-lg bg-superficie-alta border border-borde text-texto-suave hover:text-texto focus:outline-none"
-            aria-label="Abrir menú de navegación"
+            className="p-2 rounded-lg bg-superficie-alta border border-borde text-texto-suave hover:text-texto"
+            aria-label={estaAbierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-expanded={estaAbierto}
+            aria-controls="menu-movil"
           >
             {estaAbierto ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -134,7 +146,7 @@ export const Navbar: React.FC = () => {
       {/* Menú desplegable en celulares (solo existe mientras estaAbierto es true).
           Cada link cierra el menú al hacer clic (onClick → setEstaAbierto(false)) */}
       {estaAbierto && (
-        <div className="md:hidden bg-fondo/98 backdrop-blur-2xl border-b border-borde px-6 py-6 space-y-3 shadow-2xl">
+        <nav id="menu-movil" aria-label="Menú móvil" className="md:hidden bg-fondo/98 backdrop-blur-2xl border-b border-borde px-6 py-6 space-y-3 shadow-2xl">
           {enlacesNavegacion.map((enlace) => (
             <a
               key={enlace.nombre}
@@ -159,7 +171,7 @@ export const Navbar: React.FC = () => {
               <span>Descargar CV</span>
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

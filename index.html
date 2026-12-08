@@ -4,22 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- SEO: Información general y para motores de búsqueda -->
-  <title>Elvis Velásquez | Software Developer & Full Stack</title>
-  <meta name="description" content="Portafolio profesional de Elvis Velásquez, Ingeniero en Informática enfocado en desarrollo web moderno, frontend, backend, SQL y automatización.">
-  <meta name="keywords" content="Elvis Velásquez, Software Developer, Frontend, React, TypeScript, Tailwind CSS, Node.js, SQL, Chile">
-  <meta name="author" content="Elvis Velasquez">
+  <!-- ==========================================================================
+       SEO Y VISTA PREVIA AL COMPARTIR (ROADMAP Fase 2.2)
+       Detalle: spec/fase-2-calidad-profesional.md
+       Si cambia el dominio, actualizar TODAS las URL https://elvisvelasquez.netlify.app
+       de este bloque y de public/robots.txt y public/sitemap.xml
+       ========================================================================== -->
 
-  <!-- Open Graph para compartir en redes sociales -->
+  <!-- Google: título de la pestaña / del resultado de búsqueda y su descripción (~155 caracteres) -->
+  <title>Elvis Velásquez | Software Developer Full Stack</title>
+  <meta name="description" content="Portafolio de Elvis Velásquez, Ingeniero en Informática y Software Developer Full Stack en Santiago, Chile. Proyectos con React, TypeScript, Node.js y SQL.">
+  <meta name="author" content="Elvis Velásquez">
+
+  <!-- URL oficial de la página (evita que Google la cuente dos veces, con y sin "/") -->
+  <link rel="canonical" href="https://elvisvelasquez.netlify.app/">
+
+  <!-- Color de la barra del navegador en el celular (= token fondo) -->
+  <meta name="theme-color" content="#0E0C14">
+
+  <!-- Open Graph: lo que leen LinkedIn, WhatsApp, Facebook, Slack... al pegar el link.
+       ⚠️ og:image y og:url deben ser URL COMPLETAS (con https://): las redes no entienden "/og-image.jpg" -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Elvis Velásquez | Software Developer">
-  <meta property="og:description" content="Desarrollo de soluciones web modernas, código limpio y escalable.">
-  <meta property="og:image" content="/img/FOTO_RETRATO.jpeg">
+  <meta property="og:site_name" content="Elvis Velásquez — Portafolio">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:url" content="https://elvisvelasquez.netlify.app/">
+  <meta property="og:title" content="Elvis Velásquez | Software Developer Full Stack">
+  <meta property="og:description" content="Ingeniero en Informática. Construyo aplicaciones web que resuelven problemas reales con React, TypeScript, Node.js y SQL.">
+  <!-- Imagen generada con: npm run generar-imagen-compartir (diseño en recursos-originales/imagen-compartir.html) -->
+  <meta property="og:image" content="https://elvisvelasquez.netlify.app/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elvis Velásquez, Software Developer Full Stack">
+
+  <!-- X / Twitter (LinkedIn también las lee): "summary_large_image" = vista previa con imagen grande -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elvis Velásquez | Software Developer Full Stack">
+  <meta name="twitter:description" content="Ingeniero en Informática. Construyo aplicaciones web que resuelven problemas reales con React, TypeScript, Node.js y SQL.">
+  <meta name="twitter:image" content="https://elvisvelasquez.netlify.app/og-image.jpg">
 
   <!-- Fuentes de Google: Bricolage Grotesque para títulos (font-titulo), Outfit para el texto y JetBrains Mono para código/detalles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Carga SIN BLOQUEAR (Fase 2.4): rel="preload" descarga el CSS de las fuentes en paralelo y,
+       cuando llega (onload), lo activa como hoja de estilos. Así el navegador pinta la página
+       al tiro con la fuente de respaldo y cambia a la fuente final apenas llega (display=swap).
+       <noscript> = plan B para navegadores con JavaScript desactivado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"></noscript>
 
   <!-- Ícono de la pestaña (el archivo es PNG, por eso type="image/png") -->
   <link rel="icon" type="image/png" href="/favicon.png" />

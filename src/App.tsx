@@ -16,6 +16,17 @@ export const App: React.FC = () => {
     // Envoltorio de todo el sitio. Los colores de fondo, texto y selección
     // ya vienen del <body> (index.css + index.html), así que aquí solo va el layout.
     <div className="min-h-screen flex flex-col justify-between">
+      {/* ENLACE "SALTAR AL CONTENIDO" (accesibilidad, Fase 2.3).
+          Es lo PRIMERO que encuentra quien navega con Tab: le permite saltarse el menú.
+          sr-only = invisible en pantalla (pero el lector de pantalla lo lee).
+          focus:not-sr-only = aparece arriba a la izquierda cuando recibe el foco con Tab */}
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-lima focus:text-tinta focus:font-mono focus:text-sm focus:font-bold"
+      >
+        Saltar al contenido
+      </a>
+
       {/* Barra de navegación superior */}
       <Navbar />
 

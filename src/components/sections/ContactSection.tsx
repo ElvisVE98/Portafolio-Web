@@ -92,7 +92,7 @@ export const ContactSection: React.FC = () => {
             {/* Botón Principal: Abre el cliente de correo */}
             <a
               href={`mailto:${DATOS_PERSONALES.correo}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-acento hover:brightness-110 text-texto font-bold text-xs sm:text-sm font-mono shadow-lg hover:shadow-brillo hover:-translate-y-0.5 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-acento hover:brightness-110 text-texto font-bold text-xs sm:text-sm font-mono shadow-lg hover:shadow-brillo motion-safe:hover:-translate-y-0.5 transition-all"
             >
               <Send className="w-4 h-4" />
               <span>{DATOS_PERSONALES.correo}</span>

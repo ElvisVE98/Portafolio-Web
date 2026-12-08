@@ -15,7 +15,8 @@ import { ContactSection } from '../components/sections/ContactSection';
  */
 export const HomePage: React.FC = () => {
   return (
-    <main className="min-h-screen">
+    // id="contenido": destino del enlace "Saltar al contenido" de App.tsx
+    <main id="contenido" className="min-h-screen">
       {/* Sección 1: Bienvenida, biografía y presentación */}
       <HeroSection />
 

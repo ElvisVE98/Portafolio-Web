@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  ARCHIVO: recursos-originales/imagen-compartir.html
+  PROPÓSITO: Diseño de la IMAGEN QUE APARECE AL COMPARTIR el link del portafolio
+             (LinkedIn, WhatsApp, Slack...). Es una "página" de 1200 × 630 px,
+             el tamaño estándar de Open Graph (og:image).
+             (ROADMAP Fase 2.2 · detalle en spec/fase-2-calidad-profesional.md)
+
+  CÓMO SE USA:
+    - Para VER el diseño: abre este archivo con doble clic en el navegador.
+    - Para GENERAR la imagen: npm run generar-imagen-compartir
+      → Chrome abre este archivo, le saca una "foto" y la guarda en public/og-image.jpg
+
+  ¿DÓNDE SE EDITA?
+    - Textos → directamente aquí abajo (nombre, cargo, frase, link)
+    - Colores → los mismos valores de los tokens de src/index.css (copiados aquí
+      porque este archivo NO pasa por Tailwind: es HTML + CSS puro)
+  ============================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Las mismas fuentes del sitio -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500&display=block" rel="stylesheet">
+  <style>
+    /* Colores = tokens de la paleta B (src/index.css) */
+    :root {
+      --fondo: #0E0C14;
+      --superficie: #1A1625;
+      --borde: #2A2438;
+      --texto: #F4F2FA;
+      --texto-suave: #C9C4D9;
+      --texto-tenue: #8D879E;
+      --acento: #6D4AFF;
+      --acento-suave: #9B85FF;
+      --lima: #C8F560;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* El "lienzo": exactamente 1200 × 630 */
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: var(--fondo);
+      font-family: 'Outfit', sans-serif;
+      color: var(--texto);
+      position: relative;
+    }
+
+    /* Halo violeta suave detrás de la foto (mismo color de marca, muy difuminado) */
+    .halo {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      right: -60px;
+      top: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--acento) 35%, transparent), transparent 70%);
+    }
+
+    /* Franja inferior (como las franjas del sitio) con el link */
+    .franja {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 72px;
+      background: color-mix(in srgb, var(--superficie) 70%, transparent);
+      border-top: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      color: var(--texto-tenue);
+    }
+    .franja .link { color: var(--texto-suave); }
+
+    /* Columna de textos (izquierda) */
+    .textos {
+      position: absolute;
+      left: 80px;
+      top: 92px;
+      width: 640px;
+    }
+
+    /* "● Disponible para nuevos retos" con el degradado de firma lima → violeta */
+    .disponible {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+    .punto { width: 16px; height: 16px; border-radius: 50%; background: var(--lima); }
+    .degradado {
+      background: linear-gradient(to right, var(--lima), var(--acento-suave));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Nombre: fuente de títulos (Bricolage Grotesque), apellido en violeta */
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 84px;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    h1 span { color: var(--acento-suave); }
+
+    .cargo {
+      margin-top: 22px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: var(--texto);
+    }
+
+    .frase {
+      margin-top: 18px;
+      font-size: 26px;
+      line-height: 1.4;
+      color: var(--texto-suave);
+    }
+
+    /* Foto (derecha) con marco como en el Hero */
+    .foto {
+      position: absolute;
+      right: 90px;
+      top: 70px;
+      width: 330px;
+      height: 400px;
+      padding: 10px;
+      border-radius: 28px;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+    }
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+    /* Esquinas decorativas violetas (las mismas del Hero) */
+    .esquina { position: absolute; width: 30px; height: 30px; border-color: var(--acento-suave); border-style: solid; }
+    .esquina.arriba { top: -12px; left: -12px; border-width: 3px 0 0 3px; }
+    .esquina.abajo { bottom: -12px; right: -12px; border-width: 0 3px 3px 0; }
+  </style>
+</head>
+<body>
+  <div class="halo"></div>
+
+  <!-- Textos (izquierda) -->
+  <div class="textos">
+    <div class="disponible">
+      <span class="punto"></span>
+      <span class="degradado">Disponible para nuevos retos</span>
+    </div>
+    <h1>Elvis<br><span>Velásquez</span></h1>
+    <p class="cargo">Software Developer · Full Stack</p>
+    <p class="frase">Ingeniero en Informática. Construyo aplicaciones web que resuelven problemas reales.</p>
+  </div>
+
+  <!-- Foto (derecha). Usa el original que está en esta misma carpeta -->
+  <div class="foto">
+    <span class="esquina arriba"></span>
+    <span class="esquina abajo"></span>
+    <img src="foto-retrato.jpeg" alt="">
+  </div>
+
+  <!-- Franja inferior con el link -->
+  <div class="franja">
+    <span class="link">elvisvelasquez.netlify.app</span>
+    <span>React · TypeScript · Node.js · SQL</span>
+  </div>
+</body>
+</html>

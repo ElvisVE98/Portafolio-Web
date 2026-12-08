@@ -14,7 +14,7 @@ Sirve para retomar el portafolio después de semanas o meses (o para que otra pe
 |---|---|---|
 | 0 — Ordenar la casa | [fase-0-ordenar-la-casa.md](fase-0-ordenar-la-casa.md) | ✅ Terminada |
 | 1 — Identidad visual propia | [fase-1-identidad-visual.md](fase-1-identidad-visual.md) | ✅ Terminada |
-| 2 — Calidad profesional | *(se crea al empezar la fase)* | ⬜ Pendiente |
+| 2 — Calidad profesional | [fase-2-calidad-profesional.md](fase-2-calidad-profesional.md) | ✅ Terminada |
 | 3 — Movimiento | *(se crea al empezar la fase)* | ⬜ Pendiente |
 | 4 — Contenido que convence | *(se crea al empezar la fase)* | ⬜ Pendiente |
 | 5 — Avanzado | *(se crea al empezar la fase)* | ⬜ Pendiente |

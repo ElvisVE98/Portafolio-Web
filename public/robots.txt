@@ -1,0 +1,7 @@
+# robots.txt — instrucciones para los buscadores (Google, Bing...)
+# "Allow: /" = pueden revisar todo el sitio. Sitemap = dónde está la lista de páginas.
+# (ROADMAP Fase 2.2 · si cambia el dominio, actualizar la URL de abajo)
+User-agent: *
+Allow: /
+
+Sitemap: https://elvisvelasquez.netlify.app/sitemap.xml

@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
           {/* Botón morado ↑ "Volver arriba" (ejecuta la función irArriba) */}
           <button
             onClick={irArriba}
-            className="p-2.5 rounded-xl bg-acento/10 border border-acento/30 text-acento-suave hover:bg-acento/20 hover:border-acento-suave hover:shadow-brillo hover:-translate-y-0.5 transition-all ml-2"
+            className="p-2.5 rounded-xl bg-acento/10 border border-acento/30 text-acento-suave hover:bg-acento/20 hover:border-acento-suave hover:shadow-brillo motion-safe:hover:-translate-y-0.5 transition-all ml-2"
             aria-label="Volver arriba"
             title="Volver arriba"
           >

@@ -10,6 +10,7 @@
      3. Cinta infinita (marquee)    → la usa ui/CintaTecnologias.tsx
      4. Barra de desplazamiento     → scrollbar personalizada
      5. Efecto de luz en las cards  → la usa ui/Card.tsx (+ hooks/useCursorGlow.ts)
+     6. Accesibilidad               → foco visible con teclado y "menos movimiento"
 
    ¿Clase propia o de Tailwind? Si la encuentras definida aquí con un punto
    delante (ej: .animate-marquee-left), es propia. Si no, es de Tailwind.
@@ -114,13 +115,21 @@ body {
   display: flex;
   width: max-content;
   animation: marquee-left 25s linear infinite;
+  will-change: transform; /* Fase 2.4: la cinta se mueve en la tarjeta gráfica (ver nota abajo) */
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
   animation: marquee-right 25s linear infinite;
+  will-change: transform;
 }
+
+/* will-change: transform le avisa al navegador que este elemento SOLO se va a
+   desplazar. Así lo pinta una vez en su propia "capa" y la tarjeta gráfica la
+   mueve, sin recalcular las 96 pastillas en cada cuadro. Lighthouse en celular
+   fue más estable con esto (spec/fase-2-calidad-profesional.md, tarea 2.4).
+   Usarlo con cuidado: solo en elementos que de verdad se animan todo el tiempo. */
 
 /* Pausar todas las cintas cuando el mouse está encima del contenedor */
 .marquee-container:hover .animate-marquee-left,
@@ -202,3 +211,40 @@ body {
   }
 }
 
+
+/* ==========================================================================
+   6. ACCESIBILIDAD (ROADMAP Fase 2.3 · detalle en spec/fase-2-calidad-profesional.md)
+   ========================================================================== */
+
+/* --- 6.1 FOCO VISIBLE ---
+   Quien navega con la tecla Tab (sin mouse) necesita VER dónde está parado.
+   :focus-visible = solo se muestra al usar el TECLADO (al hacer clic con el
+   mouse no aparece, así no molesta). Se aplica a TODOS los enlaces y botones.
+   Color: acento-suave (violeta que contrasta sobre el fondo oscuro). */
+:focus-visible {
+  outline: 2px solid var(--color-acento-suave);
+  outline-offset: 3px;              /* un poco separado del borde del botón */
+  border-radius: 6px;
+}
+
+/* --- 6.2 MENOS MOVIMIENTO ---
+   Algunas personas activan en su sistema "reducir movimiento" (por mareos,
+   migrañas o trastornos vestibulares). El navegador lo informa con
+   prefers-reduced-motion: reduce. Aquí se apagan TODAS las animaciones del sitio:
+   la cinta de tecnologías, el punto que late, la flecha que rebota, las
+   transiciones y el scroll suave (scroll-smooth de index.html).
+   Las subidas y zooms al pasar el mouse usan motion-safe: en los componentes
+   (solo se activan si la persona NO pidió reducir el movimiento). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

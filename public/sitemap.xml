@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — lista de páginas del sitio para los buscadores (ROADMAP Fase 2.2).
+     Hoy hay UNA sola página. Cuando existan páginas de proyecto (Fase 5.1), se agregan aquí. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://elvisvelasquez.netlify.app/</loc>
+  </url>
+</urlset>

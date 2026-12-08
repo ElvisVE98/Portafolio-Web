@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, MapPin, GraduationCap, Code2, Send, ChevronDown, type LucideIcon } from 'lucide-react';
 import { DATOS_PERSONALES } from '../../data/personal.data';
 import { DatoRapido } from '../../types/personal.types';
-import profilePhoto from '../../assets/images/FOTO_RETRATO2.jpeg';
+import profilePhoto from '../../assets/images/foto-retrato.webp'; // generado por npm run optimizar-imagenes
 
 // "Diccionario" que traduce la clave de cada mini-card (escrita en los datos)
 // al ícono real de lucide-react. Record<A, B> = un objeto cuyas claves son A
@@ -19,7 +19,7 @@ const ICONOS_DATOS_RAPIDOS: Record<DatoRapido['icono'], LucideIcon> = {
  * PROPÓSITO: Sección principal de bienvenida a pantalla completa.
  *
  * MAPA VISUAL (lo primero que se ve al abrir el sitio):
- *   - Fondo: imagen public/hero.jpg + capa oscura encima para que se lea el texto
+ *   - Fondo: imagen public/hero.webp + capa oscura encima para que se lea el texto
  *   - COLUMNA IZQUIERDA (en PC ocupa 7 de 12 columnas):
  *       1. Punto parpadeante + texto de disponibilidad
  *       2. Título grande (2 líneas, la segunda en morado)
@@ -33,8 +33,8 @@ const ICONOS_DATOS_RAPIDOS: Record<DatoRapido['icono'], LucideIcon> = {
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO?
  *   - Todos los textos (nombre, títulos, biografía, mini-cards...) → src/data/personal.data.ts
- *   - Foto de perfil → src/assets/images/FOTO_RETRATO2.jpeg
- *   - Imagen de fondo → public/hero.jpg
+ *   - Foto de perfil → original en recursos-originales/foto-retrato.jpeg → npm run optimizar-imagenes
+ *   - Imagen de fondo → original en recursos-originales/hero.jpg → npm run optimizar-imagenes
  *   Solo los textos de los botones ("Ver Proyectos", "Contáctame") están aquí.
  *
  * ARCHIVOS CONECTADOS: data/personal.data.ts, types/personal.types.ts
@@ -47,7 +47,7 @@ export const HeroSection: React.FC = () => {
     <section
       id="hero"
       className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 overflow-hidden bg-cover bg-center"
-      style={{ backgroundImage: `url('/hero.jpg')` }}
+      style={{ backgroundImage: `url('/hero.webp')` }}
     >
       {/* Capa Overlay: Oscurece la foto con degradado para legibilidad perfecta */}
       <div className="absolute inset-0 bg-linear-to-r from-fondo/95 via-fondo/80 to-fondo/40 z-0 pointer-events-none" />
@@ -187,8 +187,9 @@ export const HeroSection: React.FC = () => {
         <a
           href="#tech-stack"
           className="inline-flex flex-col items-center gap-1 text-[11px] font-mono text-texto-tenue hover:text-texto transition-colors"
-          aria-label="Ir a la siguiente sección"
         >
+          {/* Sin aria-label: el texto visible "Explorar" ya es su nombre. (Lighthouse 2.4: si el
+              aria-label no contiene el texto visible, quien usa control por voz dice "Explorar" y no funciona) */}
           <span>Explorar</span>
           <ChevronDown className="w-4 h-4 animate-bounce" />
         </a>

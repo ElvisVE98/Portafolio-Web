@@ -92,5 +92,5 @@ src/index.css             → tokens @theme, cinta, scrollbar, efecto .interacti
 ## 6. Pendientes que dejó esta fase
 
 - [x] `claseColor: 'text-amber-400'` en `data/proyectos.data.ts` → resuelto en la Fase 1.2, paso 8 (`text-lima`).
-- [ ] `og:image` de `index.html` apunta a `/img/FOTO_RETRATO.jpeg`, que no existe → **Fase 2.2**.
+- [x] `og:image` de `index.html` apuntaba a una imagen inexistente → resuelto en la Fase 2.2 (`/og-image.jpg`).
 - [x] `SectionTitle` con props en inglés → resuelto en la Fase 1.3 (`textoNormal`, `textoResaltado`, `subtitulo`, `centrado`).

@@ -22,7 +22,8 @@ import { Badge } from '../ui/Badge';
  *        descripción y etiquetas al pie
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/proyectos.data.ts
- * Capturas de pantalla → public/img/projects/*.png
+ * Capturas de pantalla → originales en recursos-originales/proyectos/ → npm run optimizar-imagenes
+ *   (genera public/img/projects/*.webp; la ruta se escribe en proyectos.data.ts)
  *
  * ARCHIVOS CONECTADOS:
  *   - data/proyectos.data.ts   → los proyectos
@@ -99,7 +100,7 @@ export const ProjectsSection: React.FC = () => {
                     href={proyectoEstrella.enlaceDemo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all font-mono"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo motion-safe:hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all font-mono"
                   >
                     <span>Ver Proyecto en Vivo</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -167,6 +168,9 @@ export const ProjectsSection: React.FC = () => {
               <button
                 key={cat.clave}
                 onClick={() => setCategoriaActiva(cat.clave)}
+                // aria-pressed: el lector de pantalla anuncia cuál filtro está activo
+                // (sin esto, solo se distinguía por el color)
+                aria-pressed={categoriaActiva === cat.clave}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all ${
                   categoriaActiva === cat.clave
                     ? 'bg-texto text-tinta font-bold' // activo: el único botón claro (sin brillo permanente)
@@ -200,14 +204,20 @@ export const ProjectsSection: React.FC = () => {
               >
                 <div>
                   {/* Espacio para la vista previa / captura de pantalla (proporción 16:9).
-                      Al pasar el mouse, la imagen hace zoom (group-hover:scale-105).
+                      Al pasar el mouse, la imagen hace zoom (motion-safe:group-hover:scale-105;
+                      motion-safe = solo si la persona no pidió "menos movimiento").
                       onError: si la imagen no carga, la oculta y muestra el placeholder */}
                   <div className="relative aspect-video w-full bg-fondo border-b border-borde overflow-hidden flex items-center justify-center">
                     {proyecto.rutaImagen ? (
                       <img
                         src={proyecto.rutaImagen}
                         alt={`Captura del proyecto ${proyecto.titulo}`}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        // loading="lazy": el navegador NO descarga la imagen hasta que la card
+                        // está por aparecer en pantalla (las de abajo no frenan la carga inicial).
+                        // decoding="async": la decodifica sin bloquear el resto de la página
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top motion-safe:group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
                           const fallback = e.currentTarget.parentElement?.querySelector('.fallback-placeholder');
@@ -230,6 +240,8 @@ export const ProjectsSection: React.FC = () => {
                         rel="noopener noreferrer"
                         className="absolute top-3 right-3 p-2 rounded-lg bg-superficie-alta/90 backdrop-blur-md border border-borde text-texto-suave hover:text-acento-suave shadow-lg transition-all"
                         title="Ver proyecto en vivo"
+                        // aria-label: el botón solo tiene un ícono; esto es lo que lee el lector de pantalla
+                        aria-label={`Ver ${proyecto.titulo} en vivo (se abre en una pestaña nueva)`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>

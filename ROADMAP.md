@@ -60,7 +60,7 @@
 
 > **Pendientes detectados en la Fase 0** (no se tocaron porque son diseño o contenido):
 > - La primera columna del proyecto estrella usa `claseColor: 'text-amber-400'` en `proyectos.data.ts` → revisar en la Fase 1.
-> - `og:image` en `index.html` apunta a `/img/FOTO_RETRATO.jpeg`, que no existe en `public/` → se arregla en la tarea 2.2.
+> - ~~`og:image` apunta a una imagen que no existe~~ → resuelto en la 2.2.
 > - ~~`SectionTitle` todavía tiene sus props en inglés~~ → hecho en la 1.3.
 
 ---
@@ -129,14 +129,19 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 ## ⚡ Fase 2 — Calidad profesional
 
-- [ ] **2.1 Optimizar imágenes** ⭐
-  - Convertir `hero.jpg` y las capturas a `.webp`; `loading="lazy"` en las capturas de proyectos.
-- [ ] **2.2 SEO y vista previa al compartir** ⭐
-  - Título, descripción e imagen Open Graph en `index.html` (cómo se ve tu link en LinkedIn o WhatsApp).
-- [ ] **2.3 Accesibilidad** ⭐⭐
-  - Contraste de colores, foco visible al navegar con teclado, textos `alt` y `aria-label` revisados.
-- [ ] **2.4 Medir con Lighthouse** ⭐
-  - F12 → Lighthouse. Anotar el puntaje antes y después.
+> 📄 **Detalle completo de esta fase:** [`spec/fase-2-calidad-profesional.md`](spec/fase-2-calidad-profesional.md)
+
+- [x] **2.1 Optimizar imágenes** ⭐
+  - **Hecho:** originales movidos a `recursos-originales/` (no se publican) y script `npm run optimizar-imagenes` (con `sharp`) que genera versiones `.webp` al tamaño justo: **5 MB → 212 KB (−96%)**. `loading="lazy"` en las capturas de proyectos.
+  - **Aprendes:** formatos de imagen, `public/` vs `src/assets/` (y qué se publica), scripts de Node propios en `package.json`, carga diferida.
+- [x] **2.2 SEO y vista previa al compartir** ⭐
+  - **Hecho:** imagen de compartir 1200×630 diseñada en HTML (`recursos-originales/imagen-compartir.html`) y generada con `npm run generar-imagen-compartir`; etiquetas Open Graph y Twitter con URL absolutas, `canonical`, `theme-color`, `robots.txt` y `sitemap.xml`.
+  - **Falta (tú, tras publicar):** revisar el link en el Post Inspector de LinkedIn.
+- [x] **2.3 Accesibilidad** ⭐⭐
+  - **Hecho:** auditoría con `axe-core` (0 problemas) + revisión manual: foco visible con teclado, "menos movimiento" respetado (`prefers-reduced-motion` y `motion-safe:`), cinta que el lector de pantalla lee una sola vez, menú ☰ con `aria-expanded`, filtros con `aria-pressed`, enlace "Saltar al contenido".
+  - **Aprendes:** `alt=""` vs. `alt` descriptivo, atributos `aria-*`, `:focus-visible`, `sr-only`, `prefers-reduced-motion`, qué detecta una auditoría automática y qué no.
+- [x] **2.4 Medir con Lighthouse** ⭐
+  - **Hecho:** celular **99** / 100 / 100 / 100 y escritorio **100** / 100 / 100 / 100 (rendimiento / accesibilidad / buenas prácticas / SEO; mediana de 3 mediciones). Ajustes: fuentes de Google sin bloquear, `will-change` en la cinta y un `aria-label` corregido.
 
 ---
 
@@ -201,6 +206,10 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 *Anotar aquí, en una línea, lo aprendido en cada tarea terminada.*
 
+- **Fase 2.4:** medir con Lighthouse sobre el build de producción, métricas FCP / LCP / TBT / CLS, aislar una causa con experimentos y medir varias veces (mediana), `will-change`, cargar CSS externo sin bloquear (`preload` + `onload`).
+- **Fase 2.3:** accesibilidad: `:focus-visible`, `prefers-reduced-motion` + variante `motion-safe:`, `aria-hidden` / `aria-expanded` / `aria-pressed` / `aria-label`, `alt=""` para imágenes decorativas, enlace "saltar al contenido" con `sr-only`; una auditoría automática no reemplaza la revisión manual.
+- **Fase 2.2:** Open Graph (`og:*`) y Twitter cards, por qué las URL deben ser absolutas, `canonical`, `robots.txt` y `sitemap.xml`, generar una imagen desde HTML con un navegador invisible (`playwright-core`).
+- **Fase 2.1:** WebP y tamaño "~2× lo que se ve", originales fuera de `public/` (todo lo de `public/` se publica), script propio con `sharp` + comando en `package.json`, `loading="lazy"`, Vite incrusta en el JS las imágenes de menos de 4 KB.
 - **Fase 1.6:** sombras como tokens (`--shadow-brillo` → `shadow-brillo`), degradado de texto con `bg-clip-text text-transparent`, "menos es más": un efecto escaso y repetido igual en todos lados se ve premium.
 - **Fase 1.5:** prop opcional que muestra u oculta partes del componente (`{numero && ...}`), elementos decorativos con `aria-hidden`.
 - **Fase 1.4:** las variables CSS se heredan (redefinir tokens en un contenedor cambia a sus hijos: base de un modo claro); un diseño se valida mirándolo; en un sitio oscuro, el ritmo se da con franjas del mismo tono y no con bloques claros.

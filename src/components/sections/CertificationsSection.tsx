@@ -112,7 +112,7 @@ export const CertificationsSection: React.FC = () => {
                     href={tituloUniversitario.enlaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo hover:-translate-y-0.5 hover:text-texto text-tinta font-bold text-xs sm:text-sm shadow-md transition-all font-mono"
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo motion-safe:hover:-translate-y-0.5 hover:text-texto text-tinta font-bold text-xs sm:text-sm shadow-md transition-all font-mono"
                   >
                     <FileText className="w-4 h-4" />
                     <span>{tituloUniversitario.textoEnlace || 'Ver Certificado (PDF)'}</span>

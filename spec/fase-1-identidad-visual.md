@@ -219,7 +219,7 @@ Regla: un degradado es premium **porque es escaso**. Si se agrega en más lugare
 - Se usa así: `hover:shadow-brillo hover:-translate-y-0.5` (el botón sube 2px y brilla apenas). Va en: Descargar CV (Navbar), Ver Proyecto en Vivo, Ver Certificado, botón de correo de Contacto y botón de correo del Footer.
 - **Se quitó** el brillo permanente del filtro activo de Proyectos (ya se distingue por ser el único botón claro) y el `hover:scale-[1.01]` + `shadow-acento/25` del botón de correo (se reemplazan por la subida + el brillo).
 - **No se puso** en el botón lima del Hero: la lima ya es lo más llamativo.
-- **Pendiente para la 2.3 (accesibilidad):** respetar `prefers-reduced-motion` también en la subida de los botones.
+- ~~Pendiente para la 2.3: respetar `prefers-reduced-motion` en la subida de los botones~~ → resuelto en la 2.3 (`motion-safe:hover:-translate-y-0.5`).
 
 **Resultado:** fuera de `@theme` y del comentario histórico del brillo de las cards, **no queda ningún color escrito a mano** en `src/` ni en `index.html`. Verificado con búsqueda, build y captura (hover del botón de correo).
 

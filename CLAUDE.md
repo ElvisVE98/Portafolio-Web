@@ -23,6 +23,8 @@ npm run dev        # servidor de desarrollo Vite en el puerto 3000 (abre el nave
 npm run build      # compilación de producción en dist/
 npm run preview    # sirve la compilación de producción
 npm run typecheck  # verificación de tipos con tsc --noEmit (el build NO ejecuta tsc)
+npm run optimizar-imagenes  # recursos-originales/ → .webp optimizados en public/ y src/assets/ (sharp)
+npm run generar-imagen-compartir  # recursos-originales/imagen-compartir.html → public/og-image.jpg (playwright-core + Chrome instalado)
 ```
 
 No hay linter ni pruebas. `tsconfig.json` es estricto e incluye `noUnusedLocals`/`noUnusedParameters`, así que conviene ejecutar la verificación de tipos después de cada cambio.
@@ -55,10 +57,21 @@ Convenciones de datos importantes:
 - Las clases de color de Tailwind que se guardan como texto en los datos (`claseColor` de proyectos) deben escribirse completas para que Tailwind las detecte.
 - `rol` y `enlaceGithub` de `Proyecto` existen en el tipo pero aún no se muestran (reservados para el roadmap).
 
+## Accesibilidad (Fase 2.3)
+
+Reglas para todo código nuevo:
+- **Foco:** nunca usar `outline-none` / `focus:outline-none`; el foco visible es global (`:focus-visible` en el bloque 6 de `index.css`).
+- **Movimiento:** toda subida, zoom o desplazamiento al pasar el mouse va con `motion-safe:` (p. ej. `motion-safe:hover:-translate-y-0.5`). Las animaciones CSS ya se apagan solas con `prefers-reduced-motion` (bloque 6.2).
+- **Imágenes:** `alt` descriptivo si aporta información; `alt=""` si es decorativa o repite un texto que está al lado.
+- **Botones de solo ícono:** siempre `aria-label`. Botones que cambian de estado: `aria-expanded` (abre/cierra) o `aria-pressed` (activo/inactivo).
+- **Contenido repetido solo por efecto visual** (copias de la cinta): `aria-hidden`.
+- El primer elemento del sitio es el enlace "Saltar al contenido" (`App.tsx`) → `<main id="contenido">`.
+
 ## Recursos
 
-- `public/`: se sirve tal cual y se referencia con rutas absolutas: `/hero.jpg` (fondo del Hero), `/img/projects/*.png` (capturas de proyectos), `/img/icons/*.svg` (íconos de la cinta de tecnologías), `/docs/*.pdf` (CV, certificado de título).
-- `src/assets/`: archivos importados a través de Vite (foto de perfil, logo de la Navbar); las declaraciones de módulo para importar imágenes y PDF están en `src/vite-env.d.ts`.
+- **Imágenes:** los originales viven en `recursos-originales/` (no se publica) y `npm run optimizar-imagenes` (`scripts/optimizar-imagenes.mjs`) genera las versiones `.webp` que usa el sitio. Una imagen nueva nunca va directo a `public/` ni a `src/assets/`: se agrega el original y se corre el script (tamaños y calidad en su lista `TRABAJOS`).
+- `public/`: se sirve tal cual y se referencia con rutas absolutas: `/hero.webp` (fondo del Hero), `/img/projects/*.webp` (capturas de proyectos), `/img/icons/*.svg` (íconos de la cinta de tecnologías), `/docs/*.pdf` (CV, certificado de título), `/og-image.jpg` (imagen al compartir), `robots.txt` y `sitemap.xml`. El bloque SEO de `index.html` usa URL absolutas con el dominio `https://elvisvelasquez.netlify.app` (si cambia, actualizar ahí, en `robots.txt`, `sitemap.xml` y la imagen de compartir).
+- `src/assets/`: archivos importados a través de Vite (`images/foto-retrato.webp`, `images/logo.webp`); las declaraciones de módulo para importar imágenes y PDF están en `src/vite-env.d.ts`.
 
 ## Estilos
 
