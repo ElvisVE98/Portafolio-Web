@@ -11,7 +11,7 @@
 
 1. **Entender:** antes de escribir, revisar qué archivos intervienen y cómo se conectan.
 2. **Hacer:** escribir el cambio con comentarios que expliquen qué es cada cosa.
-3. **Verificar tipos:** `npx tsc --noEmit` (no debe mostrar nada).
+3. **Verificar tipos:** `npm run typecheck` (no debe mostrar errores).
 4. **Verlo funcionar:** `npm run dev` y revisar en el navegador, también en tamaño celular (F12 → ícono de celular).
 5. **Guardar:** un commit por tarea, con un mensaje que diga qué se hizo.
 6. **Cerrar:** marcar la tarea con `[x]` aquí y, si se aprendió un patrón nuevo, agregarlo a `ARQUITECTURA_FRONTEND_GUIA.md`.
@@ -146,7 +146,12 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 ## 💼 Fase 4 — Contenido que convence
 
 - [ ] **4.1 Proyectos como mini casos de estudio** ⭐⭐
-  - Estructura **Problema → Solución → Resultado** (con números si los hay). Nuevos campos en `types/proyectos.types.ts`.
+  - Estructura **Problema → Solución → Resultado** (con números si los hay). Nuevos campos en `types/proyectos.types.ts` (`problema`, `solucion`, `resultado`) y por fin se muestran `rol` y `enlaceGithub`.
+  - **En la card va un mini detalle** (3 líneas cortas, se entiende en 10 segundos). La historia completa va en la página dedicada de la Fase 5.1, así que conviene escribir desde ya un poco más de lo que se muestra.
+  - **Ser honesto con el tipo de proyecto** (eso suma credibilidad, no la resta). Dos formas de contarlo:
+    - **Proyectos reales:** *V&L Group* (sitio de una empresa, en producción), *InventaFlow* y *Resolva* (hechos en el trabajo, con una problemática real). Problema real → qué construiste → qué cambió (tiempo ahorrado, procesos que se ordenaron, cuántas personas lo usan).
+    - **Proyectos de práctica:** el resto (Tareo, Mercado Local, FinChile, EvenProd...). Se cuentan como **desafío técnico**: "quería aprender X, así que me propuse resolver Y" → qué decisiones tomaste → qué aprendiste. Se les puede plantear una problemática creíble (p. ej. "organizar tareas de un equipo pequeño"), sin inventar usuarios ni cifras.
+    - Idea: una etiqueta visible en la card, `En producción` / `Proyecto laboral` / `Proyecto de práctica`, como un campo nuevo `tipoProyecto`.
 - [ ] **4.2 Formulario de contacto real** ⭐⭐
   - Con Formspree (sin backend propio). **Aprendes:** formularios controlados con `useState` y envío con `fetch`.
 
@@ -157,6 +162,29 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 - [ ] **5.1 Página de detalle por proyecto** ⭐⭐⭐ — con `react-router`.
 - [ ] **5.2 Versión en inglés** ⭐⭐⭐ — los archivos de `data/` en dos idiomas.
 - [ ] **5.3 (Si hace falta) shadcn/ui** ⭐⭐ — solo si se necesita un modal, pestañas o un menú accesible.
+
+---
+
+## 💡 Ideas para después (sin orden ni prisa)
+
+> Para **después** de las 5 fases. La regla: **una sección o idea a la vez, y que quede bien** antes de pasar a la siguiente. No es una lista para hacer completa; se elige una cuando haya tiempo y ganas.
+
+### Orden y diseño
+- [ ] **Reordenar las secciones:** Hero → Proyectos → Trayectoria → Stack → Credenciales → Contacto. Las pruebas (proyectos) van primero y la cinta de logos baja. Toca solo `pages/HomePage.tsx` y los enlaces de la `Navbar`. ⭐
+- [ ] **Hero con una frase de valor** ("Construyo X para Y") y un botón "Ver proyectos" que baje directo a esa sección. ⭐
+- [ ] **Stack con más información:** separar "lo uso a diario" de "lo estoy aprendiendo" (la cinta puede quedar como decoración). ⭐⭐
+
+### Secciones nuevas
+- [ ] **Sección "Ahora" (Now):** qué estoy aprendiendo y construyendo este mes (este ROADMAP sirve como contenido). ⭐
+- [ ] **Recomendaciones:** 2–3 frases de compañeros o jefes (sacadas de LinkedIn). ⭐⭐
+- [ ] **Bitácora / notas técnicas:** posts cortos tipo "cómo hice el efecto de luz del cursor". Necesita la Fase 5.1 (rutas). ⭐⭐⭐
+- [ ] **Página 404 con personalidad** (cuando existan rutas). ⭐
+
+### Detalles con "powers"
+- [ ] **Paleta de comandos `Ctrl + K`** para navegar el sitio. ⭐⭐⭐
+- [ ] **Modo claro / oscuro** (se apoya en los tokens de la Fase 1). ⭐⭐
+- [ ] **Estadísticas de visitas** con Umami o Vercel Analytics: saber qué miran los reclutadores. ⭐
+- [ ] **"Última actualización: …"** en el footer, para mostrar que el sitio se mantiene. ⭐
 
 ---
 
