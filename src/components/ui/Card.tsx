@@ -50,11 +50,17 @@ interface CardProps {
   className?: string;
 }
 
-// Fondo, borde, sombra y redondeo de cada variante
+// Fondo, borde, sombra y redondeo de cada variante.
+// Los colores salen de los tokens del @theme (src/index.css):
+//   bg-superficie → fondo de card · border-borde → contorno · acento → violeta de marca
+//   El "/90", "/40"... del final es la opacidad (90%, 40%...).
 const ESTILOS_VARIANTE = {
-  base: 'rounded-2xl bg-[#121215]/90 border-zinc-800 hover:border-purple-500/40 shadow-xl',
-  destacada: 'rounded-2xl bg-[#121215] border-purple-500/30 shadow-xl',
-  acento: 'rounded-3xl bg-[#120a1f]/85 border-purple-500/20 shadow-2xl shadow-purple-950/40 backdrop-blur-2xl',
+  // Card normal: borde gris que se vuelve violeta al pasar el mouse
+  base: 'rounded-2xl bg-superficie/90 border-borde hover:border-acento/40 shadow-xl',
+  // Card importante (proyecto estrella, título): borde violeta siempre visible
+  destacada: 'rounded-2xl bg-superficie border-acento/30 shadow-xl',
+  // Card protagonista (Contacto): más redondeada, sombra violeta suave y vidrio esmerilado
+  acento: 'rounded-3xl bg-superficie/85 border-acento/20 shadow-2xl shadow-acento/10 backdrop-blur-2xl',
 };
 
 export const Card: React.FC<CardProps> = ({

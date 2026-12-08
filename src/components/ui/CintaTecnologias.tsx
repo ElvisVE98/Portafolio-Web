@@ -44,17 +44,20 @@ export const CintaTecnologias: React.FC<CintaTecnologiasProps> = ({ tecnologias,
         // entre hermanos (dentro de la misma cinta).
         <div
           key={`${tecnologia.nombre}-${indice}`}
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800/90 hover:border-purple-500/80 shadow-sm transition-all duration-200 cursor-default group whitespace-nowrap"
+          // Colores con tokens: cajita superficie-alta, borde gris que se vuelve violeta al pasar el mouse
+          className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-superficie-alta/90 border border-borde hover:border-acento/80 shadow-sm transition-all duration-200 cursor-default group whitespace-nowrap"
         >
           {/* Ícono de la tecnología; si no tiene, un puntito gris en su lugar */}
           {tecnologia.rutaIcono ? (
             <img src={tecnologia.rutaIcono} alt={tecnologia.nombre} className="w-4 h-4 object-contain" />
           ) : (
-            <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 group-hover:bg-purple-400 transition-colors" />
+            <span className="w-1.5 h-1.5 rounded-full bg-texto-tenue group-hover:bg-acento-suave transition-colors" />
           )}
 
-          {/* Nombre (se pone verde al pasar el mouse por la pastilla) */}
-          <span className="text-xs sm:text-sm font-mono font-medium text-zinc-300 group-hover:text-green-400">
+          {/* Nombre: gris suave; se pone LIMA al pasar el mouse por la pastilla
+              ("group-hover" = cuando el mouse está sobre el padre que tiene la clase "group").
+              Es uno de los pocos "detalles" donde usamos la lima (regla: menos del 5%) */}
+          <span className="text-xs sm:text-sm font-mono font-medium text-texto-suave group-hover:text-lima transition-colors">
             {tecnologia.nombre}
           </span>
         </div>

@@ -39,16 +39,19 @@ export const CertificationsSection: React.FC = () => {
 
   return (
     // id="certifications" es el ancla a la que salta el link "Certificaciones" del Navbar
-    <section id="certifications" className="py-24 bg-linear-to-b from-[#140d22] via-[#0f0b18] to-[#0b0813] relative">
+    // Fondo base (bg-fondo). Ritmo del sitio: las secciones alternan fondo base y franja
+    // (bg-superficie/40). Ver spec/fase-1-identidad-visual.md, tarea 1.4
+    <section id="certifications" className="py-24 bg-fondo relative">
 
       {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-6xl) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Título de la sección */}
         <SectionTitle
-          regularText="Credenciales &"
-          highlightText="Cursos"
-          subtitle="Acreditaciones & Formación Continua"
+          numero="03"
+          textoNormal="Credenciales &"
+          textoResaltado="Cursos"
+          subtitulo="Acreditaciones & Formación Continua"
         />
 
         {/* ==================================================================
@@ -68,7 +71,7 @@ export const CertificationsSection: React.FC = () => {
               {/* Lado izquierdo: ícono + textos */}
               <div className="flex items-start gap-4">
                 {/* Ícono de escudo en caja oscura */}
-                <div className="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-purple-400 shrink-0">
+                <div className="p-3.5 rounded-2xl bg-superficie-alta border border-borde text-acento-suave shrink-0">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
 
@@ -78,18 +81,18 @@ export const CertificationsSection: React.FC = () => {
                     <Badge variante="acento" className="font-bold uppercase tracking-wider">
                       {tituloUniversitario.institucion}
                     </Badge>
-                    <span className="text-xs font-mono text-zinc-400">
+                    <span className="text-xs font-mono text-texto-tenue">
                       • {tituloUniversitario.fecha}
                     </span>
                   </div>
 
                   {/* Nombre del título (texto grande) */}
-                  <h3 className="text-2xl font-extrabold text-white mb-2">
+                  <h3 className="font-titulo text-2xl font-extrabold text-texto mb-2">
                     {tituloUniversitario.nombre}
                   </h3>
 
                   {/* Descripción */}
-                  <p className="text-sm text-zinc-300 max-w-2xl font-light">
+                  <p className="text-sm text-texto-suave max-w-2xl font-light">
                     {tituloUniversitario.descripcion}
                   </p>
 
@@ -109,7 +112,7 @@ export const CertificationsSection: React.FC = () => {
                     href={tituloUniversitario.enlaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-800 hover:shadow-[0_0_20px_rgba(168,85,247,1.9)] hover:text-white text-zinc-950 font-bold text-xs sm:text-sm shadow-md transition-all font-mono"
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo hover:-translate-y-0.5 hover:text-texto text-tinta font-bold text-xs sm:text-sm shadow-md transition-all font-mono"
                   >
                     <FileText className="w-4 h-4" />
                     <span>{tituloUniversitario.textoEnlace || 'Ver Certificado (PDF)'}</span>
@@ -136,14 +139,14 @@ export const CertificationsSection: React.FC = () => {
                 {/* Cabecera de la tarjeta: ícono + nombre + institución a la izquierda, fecha a la derecha */}
                 <div className="flex items-start justify-between gap-3 mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-purple-400">
+                    <div className="p-2.5 rounded-xl bg-superficie-alta border border-borde text-acento-suave">
                       <Award className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-base text-white leading-snug">
+                      <h3 className="font-titulo font-bold text-base text-texto leading-snug">
                         {cert.nombre}
                       </h3>
-                      <p className="text-xs font-mono font-semibold text-zinc-400 mt-0.5">
+                      <p className="text-xs font-mono font-semibold text-texto-tenue mt-0.5">
                         {cert.institucion}
                       </p>
                     </div>
@@ -156,7 +159,7 @@ export const CertificationsSection: React.FC = () => {
                 </div>
 
                 {/* Descripción */}
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4 font-light">
+                <p className="text-xs sm:text-sm text-texto-tenue leading-relaxed mb-4 font-light">
                   {cert.descripcion}
                 </p>
 
@@ -169,8 +172,8 @@ export const CertificationsSection: React.FC = () => {
 
                 {/* Código de verificación (solo si el curso tiene idCertificado) */}
                 {cert.idCertificado && (
-                  <p className="text-[11px] font-mono text-zinc-500 mb-3">
-                    ID: <span className="text-zinc-300 font-semibold">{cert.idCertificado}</span>
+                  <p className="text-[11px] font-mono text-texto-tenue mb-3">
+                    ID: <span className="text-texto-suave font-semibold">{cert.idCertificado}</span>
                   </p>
                 )}
               </div>
@@ -178,12 +181,12 @@ export const CertificationsSection: React.FC = () => {
               {/* Pie de la card: enlace de validación (solo si tiene enlaceUrl).
                   "mt-auto" lo empuja al fondo para que quede alineado en todas las cards */}
               {cert.enlaceUrl && (
-                <div className="pt-3 border-t border-zinc-800/80 mt-auto">
+                <div className="pt-3 border-t border-borde mt-auto">
                   <a
                     href={cert.enlaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-purple-400 hover:text-purple-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-acento-suave hover:text-texto transition-colors"
                   >
                     <span>{cert.textoEnlace || 'Validar Credencial'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

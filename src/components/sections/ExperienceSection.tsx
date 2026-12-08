@@ -29,21 +29,24 @@ import { Badge } from '../ui/Badge';
 export const ExperienceSection: React.FC = () => {
   return (
     // id="experience" es el ancla a la que salta el link "Trayectoria" del Navbar
-    <section id="experience" className="py-24 bg-linear-to-b from-[#0c0a12] via-[#0f0b18] to-[#140d22] relative">
+    // Fondo base (bg-fondo). Ritmo del sitio: las secciones alternan fondo base y franja
+    // (bg-superficie/40). Ver spec/fase-1-identidad-visual.md, tarea 1.4
+    <section id="experience" className="py-24 bg-fondo relative">
 
       {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-4xl) */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Título de la sección */}
         <SectionTitle
-          regularText="Trayectoria"
-          highlightText="Profesional"
-          subtitle="Experiencia Laboral & Formación"
+          numero="01"
+          textoNormal="Trayectoria"
+          textoResaltado="Profesional"
+          subtitulo="Experiencia Laboral & Formación"
         />
 
         {/* Contenedor del Roadmap / Línea de tiempo.
             La línea vertical gris de la izquierda es su "border-l" */}
-        <div className="relative pl-6 sm:pl-8 border-l border-zinc-800 space-y-10 ml-2 sm:ml-4">
+        <div className="relative pl-6 sm:pl-8 border-l border-borde space-y-10 ml-2 sm:ml-4">
 
           {/* Recorre la lista EXPERIENCIAS y dibuja un bloque (punto + card) por cada empleo.
               "exp" es el empleo actual de la vuelta */}
@@ -55,8 +58,8 @@ export const ExperienceSection: React.FC = () => {
               <div
                 className={`absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full border-2 transition-all duration-300 ${
                   exp.esActual
-                    ? 'bg-purple-500 border-purple-300 shadow-md shadow-purple-500/30 ring-4 ring-purple-500/15'
-                    : 'bg-zinc-900 border-zinc-700 group-hover:border-purple-500/40'
+                    ? 'bg-acento border-acento-suave shadow-md shadow-acento/30 ring-4 ring-acento/15'
+                    : 'bg-superficie-alta border-borde group-hover:border-acento/40'
                 }`}
               />
 
@@ -67,20 +70,20 @@ export const ExperienceSection: React.FC = () => {
                 
                 {/* Cabecera del puesto: cargo + empresa a la izquierda, fecha a la derecha.
                     La línea gris de abajo es su "border-b" */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 pb-4 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borde pb-4 mb-4">
                   <div>
                     {/* Cargo (título grande con ícono de maletín) */}
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                        <Briefcase className="w-4 h-4 text-purple-400" />
+                      <h3 className="font-titulo text-xl font-bold text-texto flex items-center gap-2">
+                        <Briefcase className="w-4 h-4 text-acento-suave" />
                         {exp.cargo}
                       </h3>
                       
                     </div>
 
                     {/* Empresa (con ícono de edificio) */}
-                    <p className="text-sm font-semibold text-zinc-300 flex items-center gap-1.5 mt-1">
-                      <Building2 className="w-4 h-4 text-zinc-400" />
+                    <p className="text-sm font-semibold text-texto-suave flex items-center gap-1.5 mt-1">
+                      <Building2 className="w-4 h-4 text-texto-tenue" />
                       {exp.empresa}
                     </p>
                   </div>
@@ -88,13 +91,13 @@ export const ExperienceSection: React.FC = () => {
                   {/* Fecha / Período (Badge grande con ícono de calendario).
                       w-fit = que no se estire a todo el ancho en celular */}
                   <Badge tamano="lg" className="w-fit">
-                    <Calendar className="w-3.5 h-3.5 text-purple-400" />
+                    <Calendar className="w-3.5 h-3.5 text-acento-suave" />
                     {exp.periodo}
                   </Badge>
                 </div>
 
                 {/* Resumen del rol */}
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-5 font-light">
+                <p className="text-sm sm:text-base text-texto-suave leading-relaxed mb-5 font-light">
                   {exp.descripcion}
                 </p>
 
@@ -105,10 +108,10 @@ export const ExperienceSection: React.FC = () => {
                     {/* Segundo .map: recorre los logros de ESTE empleo y dibuja
                         una cajita con check ✓ por cada uno */}
                     {exp.logros.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-                        <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-texto-suave p-2.5 rounded-xl bg-superficie-alta/60 border border-borde">
+                        <CheckCircle2 className="w-4 h-4 text-acento-suave shrink-0 mt-0.5" />
                         <span>
-                          <strong className="text-white font-medium">{item.categoria}:</strong>{' '}
+                          <strong className="text-texto font-medium">{item.categoria}:</strong>{' '}
                           {item.texto}
                         </span>
                       </div>

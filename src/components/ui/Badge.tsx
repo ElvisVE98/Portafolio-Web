@@ -40,10 +40,13 @@ interface BadgeProps {
   className?: string;
 }
 
-// Colores de cada variante (fondo, texto y borde)
+// Colores de cada variante (fondo, texto y borde), con tokens del @theme (src/index.css)
 const ESTILOS_VARIANTE = {
-  neutral: 'bg-zinc-900 text-zinc-400 border-zinc-800',
-  acento: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
+  // Etiqueta discreta: cajita un poco más clara que la card, texto apagado
+  neutral: 'bg-superficie-alta text-texto-tenue border-borde',
+  // Etiqueta violeta: fondo y borde con "acento" (relleno), pero el TEXTO con
+  // "acento-suave", porque el acento normal sobre fondo oscuro se lee mal (3.8 : 1)
+  acento: 'bg-acento/10 text-acento-suave border-acento/30',
 };
 
 // Tamaño de letra, relleno interno y redondeo de cada tamaño

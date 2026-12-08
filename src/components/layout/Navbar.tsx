@@ -19,6 +19,9 @@ import logo from '../../assets/images/logo.png'
  *     Cada "ruta" (#hero, #experience...) debe coincidir con el id de una <section>
  *   - Archivo del CV → DATOS_PERSONALES.rutaCv en src/data/personal.data.ts
  *   - Logo → src/assets/images/logo.png
+ *   - Colores → tokens del @theme en src/index.css (bg-fondo, text-texto-suave,
+ *     text-acento-suave...). Aquí NO se escriben colores a mano.
+ *     El apellido usa un degradado de firma con tokens (acento-suave → acento).
  * ============================================================================
  */
 export const Navbar: React.FC = () => {
@@ -57,7 +60,7 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         conScroll
-          ? 'bg-bg-base/50 backdrop-blur-md border-b border-zinc-800 shadow-xl shadow-black/40 py-3'
+          ? 'bg-fondo/50 backdrop-blur-md border-b border-borde shadow-xl shadow-black/40 py-3'
           : 'bg-transparent py-5'
       }`}
     >
@@ -66,7 +69,7 @@ export const Navbar: React.FC = () => {
         {/* Logo y Nombre (es un link: al hacer clic vuelve a #hero) */}
         <a
           href="#hero"
-          className="flex items-center gap-2.5 group text-white font-bold text-base tracking-tight transition-colors">
+          className="flex items-center gap-2.5 group text-texto font-bold text-base tracking-tight transition-colors">
 
           {/*LOGO*/}
           <img
@@ -76,9 +79,12 @@ export const Navbar: React.FC = () => {
           </img>
            
           {/*NOMBRE*/}
-          <span className="text-2xl">
+          <span className="font-titulo text-2xl">
             Elvis{' '}
-            <span className="bg-linear-to-r from-purple-400 to-fuchsia-500 bg-clip-text text-transparent font-extrabold">
+            {/* Apellido con DEGRADADO DE FIRMA (uno de los 2 únicos degradados de texto del sitio):
+                violeta claro → violeta de marca. bg-clip-text recorta el degradado con la
+                forma de las letras y text-transparent deja ver ese fondo a través del texto */}
+            <span className="bg-linear-to-r from-acento-suave to-acento bg-clip-text text-transparent font-extrabold">
               Velásquez
             </span>
           </span>
@@ -92,7 +98,7 @@ export const Navbar: React.FC = () => {
             <a
               key={enlace.nombre}
               href={enlace.ruta}
-              className="text-xs font-mono text-zinc-300 hover:text-purple-300 transition-colors py-1"
+              className="text-xs font-mono text-texto-suave hover:text-acento-suave transition-colors py-1"
             >
               {enlace.nombre}
             </a>
@@ -105,7 +111,7 @@ export const Navbar: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             download="CV - Evelasquez.pdf"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-white hover:bg-zinc-700 hover:shadow-[0_0_20px_rgba(168,85,247,1.9)] hover:text-white text-zinc-950 shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-texto hover:bg-superficie-alta hover:shadow-brillo hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all"
           >
             <FileDown className="w-3.5 h-3.5" />
             <span>Descargar CV</span>
@@ -117,7 +123,7 @@ export const Navbar: React.FC = () => {
         <div className="md:hidden">
           <button
             onClick={() => setEstaAbierto(!estaAbierto)}
-            className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white focus:outline-none"
+            className="p-2 rounded-lg bg-superficie-alta border border-borde text-texto-suave hover:text-texto focus:outline-none"
             aria-label="Abrir menú de navegación"
           >
             {estaAbierto ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -128,13 +134,13 @@ export const Navbar: React.FC = () => {
       {/* Menú desplegable en celulares (solo existe mientras estaAbierto es true).
           Cada link cierra el menú al hacer clic (onClick → setEstaAbierto(false)) */}
       {estaAbierto && (
-        <div className="md:hidden bg-[#09090b]/98 backdrop-blur-2xl border-b border-zinc-800 px-6 py-6 space-y-3 shadow-2xl">
+        <div className="md:hidden bg-fondo/98 backdrop-blur-2xl border-b border-borde px-6 py-6 space-y-3 shadow-2xl">
           {enlacesNavegacion.map((enlace) => (
             <a
               key={enlace.nombre}
               href={enlace.ruta}
               onClick={() => setEstaAbierto(false)}
-              className="block text-sm font-mono text-zinc-300 hover:text-purple-400 transition-colors py-2 border-b border-zinc-900"
+              className="block text-sm font-mono text-texto-suave hover:text-acento-suave transition-colors py-2 border-b border-borde"
             >
               {enlace.nombre}
             </a>
@@ -147,7 +153,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               download="CV - Evelasquez.pdf"
               onClick={() => setEstaAbierto(false)}
-              className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 text-xs font-mono font-bold rounded-lg bg-white text-zinc-950 shadow-md"
+              className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 text-xs font-mono font-bold rounded-lg bg-texto text-tinta shadow-md"
             >
               <FileDown className="w-4 h-4" />
               <span>Descargar CV</span>

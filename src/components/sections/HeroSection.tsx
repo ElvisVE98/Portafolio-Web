@@ -25,7 +25,7 @@ const ICONOS_DATOS_RAPIDOS: Record<DatoRapido['icono'], LucideIcon> = {
  *       2. Título grande (2 líneas, la segunda en morado)
  *       3. Párrafo "Hola, soy ..."
  *       4. Tres mini-cards: Ubicación / Título / Enfoque
- *       5. Botones "Ver Proyectos" (blanco) y "Contáctame" (oscuro)
+ *       5. Botones "Ver Proyectos" (lima, el principal) y "Contáctame" (oscuro)
  *   - COLUMNA DERECHA (5 de 12 columnas): foto de perfil con marco,
  *     esquinas decorativas y etiqueta flotante con tu nombre
  *   - Abajo al centro: "Explorar" con flecha que rebota
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
       style={{ backgroundImage: `url('/hero.jpg')` }}
     >
       {/* Capa Overlay: Oscurece la foto con degradado para legibilidad perfecta */}
-      <div className="absolute inset-0 bg-linear-to-r from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/40 z-0 pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-r from-fondo/95 via-fondo/80 to-fondo/40 z-0 pointer-events-none" />
 
       {/* Contenedor centrado. relative z-10 lo pone POR ENCIMA de la capa oscura */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto relative z-10">
@@ -64,21 +64,25 @@ export const HeroSection: React.FC = () => {
             
             {/* Texto de disponibilidad con degradado llamativo */}
             <div className="flex items-center gap-2.5">
-              {/* Punto verde con onda morada (animate-ping = efecto de radar) */}
+              {/* Punto LIMA de "disponible" con onda de radar (animate-ping).
+                  La lima reemplaza al verde: mismo significado ("activo"), pero de la paleta */}
               <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-600" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lima/60" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-lima" />
               </span>
 
-              <span className="text-xs sm:text-sm font-mono font-bold tracking-wide bg-linear-to-r from-violet-400 via-red-300 to-blue-400 bg-clip-text text-transparent">
+              {/* DEGRADADO DE FIRMA: nace en LIMA (igual que el punto de al lado) y termina en
+                  violeta. Une el punto "disponible" con el texto y usa solo colores de la paleta */}
+              <span className="text-xs sm:text-sm font-mono font-bold tracking-wide bg-linear-to-r from-lima to-acento-suave bg-clip-text text-transparent">
                 {DATOS_PERSONALES.textoDisponibilidad}
               </span>
             </div>
 
             {/* Título Principal */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-texto leading-tight">
               {DATOS_PERSONALES.titulo} <br />
-              <span className="text-purple-500">
+              {/* acento-suave (no acento): es TEXTO sobre fondo oscuro */}
+              <span className="text-acento-suave">
                 {DATOS_PERSONALES.tituloResaltado}
               </span>
             </h1>
@@ -86,10 +90,10 @@ export const HeroSection: React.FC = () => {
             {/* Párrafo de Biografía.
                 Recorre los fragmentos de DATOS_PERSONALES.biografia:
                 los que tienen "resaltado" van en <strong> (negrita blanca), el resto como texto normal */}
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-texto-suave leading-relaxed font-light">
               {DATOS_PERSONALES.biografia.map((fragmento, indice) =>
                 fragmento.resaltado ? (
-                  <strong key={indice} className="font-semibold text-white">{fragmento.texto}</strong>
+                  <strong key={indice} className="font-semibold text-texto">{fragmento.texto}</strong>
                 ) : (
                   <span key={indice}>{fragmento.texto}</span>
                 )
@@ -106,11 +110,11 @@ export const HeroSection: React.FC = () => {
 
                 return (
                   // Mini-card: ícono morado a la izquierda, etiqueta + valor a la derecha
-                  <div key={dato.icono} className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
-                    <Icono className="w-4 h-4 text-purple-400 shrink-0" />
+                  <div key={dato.icono} className="flex items-center gap-2.5 p-3 rounded-xl bg-superficie-alta/80 border border-borde">
+                    <Icono className="w-4 h-4 text-acento-suave shrink-0" />
                     <div>
-                      <p className="text-[10px] font-mono uppercase text-zinc-500">{dato.etiqueta}</p>
-                      <p className="text-xs font-semibold text-zinc-200">{dato.valor}</p>
+                      <p className="text-[10px] font-mono uppercase text-texto-tenue">{dato.etiqueta}</p>
+                      <p className="text-xs font-semibold text-texto-suave">{dato.valor}</p>
                     </div>
                   </div>
                 );
@@ -119,10 +123,13 @@ export const HeroSection: React.FC = () => {
 
             {/* Botones de Acción */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              {/* Botón blanco: salta a la sección de Proyectos (#projects) */}
+              {/* Botón PRINCIPAL en LIMA: salta a la sección de Proyectos (#projects).
+                  Es el punto más llamativo de la pantalla, a propósito: lleva la mirada
+                  a los proyectos. Texto SIEMPRE text-tinta (oscuro) sobre la lima.
+                  hover:brightness-110 = se aclara un poco al pasar el mouse */}
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-800 hover:shadow-[0_0_20px_rgba(168,85,247,1.9)] hover:text-white text-zinc-950 font-bold text-xs sm:text-sm font-mono shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-lima hover:brightness-110 text-tinta font-bold text-xs sm:text-sm font-mono shadow-lg transition-all"
               >
                 <span>Ver Proyectos</span>
                 <ArrowRight className="w-4 h-4" />
@@ -131,9 +138,9 @@ export const HeroSection: React.FC = () => {
               {/* Botón oscuro: salta a la sección de Contacto (#contact) */}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-purple-500/40 text-zinc-300 hover:text-white font-semibold text-xs sm:text-sm font-mono transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-superficie-alta border border-borde hover:border-acento/40 text-texto-suave hover:text-texto font-semibold text-xs sm:text-sm font-mono transition-all"
               >
-                <Send className="w-3.5 h-3.5 text-purple-400" />
+                <Send className="w-3.5 h-3.5 text-acento-suave" />
                 <span>Contáctame</span>
               </a>
             </div>
@@ -147,24 +154,24 @@ export const HeroSection: React.FC = () => {
             <div className="relative">
               
               {/* Esquinas decorativas sutiles */}
-              <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-purple-400/80 z-20" />
-              <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-purple-400/80 z-20" />
+              <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-acento-suave/80 z-20" />
+              <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-acento-suave/80 z-20" />
 
               {/* Marco de la foto */}
-              <div className="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900/90 p-2.5 shadow-2xl">
+              <div className="relative rounded-2xl overflow-hidden border border-borde bg-superficie-alta/90 p-2.5 shadow-2xl">
                 <img
                   src={profilePhoto}
                   alt={`Foto de ${DATOS_PERSONALES.nombre}`}
                   className="w-72 h-80 sm:w-80 sm:h-96 object-cover rounded-xl"
                 />
 
-                {/* Etiqueta flotante inferior (sobre la foto): nombre + cargo + punto verde */}
-                <div className="absolute bottom-5 left-5 right-5 p-3 rounded-xl bg-[#09090b]/90 backdrop-blur-md border border-zinc-800 flex items-center justify-between">
+                {/* Etiqueta flotante inferior (sobre la foto): nombre + cargo + punto lima de "disponible" */}
+                <div className="absolute bottom-5 left-5 right-5 p-3 rounded-xl bg-fondo/90 backdrop-blur-md border border-borde flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-bold text-white leading-none">{DATOS_PERSONALES.nombre}</p>
-                    <p className="text-[10px] font-mono text-zinc-400 mt-0.5">{DATOS_PERSONALES.cargo}</p>
+                    <p className="text-xs font-bold text-texto leading-none">{DATOS_PERSONALES.nombre}</p>
+                    <p className="text-[10px] font-mono text-texto-tenue mt-0.5">{DATOS_PERSONALES.cargo}</p>
                   </div>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="w-2 h-2 rounded-full bg-lima" />
                 </div>
               </div>
 
@@ -179,7 +186,7 @@ export const HeroSection: React.FC = () => {
       <div className="w-full flex justify-center pt-8 relative z-10">
         <a
           href="#tech-stack"
-          className="inline-flex flex-col items-center gap-1 text-[11px] font-mono text-zinc-500 hover:text-white transition-colors"
+          className="inline-flex flex-col items-center gap-1 text-[11px] font-mono text-texto-tenue hover:text-texto transition-colors"
           aria-label="Ir a la siguiente sección"
         >
           <span>Explorar</span>

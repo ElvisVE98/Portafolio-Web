@@ -44,16 +44,18 @@ export const ContactSection: React.FC = () => {
   return (
     // id="contact" es el ancla a la que saltan el link "Contacto" del Navbar
     // y el botón "Contáctame" del Hero
+    // Fondo: empieza en el fondo oscuro y se tiñe de violeta hacia abajo (acento al 15%).
+    // Es el cierre del sitio, la sección "con el color de acento" del ritmo claro/oscuro
     <section
       id="contact"
-      className="pt-24 pb-16 relative overflow-hidden bg-linear-to-b from-[#0b0813] via-[#1a0b2e]/40 to-[#0e071a]"
+      className="pt-24 pb-16 relative overflow-hidden bg-linear-to-b from-fondo to-acento/15"
     >
       
       {/* Resplandor ambiental púrpura suave de fondo.
           Es un círculo de 650px muy difuminado (blur-3xl) centrado detrás de la card.
           pointer-events-none = no recibe clics ni el mouse */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-acento/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
       {/* Contenedor que centra la card y limita su ancho máximo (max-w-4xl).
           text-center centra todos los textos de adentro */}
@@ -64,22 +66,24 @@ export const ContactSection: React.FC = () => {
         <Card variante="acento" className="py-14 px-6 sm:px-12">
 
           {/* Subtítulo monoespaciado (la "pastilla" morada de arriba) */}
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-mono font-bold mb-4">
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-acento/10 border border-acento/30 text-acento-suave text-xs font-mono font-bold mb-4">
             <span>¿Hablamos de un proyecto?</span>
           </div>
 
-          {/* Título de impacto con degradado.
+          {/* Título de impacto (segunda parte en violeta).
               {' '} agrega un espacio entre "Vamos a crear" y la parte de colores */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
+          <h2 className="font-titulo text-3xl sm:text-4xl md:text-5xl font-extrabold text-texto tracking-tight mb-4">
             Vamos a crear{' '}
-            <span className="bg-linear-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent font-extrabold">
+            {/* Violeta SÓLIDO, como la palabra resaltada de los otros títulos de sección.
+                (Los degradados de texto se reservan para la "firma": Navbar y Hero) */}
+            <span className="text-acento-suave">
               soluciones que generan valor
             </span>
           </h2>
 
           {/* Disponibilidad y ubicación */}
-          <p className="text-zinc-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed font-light">
-            Actualmente resido en <strong className="text-white font-semibold">{DATOS_PERSONALES.ubicacion}</strong> y estoy {DATOS_PERSONALES.disponibilidad}
+          <p className="text-texto-suave text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed font-light">
+            Actualmente resido en <strong className="text-texto font-semibold">{DATOS_PERSONALES.ubicacion}</strong> y estoy {DATOS_PERSONALES.disponibilidad}
           </p>
 
           {/* Botones de acción directa: en celular uno debajo del otro, desde sm: lado a lado */}
@@ -88,7 +92,7 @@ export const ContactSection: React.FC = () => {
             {/* Botón Principal: Abre el cliente de correo */}
             <a
               href={`mailto:${DATOS_PERSONALES.correo}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs sm:text-sm font-mono shadow-lg shadow-purple-500/25 hover:shadow-[0_0_25px_rgba(168,85,247,0.8)] hover:scale-[1.01] transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-acento hover:brightness-110 text-texto font-bold text-xs sm:text-sm font-mono shadow-lg hover:shadow-brillo hover:-translate-y-0.5 transition-all"
             >
               <Send className="w-4 h-4" />
               <span>{DATOS_PERSONALES.correo}</span>
@@ -99,17 +103,17 @@ export const ContactSection: React.FC = () => {
                 Los <> </> vacíos (Fragment) agrupan ícono + texto sin agregar un div extra */}
             <button
               onClick={copiarCorreo}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-zinc-900/90 border border-zinc-700 hover:border-purple-500/40 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm font-mono transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-superficie-alta/90 border border-borde hover:border-acento/40 text-texto-suave hover:text-texto font-semibold text-xs sm:text-sm font-mono transition-all"
               title="Copiar dirección de correo"
             >
               {estaCopiado ? (
                 <>
-                  <Check className="w-4 h-4 text-purple-400" />
-                  <span className="text-purple-400">¡Copiado al portapapeles!</span>
+                  <Check className="w-4 h-4 text-acento-suave" />
+                  <span className="text-acento-suave">¡Copiado al portapapeles!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-zinc-400" />
+                  <Copy className="w-4 h-4 text-texto-tenue" />
                   <span>Copiar correo</span>
                 </>
               )}
@@ -118,15 +122,15 @@ export const ContactSection: React.FC = () => {
 
           {/* Enlaces de Redes Sociales. La línea gris de arriba es su "border-t".
               target="_blank" abre el link en una pestaña nueva */}
-          <div className="pt-6 border-t border-zinc-800/80 flex items-center justify-center gap-3">
+          <div className="pt-6 border-t border-borde flex items-center justify-center gap-3">
             {/* Botón LinkedIn */}
             <a
               href={DATOS_PERSONALES.redesSociales.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-purple-400 hover:border-purple-500/40 text-xs font-mono font-semibold transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie-alta border border-borde text-texto-suave hover:text-acento-suave hover:border-acento/40 text-xs font-mono font-semibold transition-all shadow-sm"
             >
-              <LinkedinIcon className="w-4 h-4 text-purple-400" />
+              <LinkedinIcon className="w-4 h-4 text-acento-suave" />
               <span>LinkedIn</span>
             </a>
 
@@ -135,9 +139,9 @@ export const ContactSection: React.FC = () => {
               href={DATOS_PERSONALES.redesSociales.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-purple-400 hover:border-purple-500/40 text-xs font-mono font-semibold transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie-alta border border-borde text-texto-suave hover:text-acento-suave hover:border-acento/40 text-xs font-mono font-semibold transition-all shadow-sm"
             >
-              <GithubIcon className="w-4 h-4 text-purple-400" />
+              <GithubIcon className="w-4 h-4 text-acento-suave" />
               <span>GitHub</span>
             </a>
           </div>

@@ -13,6 +13,7 @@ Este portafolio es un **camino de aprendizaje de frontend**. El dueño está apr
 - Cuando pida guía, explicar sin editar el código para que lo escriba él; cuando pida que lo hagas tú, hacerlo y explicar después qué cambió.
 - Todo código nuevo va **bien comentado**: cada archivo de sección empieza con un bloque "MAPA VISUAL" y "¿DÓNDE SE EDITA EL CONTENIDO?"; cada bloque JSX lleva un comentario de qué es en pantalla. Mantener ese estilo.
 - El plan de mejoras está en `ROADMAP.md`, se avanza en orden y se marca cada tarea al terminarla.
+- **Una fase = un spec** en `spec/` (`spec/fase-N-nombre.md`, índice en `spec/README.md`). Antes de trabajar en una fase, leer su spec; al terminar cada tarea, actualizarlo (estado, archivos tocados, registro de cambios) en el mismo commit que el código. El spec de una fase nueva se crea al empezarla, con la misma estructura.
 
 ## Comandos
 
@@ -40,7 +41,8 @@ Otras carpetas:
   - `Card`: tarjeta base de todo el sitio. Props `variante` (`'base' | 'destacada' | 'acento'`), `conBrillo` (efecto de luz, `true` por defecto) y `className` (solo relleno/márgenes/layout, **no** colores ni redondeo). Incluye el hook `useCursorGlow` y la clase `.interactive-card`, así que las secciones no los importan.
   - `Badge`: etiquetas y pastillas. Props `variante` (`'neutral' | 'acento'`), `tamano` (`'sm' | 'md' | 'lg'`) y `className`.
   - `CintaTecnologias`: una cinta animada; recibe `tecnologias` y `direccion`.
-  - `SectionTitle` y `SocialIcons`.
+  - `SectionTitle`: título de sección; props `numero` ("01", en lima), `textoNormal`, `textoResaltado` (en violeta), `subtitulo` y `centrado`. Numeración: 01 Trayectoria, 02 Proyectos, 03 Certificaciones (Contacto sin número).
+  - `SocialIcons`.
 - `src/hooks/`: hooks propios. `useCursorGlow` devuelve `handleMouseMove`, que guarda la posición del cursor en las variables CSS `--glow-x`/`--glow-y`; solo lo usa `Card`.
 
 **Agregar o editar contenido** (proyectos, empleos, certificaciones, stack tecnológico) normalmente solo requiere tocar `src/data/` (y `src/types/` si se necesita un campo nuevo), no los componentes de sección.
@@ -60,6 +62,15 @@ Convenciones de datos importantes:
 
 ## Estilos
 
-Tailwind v4 mediante el plugin `@tailwindcss/vite` (sin `tailwind.config.js`). `src/index.css` tiene un índice al inicio y 5 bloques: tokens `@theme` (fuentes Outfit / JetBrains Mono y colores), estilos base, cinta infinita, scrollbar y el efecto `.interactive-card`. Usar los nombres de degradado de v4 (`bg-linear-to-*`, no `bg-gradient-to-*`).
+Tailwind v4 mediante el plugin `@tailwindcss/vite` (sin `tailwind.config.js`). `src/index.css` tiene un índice al inicio y 5 bloques: tokens `@theme` (fuentes y colores), estilos base, cinta infinita, scrollbar, y el efecto `.interactive-card`. Usar los nombres de degradado de v4 (`bg-linear-to-*`, no `bg-gradient-to-*`).
 
-**Estado de los colores:** el sitio es **carbón oscuro con acento morado**. Los tokens de `@theme` ya tienen esos valores (`--color-brand-accent` = purple-500, `--color-bg-surface` = `#121215`), pero los componentes todavía escriben los colores a mano (`bg-[#121215]`, `purple-500`...). Los colores de cards y etiquetas ya están concentrados en `ui/Card.tsx`, `ui/Badge.tsx` y `ui/CintaTecnologias.tsx`; los fondos de cada sección y los textos/íconos morados siguen en cada sección. Reemplazarlos por tokens con una paleta propia es la Fase 1 de `ROADMAP.md`. La selección de texto (morada) se define en el `<body>` de `index.html`.
+**Fuentes** (cargadas en un solo `<link>` de Google Fonts en `index.html`): `font-titulo` = Bricolage Grotesque, **solo** en h1/h2/h3 y el nombre de la Navbar; `font-sans` = Outfit (texto, por defecto); `font-mono` = JetBrains Mono (fechas, etiquetas, botones).
+
+**Colores: solo tokens.** Paleta B "violeta + lima" (detalle en `spec/fase-1-identidad-visual.md`). Los 13 tokens del `@theme` tienen nombres en español y se eligen **por rol**, nunca escribir colores a mano (`purple-500`, `zinc-800`, `bg-[#...]`):
+- Fondos: `fondo` (página), `superficie` (cards), `superficie-alta` (cajitas dentro de cards, botones secundarios), `claro` (secciones claras). Bordes: `borde`.
+- Texto: `texto` (títulos), `texto-suave` (párrafos), `texto-tenue` (fechas, secundarios), `tinta` (sobre fondo claro o sobre lima).
+- Violeta en 3 tonos: `acento` = **rellenos**; `acento-suave` = **texto/íconos sobre oscuro** (el `acento` como texto no da contraste); `acento-fuerte` = texto sobre claro.
+- `lima`: menos del 5% de la pantalla (botón principal del Hero, puntos de "disponible", hover de la cinta, una columna del proyecto destacado). Texto sobre lima siempre `text-tinta`.
+- **Ritmo de secciones (todo oscuro):** se alternan *fondo* (`bg-fondo`) y *franja* (`bg-superficie/40` o `/50` + `border-y border-borde`): cinta [franja] → Trayectoria [fondo] → Proyectos [franja] → Certificaciones [fondo] → Contacto (degradado `from-fondo to-acento/15`) → Footer [franja]. Las secciones claras se probaron y se descartaron (ver spec Fase 1, tarea 1.4); `claro` y `acento-fuerte` quedan reservados para un futuro modo claro.
+- En CSS puro se usa `var(--color-...)`; con transparencia, `color-mix(...)`. La selección de texto se define en el `<body>` de `index.html`.
+- **Efectos:** el único brillo es el token `--shadow-brillo` (`hover:shadow-brillo hover:-translate-y-0.5`, solo en botones de acción; nunca en el botón lima ni como brillo permanente). Degradados de texto (`bg-linear-to-r ... bg-clip-text text-transparent`) **solo** en la "firma": apellido de la Navbar y texto de disponibilidad del Hero. No agregar más.

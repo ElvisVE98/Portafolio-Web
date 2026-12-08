@@ -26,22 +26,23 @@ import { CintaTecnologias } from '../ui/CintaTecnologias';
 export const TechMarqueeSection: React.FC = () => {
   return (
     // id="tech-stack" es el ancla del indicador "Explorar" del Hero
-    <section id="tech-stack" className="py-14 bg-[#0c0a12] border-y border-purple-950/40 relative overflow-hidden">
+    // bg-superficie/50 = franja apenas más clara que el fondo, para separar la cinta del Hero y de Trayectoria
+    <section id="tech-stack" className="py-14 bg-superficie/50 border-y border-borde relative overflow-hidden">
 
       {/* Encabezado de la sección (no usa SectionTitle; es más pequeño y discreto) */}
       <div className="max-w-6xl mx-auto px-4 mb-8 flex items-center justify-between">
         {/* Lado izquierdo: ícono de chip + título */}
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-purple-400">
+          <div className="p-1.5 rounded-lg bg-superficie-alta border border-borde text-acento-suave">
             <Cpu className="w-4 h-4" />
           </div>
-          <span className="font-mono text-xs uppercase tracking-widest text-zinc-300 font-bold">
+          <span className="font-mono text-xs uppercase tracking-widest text-texto-suave font-bold">
             Stack Tecnológico & Herramientas
           </span>
         </div>
         {/* Lado derecho: texto decorativo. OJO: aquí "//" NO es un comentario,
             es texto que se ve en pantalla (dentro de JSX los comentarios van con llaves) */}
-        <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline-block">
+        <span className="text-[11px] font-mono text-texto-tenue hidden sm:inline-block">
           // En constante evolución
         </span>
       </div>

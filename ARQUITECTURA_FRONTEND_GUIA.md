@@ -263,14 +263,55 @@ En vez de escribir colores a mano (`bg-[#121215]`) en cada componente, se define
 
 ```css
 @theme {
-  --color-accent: #8b5cf6;      /* Crea las clases bg-accent, text-accent, border-accent... */
-  --color-surface: #121215;     /* Crea bg-surface, border-surface... */
+  --color-acento: #6D4AFF;      /* Crea las clases bg-acento, text-acento, border-acento... */
+  --color-superficie: #1A1625;  /* Crea bg-superficie, border-superficie... */
 }
 ```
 
-Tailwind genera automáticamente las clases a partir del nombre: `--color-accent` → `bg-accent`, `text-accent`, `border-accent/30`, etc. Para cambiar la identidad visual completa del sitio basta con editar esos valores.
+Tailwind genera automáticamente las clases a partir del nombre: `--color-acento` → `bg-acento`, `text-acento`, `border-acento/30`, etc. Para cambiar la identidad visual completa del sitio basta con editar esos valores.
 
-> 📌 **Estado actual del portafolio:** los tokens de `@theme` ya tienen los colores reales (morado), pero los componentes todavía escriben los colores a mano. Gracias a la Fase 0, los colores de cards y etiquetas ya están concentrados en `Card`, `Badge` y `CintaTecnologias`. La migración a tokens con una paleta propia es la Fase 1 del `ROADMAP.md`.
+**Tres formas de usar un token (ejemplos reales del portafolio):**
+
+| Dónde | Cómo | Ejemplo |
+|---|---|---|
+| En una clase de Tailwind | por su nombre | `className="bg-acento text-texto"` |
+| Con opacidad | nombre + `/N` | `bg-acento/10` (10% de opacidad) |
+| En CSS puro (`index.css`) | `var()` | `background: var(--color-fondo);` |
+| En CSS puro, con transparencia | `color-mix()` | `color-mix(in srgb, var(--color-acento) 25%, transparent)` |
+
+**Elegir el token por su ROL, no por su parecido.** Antes de reemplazar un color, pregúntate *¿qué es esto?* (fondo, borde, texto principal, texto secundario, acento) y usa el token de ese rol. Así, `zinc-800` como borde pasa a `border-borde`, pero `zinc-900` como fondo de cajita pasa a `bg-superficie-alta`.
+
+**Un color de marca, varios tonos según dónde se usa.** El violeta `acento` sirve para rellenos (botones), pero como texto sobre fondo oscuro se lee mal (contraste 3.8 : 1). Por eso existen `acento-suave` (texto sobre oscuro) y `acento-fuerte` (texto sobre claro). Los sistemas de diseño profesionales trabajan así.
+
+**Clases guardadas como texto en `data/`:** Tailwind revisa todos los archivos de `src/` buscando nombres de clases, también los `.ts` de datos. Por eso `claseColor: 'text-lima'` funciona, pero `'text-' + color` no (Tailwind nunca ve la palabra completa).
+
+**Un token puede valer distinto en una parte de la página.** Las clases guardan la *variable* (`.text-texto { color: var(--color-texto) }`), y las variables CSS se heredan de padre a hijo. Por eso basta con redefinirlas en un contenedor para que todo lo de adentro cambie:
+
+```css
+.seccion-clara {
+  --color-texto: #17141F;       /* dentro de esta sección, "texto" es oscuro */
+  --color-superficie: #FFFFFF;  /* y las cards son blancas */
+}
+```
+```tsx
+<section className="seccion-clara bg-fondo">  {/* Card, Badge, SectionTitle se adaptan solos */}
+```
+Es la misma técnica con la que se hace un **modo claro / oscuro** completo (cambiando las variables en `<html>`).
+
+> En el portafolio se probó en la Fase 1.4 para crear secciones claras y funcionó técnicamente, pero se descartó por diseño: en un sitio oscuro, los bloques claros rompían la atmósfera. La técnica queda lista para un futuro modo claro.
+
+**Las sombras también son tokens.** Con el prefijo `--shadow-*` Tailwind crea clases de sombra:
+
+```css
+@theme {
+  --shadow-brillo: 0 0 24px -6px color-mix(in srgb, var(--color-acento) 55%, transparent);
+}
+```
+```tsx
+<a className="hover:shadow-brillo hover:-translate-y-0.5">  {/* sube y brilla al pasar el mouse */}
+```
+
+> 📌 **Estado actual del portafolio (Fase 1 terminada):** todo el sitio usa tokens (paleta B "violeta + lima", ver `spec/fase-1-identidad-visual.md`). No queda ningún color, brillo ni degradado escrito a mano.
 
 **¿Clase de Tailwind o clase propia?** Busca el nombre con `Ctrl+Shift+F`. Si aparece definido en `index.css` con un punto (`.animate-marquee-left {`), es propia. Si no aparece en ningún lado, es de Tailwind.
 

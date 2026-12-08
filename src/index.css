@@ -17,29 +17,55 @@
 
 
 /* ==========================================================================
-   1. TOKENS DE DISEÑO
-   Tailwind v4 crea clases automáticamente a partir de estas variables:
-   --color-bg-surface → bg-bg-surface, text-bg-surface, border-bg-surface...
-   --font-mono        → font-mono
+   1. TOKENS DE DISEÑO — Paleta B "Violeta + lima" (ROADMAP Fase 1)
+   Detalle y porqué de cada color: spec/fase-1-identidad-visual.md (secciones 2 y 3)
 
-   ⚠️ PENDIENTE (ROADMAP Fase 1.2): los componentes todavía escriben los
-   colores a mano (bg-[#121215], purple-500...). Cuando se elija la paleta
-   propia, se actualizan estos valores y se reemplazan esos colores por tokens.
-   Los valores de abajo ya coinciden con lo que se ve hoy en pantalla.
+   Un token es un color (o fuente) con NOMBRE PROPIO, definido UNA sola vez.
+   Tailwind v4 lee cada variable --color-XXX de este bloque y crea solo las
+   clases bg-XXX, text-XXX, border-XXX... (también con opacidad: bg-XXX/10).
+     --color-acento → bg-acento, text-acento, border-acento, bg-acento/10...
+     --font-mono    → font-mono
+   En CSS puro (fuera de las clases) se leen con var(): var(--color-acento).
+
+   👉 Para cambiar un color en TODO el sitio, se cambia aquí y en ningún otro lado.
    ========================================================================== */
 @theme {
-  /* Fuentes (se cargan desde Google Fonts en index.html) */
+  /* ---------- FUENTES (se cargan desde Google Fonts en index.html) ---------- */
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  /* font-titulo → SOLO títulos (h1, h2, h3 y el nombre de la Navbar). Fuente con personalidad.
+     Si Google Fonts no carga, usa Outfit y después la del sistema */
+  --font-titulo: 'Bricolage Grotesque', 'Outfit', system-ui, sans-serif;
 
-  /* Color de acento (hoy: morado, igual a purple-500 / purple-400 de Tailwind) */
-  --color-brand-accent: #a855f7;
-  --color-brand-accent-light: #c084fc;
+  /* ---------- FONDOS (el 60% de la pantalla) ---------- */
+  --color-fondo: #0E0C14;           /* bg-fondo           → fondo general, casi negro */
+  --color-superficie: #1A1625;      /* bg-superficie      → cards */
+  --color-superficie-alta: #221D30; /* bg-superficie-alta → cajitas dentro de las cards */
+  --color-claro: #EEEAFB;           /* bg-claro           → SIN USO: reservado para un futuro modo claro */
 
-  /* Fondos */
-  --color-bg-base: #09090b;             /* Fondo general de la página (casi negro) */
-  --color-bg-surface: #121215;          /* Fondo de las cards */
-  --color-bg-surface-elevated: #18181b; /* Superficie un nivel más clara */
+  /* ---------- BORDES ---------- */
+  --color-borde: #2A2438;           /* border-borde → líneas y contornos */
+
+  /* ---------- TEXTOS (el 30%) ---------- */
+  --color-texto: #F4F2FA;           /* text-texto        → títulos, sobre fondo oscuro */
+  --color-texto-suave: #C9C4D9;     /* text-texto-suave  → párrafos */
+  --color-texto-tenue: #8D879E;     /* text-texto-tenue  → fechas y datos secundarios */
+  --color-tinta: #17141F;           /* text-tinta        → texto sobre fondo claro o sobre la lima */
+
+  /* ---------- ACENTO VIOLETA (el 10%), en 3 tonos según dónde se use ---------- */
+  --color-acento: #6D4AFF;          /* bg-acento          → RELLENOS: botones, puntos */
+  --color-acento-suave: #9B85FF;    /* text-acento-suave  → TEXTO violeta sobre OSCURO */
+  --color-acento-fuerte: #4F2FD9;   /* text-acento-fuerte → TEXTO violeta sobre CLARO (sin uso: modo claro futuro) */
+
+  /* ---------- ACENTO LIMA (menos del 5%): solo el botón principal y detalles ---------- */
+  --color-lima: #C8F560;            /* bg-lima → ¡el texto encima siempre text-tinta! */
+
+  /* ---------- SOMBRAS: el único brillo del sitio (tarea 1.6) ---------- */
+  /* --shadow-brillo → clase shadow-brillo. Se usa SOLO al pasar el mouse por los botones
+     de acción (hover:shadow-brillo), junto con una pequeña subida (hover:-translate-y-0.5).
+     0 0 24px = sin desplazamiento, 24px de difuminado · -6px = lo encoge para que sea sutil.
+     El color sale del token acento al 55%: si cambia la marca, cambia el brillo */
+  --shadow-brillo: 0 0 24px -6px color-mix(in srgb, var(--color-acento) 55%, transparent);
 }
 
 
@@ -48,8 +74,8 @@
    ========================================================================== */
 body {
   font-family: var(--font-sans);
-  background-color: #09090b;
-  color: #f4f4f5;
+  background-color: var(--color-fondo); /* token de fondo general */
+  color: var(--color-texto);            /* token de texto principal */
   overflow-x: hidden; /* Evita scroll horizontal por las cintas animadas */
 }
 
@@ -117,16 +143,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a090b;
+  background: var(--color-fondo);        /* el "riel": igual al fondo, así no se nota */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #824caf;
+  background: var(--color-acento);       /* la barrita que se arrastra: violeta de marca */
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: var(--color-acento-suave); /* al pasar el mouse: violeta más claro */
 }
 
 
@@ -157,7 +183,10 @@ body {
      Si aún no hay posición (50%), queda centrado en la card */
   background: radial-gradient(
     460px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(168, 85, 247, 0.25),
+    /* color-mix mezcla el token con "transparente": 25% de acento + 75% nada.
+       Así el brillo SIEMPRE sigue al token, aunque cambie el color de marca.
+       (Antes era rgba(168, 85, 247, 0.25): el morado viejo copiado a mano.) */
+    color-mix(in srgb, var(--color-acento) 25%, transparent),
     transparent 65%
   );
 }
@@ -172,3 +201,4 @@ body {
     transition: none;
   }
 }
+

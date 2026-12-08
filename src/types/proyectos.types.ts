@@ -15,7 +15,7 @@ export interface ColumnaDetalleProyecto {
   /** Título de la columna (ej: 'Backend & BD', 'Frontend') */
   titulo: string;
   
-  /** Clase de color de Tailwind (ej: 'text-amber-400') */
+  /** Clase de color de Tailwind con un token de la paleta (ej: 'text-lima', 'text-texto-suave'). Escribirla COMPLETA para que Tailwind la detecte */
   claseColor?: string;
   
   /** Lista de herramientas o tecnologías */

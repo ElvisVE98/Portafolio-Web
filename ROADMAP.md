@@ -13,8 +13,11 @@
 2. **Hacer:** escribir el cambio con comentarios que expliquen qué es cada cosa.
 3. **Verificar tipos:** `npm run typecheck` (no debe mostrar errores).
 4. **Verlo funcionar:** `npm run dev` y revisar en el navegador, también en tamaño celular (F12 → ícono de celular).
-5. **Guardar:** un commit por tarea, con un mensaje que diga qué se hizo.
-6. **Cerrar:** marcar la tarea con `[x]` aquí y, si se aprendió un patrón nuevo, agregarlo a `ARQUITECTURA_FRONTEND_GUIA.md`.
+5. **Documentar:** actualizar el spec de la fase en `spec/` (estado de la tarea, archivos tocados y registro de cambios).
+6. **Guardar:** un commit por tarea (código + spec juntos), con un mensaje que diga qué se hizo.
+7. **Cerrar:** marcar la tarea con `[x]` aquí y, si se aprendió un patrón nuevo, agregarlo a `ARQUITECTURA_FRONTEND_GUIA.md`.
+
+> 📂 Cada fase tiene su documento detallado en [`spec/`](spec/README.md): una fase = un spec.
 
 ---
 
@@ -58,7 +61,7 @@
 > **Pendientes detectados en la Fase 0** (no se tocaron porque son diseño o contenido):
 > - La primera columna del proyecto estrella usa `claseColor: 'text-amber-400'` en `proyectos.data.ts` → revisar en la Fase 1.
 > - `og:image` en `index.html` apunta a `/img/FOTO_RETRATO.jpeg`, que no existe en `public/` → se arregla en la tarea 2.2.
-> - `SectionTitle` todavía tiene sus props en inglés (`regularText`, `highlightText`) → renombrarlas es un buen ejercicio corto.
+> - ~~`SectionTitle` todavía tiene sus props en inglés~~ → hecho en la 1.3.
 
 ---
 
@@ -66,19 +69,25 @@
 
 *Objetivo: dejar atrás el "look genérico de IA" (negro + degradado morado→fucsia + brillos en todo).*
 
-- [ ] **1.1 Elegir la paleta** (decisión, ver propuestas abajo) ⭐
-- [ ] **1.2 Definir los tokens en `@theme` y reemplazar los colores escritos a mano** ⭐⭐
+> 📄 **Detalle completo de esta fase:** [`spec/fase-1-identidad-visual.md`](spec/fase-1-identidad-visual.md)
+
+- [x] **1.1 Elegir la paleta** ⭐
+  - **Hecho:** **paleta B (violeta + lima)** con el violeta en 3 tonos por contraste (`acento` para rellenos, `acento-suave` para texto sobre oscuro, `acento-fuerte` para texto sobre claro), tipografía **Bricolage Grotesque** para títulos y tokens con **nombres en español** (`bg-fondo`, `text-acento-suave`...). Tabla de tokens en el spec.
+  - **Aprendes:** qué es un token de diseño, la regla 60-30-10 y cómo medir el contraste (WCAG 4.5 : 1).
+- [x] **1.2 Definir los tokens en `@theme` y reemplazar los colores escritos a mano** ⭐⭐
   - **Qué:** reemplazar `bg-[#121215]`, `purple-500`, etc. por `bg-surface`, `text-accent`... Gracias a la Fase 0, serán pocos lugares.
   - **Aprendes:** cómo Tailwind v4 genera clases a partir de variables CSS.
-- [ ] **1.3 Tipografía con personalidad para los títulos** ⭐
-  - Una fuente distintiva solo para títulos; Outfit se queda para el texto.
-- [ ] **1.4 Ritmo entre secciones: alternar fondos claros y oscuros** ⭐⭐
-  - Ejemplo: Hero oscuro → cinta → **Trayectoria clara** → Proyectos oscuro → **Certificaciones clara** → Contacto con el color de acento.
-  - **Aprendes:** adaptar componentes a fondos distintos (contraste de texto y bordes).
-- [ ] **1.5 Detalles editoriales** ⭐
-  - Numerar secciones ("01 — Trayectoria"), textura sutil de ruido en los fondos.
-- [ ] **1.6 Menos es más: revisar efectos** ⭐
-  - Reducir brillos (`shadow-[0_0_20px_...]`), degradados de texto y bordes morados. Usar el acento solo donde importa.
+- [x] **1.3 Tipografía con personalidad para los títulos** ⭐
+  - **Hecho:** Bricolage Grotesque como token `--font-titulo` (clase `font-titulo`) en todos los h1/h2/h3 y el nombre de la Navbar; Outfit se queda para el texto. De paso, las props de `SectionTitle` pasaron a español.
+- [x] **1.4 Ritmo entre secciones** ⭐⭐
+  - **Hecho:** se probaron secciones claras (a lo ancho y en panel) y se descartaron porque rompían la atmósfera oscura del sitio. **Decisión final:** todo oscuro, alternando fondo base y franjas (`bg-superficie/40` + bordes): cinta → Trayectoria → **Proyectos (franja)** → Certificaciones → Contacto (se tiñe de violeta) → Footer.
+  - **Aprendes:** las variables CSS se heredan (redefinir tokens en un contenedor cambia a todos sus hijos); validar el diseño mirándolo, no solo compilando; dar ritmo con tonos del mismo color.
+- [x] **1.5 Detalles editoriales** ⭐
+  - **Hecho:** secciones numeradas `01 ── TRAYECTORIA`... con la prop nueva `numero` de `SectionTitle` (número en lima). Contacto queda sin número.
+  - **Pospuesto:** textura de fondo (ruido o puntos) → se decide después de ver el sitio con las franjas. Imágenes de fondo descartadas.
+- [x] **1.6 Menos es más: revisar efectos** ⭐
+  - **Hecho:** degradados de texto solo como "firma" en 2 lugares (apellido de la Navbar y texto de disponibilidad del Hero), con colores de la paleta; el título de Contacto pasó a violeta sólido. Los 6 brillos escritos a mano se reemplazaron por **un token** `--shadow-brillo` (`hover:shadow-brillo hover:-translate-y-0.5`), solo en los botones de acción.
+  - **Aprendes:** las sombras también son tokens (`--shadow-*`); un efecto es premium cuando es escaso y consistente.
 
 ### 🎨 Propuestas de paleta (manteniendo el morado)
 
@@ -114,7 +123,7 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 | Acento secundario | `#FF7A5C` | Coral, para llamadas a la acción |
 *Tipografía sugerida para títulos: **Bricolage Grotesque** o **Fraunces**.*
 
-> **Decisión pendiente:** elegir A, B o C (o una mezcla) al empezar la tarea 1.1.
+> ✅ **Decisión (2026-12-08): opción B**, con ajustes de contraste. Ver `spec/fase-1-identidad-visual.md`, secciones 2 y 3.
 
 ---
 
@@ -192,5 +201,10 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 *Anotar aquí, en una línea, lo aprendido en cada tarea terminada.*
 
+- **Fase 1.6:** sombras como tokens (`--shadow-brillo` → `shadow-brillo`), degradado de texto con `bg-clip-text text-transparent`, "menos es más": un efecto escaso y repetido igual en todos lados se ve premium.
+- **Fase 1.5:** prop opcional que muestra u oculta partes del componente (`{numero && ...}`), elementos decorativos con `aria-hidden`.
+- **Fase 1.4:** las variables CSS se heredan (redefinir tokens en un contenedor cambia a sus hijos: base de un modo claro); un diseño se valida mirándolo; en un sitio oscuro, el ritmo se da con franjas del mismo tono y no con bloques claros.
+- **Fase 1.3:** fuentes como tokens (`--font-titulo` → `font-titulo`), cargar varias fuentes de Google en un solo `<link>`, fuentes de respaldo (fallback), renombrar props de un componente y actualizar a todos los que lo usan.
+- **Fase 1.1–1.2:** tokens de diseño en `@theme` (definir una vez, llamar por nombre), elegir el token por su rol, un color de marca en 3 tonos por contraste (WCAG 4.5 : 1), `var()` y `color-mix()` en CSS puro, opacidad con `/N`, `group-hover`, Tailwind detecta clases completas también en `data/`.
 - **Fase 0:** componentes reutilizables con props y variantes (`Card`, `Badge`, `CintaTecnologias`), hook encapsulado dentro de un componente, regla de los hooks, diccionario con `Record`, tipado de objetos, `dependencies` vs `devDependencies`.
 - **Antes del roadmap:** filas de la cinta (`.map`, `key`, spread `...`), relación `types → data → sections`, hook propio `useCursorGlow` + variables CSS, clases propias vs. de Tailwind.

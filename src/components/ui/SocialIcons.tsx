@@ -10,7 +10,7 @@ import React from 'react';
  * LOS USAN: ContactSection y Footer
  *
  * CÓMO SE USA:
- *   <LinkedinIcon className="w-4 h-4 text-purple-400" />
+ *   <LinkedinIcon className="w-4 h-4 text-acento-suave" />
  *   stroke="currentColor" hace que el ícono tome el color de la clase text-*
  * ============================================================================
  */

@@ -25,17 +25,17 @@ export const PROYECTOS: Proyecto[] = [
     columnasDetalle: [
       {
         titulo: 'Backend & BD',
-        claseColor: 'text-amber-400',
+        claseColor: 'text-lima',
         elementos: ['Python 3.10+ (Django)', 'PostgreSQL (Supabase)', 'VPS Linux (Nginx/Gunicorn)']
       },
       {
         titulo: 'IA & Data',
-        claseColor: 'text-zinc-200',
+        claseColor: 'text-texto',
         elementos: ['Google Gemini API (NLP)', 'Prophet (Predicciones)', 'Metabase (BI)']
       },
       {
         titulo: 'Frontend',
-        claseColor: 'text-zinc-300',
+        claseColor: 'text-texto-suave',
         elementos: ['HTML5 / CSS3 / JS', 'Bootstrap 5']
       }
     ],

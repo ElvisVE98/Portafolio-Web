@@ -58,16 +58,19 @@ export const ProjectsSection: React.FC = () => {
 
   return (
     // id="projects" es el ancla del link "Proyectos" del Navbar y del botón "Ver Proyectos" del Hero
-    <section id="projects" className="py-24 bg-linear-to-b from-[#140d22] via-[#1b1030] to-[#140d22] relative">
+    // FRANJA: fondo apenas más claro que el base (bg-superficie/40) con bordes arriba y abajo.
+    // Ritmo del sitio: las secciones alternan fondo base y franja (spec Fase 1, tarea 1.4)
+    <section id="projects" className="py-24 bg-superficie/40 border-y border-borde relative">
 
       {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-6xl) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Encabezado de la sección */}
         <SectionTitle
-          regularText="Proyectos"
-          highlightText="Destacados"
-          subtitle="Portfolio & Soluciones Reales"
+          numero="02"
+          textoNormal="Proyectos"
+          textoResaltado="Destacados"
+          subtitulo="Portfolio & Soluciones Reales"
         />
 
         {/* ==================================================================
@@ -96,7 +99,7 @@ export const ProjectsSection: React.FC = () => {
                     href={proyectoEstrella.enlaceDemo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-white hover:bg-zinc-800 hover:shadow-[0_0_20px_rgba(168,85,247,1.9)] hover:text-white text-zinc-950 shadow-sm transition-all font-mono"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all font-mono"
                   >
                     <span>Ver Proyecto en Vivo</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -105,11 +108,11 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               {/* Título y descripción */}
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+              <h3 className="font-titulo text-2xl sm:text-3xl font-extrabold text-texto mb-3">
                 {proyectoEstrella.titulo}
               </h3>
 
-              <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6 font-light">
+              <p className="text-texto-suave text-sm sm:text-base leading-relaxed mb-6 font-light">
                 {proyectoEstrella.descripcion}
               </p>
 
@@ -117,16 +120,16 @@ export const ProjectsSection: React.FC = () => {
                   Primer .map = una columna por cada elemento de columnasDetalle;
                   segundo .map = un punto "•" por cada elemento dentro de la columna */}
               {proyectoEstrella.columnasDetalle && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-xl bg-[#09090b] border border-zinc-800 mb-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-xl bg-fondo border border-borde mb-6">
                   {proyectoEstrella.columnasDetalle.map((col, idx) => (
                     <div key={idx} className="space-y-2">
-                      <h4 className={`text-xs font-mono uppercase font-bold tracking-wider ${col.claseColor || 'text-zinc-300'}`}>
+                      <h4 className={`text-xs font-mono uppercase font-bold tracking-wider ${col.claseColor || 'text-texto-suave'}`}>
                         {col.titulo}
                       </h4>
-                      <ul className="space-y-1 text-xs text-zinc-400">
+                      <ul className="space-y-1 text-xs text-texto-tenue">
                         {col.elementos.map((item, itemIdx) => (
                           <li key={itemIdx} className="flex items-center gap-1.5">
-                            <span className="text-purple-400 font-bold">•</span> {item}
+                            <span className="text-acento-suave font-bold">•</span> {item}
                           </li>
                         ))}
                       </ul>
@@ -136,7 +139,7 @@ export const ProjectsSection: React.FC = () => {
               )}
 
               {/* Etiquetas del proyecto estrella */}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-800">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-borde">
                 {proyectoEstrella.etiquetas.map((tag) => (
                   <Badge key={tag} tamano="lg">#{tag}</Badge>
                 ))}
@@ -151,8 +154,8 @@ export const ProjectsSection: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
           {/* Lado izquierdo: ícono + texto "Explorar por Categoría:" */}
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-purple-400" />
-            <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">
+            <Layers className="w-4 h-4 text-acento-suave" />
+            <span className="text-xs font-mono uppercase tracking-wider text-texto-tenue font-bold">
               Explorar por Categoría:
             </span>
           </div>
@@ -166,8 +169,8 @@ export const ProjectsSection: React.FC = () => {
                 onClick={() => setCategoriaActiva(cat.clave)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all ${
                   categoriaActiva === cat.clave
-                    ? 'bg-white text-zinc-950 font-bold shadow-[0_0_15px_rgba(168,85,247,0.7)]'
-                    : 'bg-zinc-900/90 text-zinc-400 hover:text-zinc-200 border border-zinc-800 hover:border-purple-500/40'
+                    ? 'bg-texto text-tinta font-bold' // activo: el único botón claro (sin brillo permanente)
+                    : 'bg-superficie-alta/90 text-texto-tenue hover:text-texto-suave border border-borde hover:border-acento/40'
                 }`}
               >
                 {cat.etiqueta}
@@ -199,7 +202,7 @@ export const ProjectsSection: React.FC = () => {
                   {/* Espacio para la vista previa / captura de pantalla (proporción 16:9).
                       Al pasar el mouse, la imagen hace zoom (group-hover:scale-105).
                       onError: si la imagen no carga, la oculta y muestra el placeholder */}
-                  <div className="relative aspect-video w-full bg-zinc-950 border-b border-zinc-800/80 overflow-hidden flex items-center justify-center">
+                  <div className="relative aspect-video w-full bg-fondo border-b border-borde overflow-hidden flex items-center justify-center">
                     {proyecto.rutaImagen ? (
                       <img
                         src={proyecto.rutaImagen}
@@ -214,9 +217,9 @@ export const ProjectsSection: React.FC = () => {
                     ) : null}
 
                     {/* Placeholder elegante en caso de que aún no exista la imagen */}
-                    <div className={`fallback-placeholder ${proyecto.rutaImagen ? 'hidden' : ''} flex flex-col items-center justify-center text-zinc-600 gap-1.5 p-4`}>
-                      <ImageIcon className="w-8 h-8 text-zinc-700 group-hover:text-purple-400/50 transition-colors" />
-                      <span className="text-[10px] font-mono text-zinc-600 uppercase">Vista previa</span>
+                    <div className={`fallback-placeholder ${proyecto.rutaImagen ? 'hidden' : ''} flex flex-col items-center justify-center text-texto-tenue gap-1.5 p-4`}>
+                      <ImageIcon className="w-8 h-8 text-texto-tenue/50 group-hover:text-acento-suave/50 transition-colors" />
+                      <span className="text-[10px] font-mono text-texto-tenue uppercase">Vista previa</span>
                     </div>
 
                     {/* Botón flotante directo al demo (esquina superior derecha de la imagen) */}
@@ -225,7 +228,7 @@ export const ProjectsSection: React.FC = () => {
                         href={proyecto.enlaceDemo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="absolute top-3 right-3 p-2 rounded-lg bg-zinc-900/90 backdrop-blur-md border border-zinc-700 text-zinc-300 hover:text-purple-400 shadow-lg transition-all"
+                        className="absolute top-3 right-3 p-2 rounded-lg bg-superficie-alta/90 backdrop-blur-md border border-borde text-texto-suave hover:text-acento-suave shadow-lg transition-all"
                         title="Ver proyecto en vivo"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -237,18 +240,18 @@ export const ProjectsSection: React.FC = () => {
                   <div className="p-6">
                     {/* Categoría: traduce el valor interno a texto legible
                         ('fullstack' → 'Full Stack', 'frontend' → 'Frontend', otro → 'Backend & Datos') */}
-                    <div className="flex items-center gap-2 mb-2 text-zinc-400">
-                      <FolderGit2 className="w-4 h-4 text-purple-400" />
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                    <div className="flex items-center gap-2 mb-2 text-texto-tenue">
+                      <FolderGit2 className="w-4 h-4 text-acento-suave" />
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-texto-tenue">
                         {proyecto.categoria === 'fullstack' ? 'Full Stack' : proyecto.categoria === 'frontend' ? 'Frontend' : 'Backend & Datos'}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white mb-2">
+                    <h3 className="font-titulo text-lg font-bold text-texto mb-2">
                       {proyecto.titulo}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6 font-light">
+                    <p className="text-xs sm:text-sm text-texto-tenue leading-relaxed mb-6 font-light">
                       {proyecto.descripcion}
                     </p>
                   </div>
@@ -256,7 +259,7 @@ export const ProjectsSection: React.FC = () => {
 
                 {/* Etiquetas al pie de cada tarjeta */}
                 <div className="p-6 pt-0">
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-800/80 mt-auto">
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-borde mt-auto">
                     {proyecto.etiquetas.map((tag) => (
                       <Badge key={tag} tamano="sm">{tag}</Badge>
                     ))}
