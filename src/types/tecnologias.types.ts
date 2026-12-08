@@ -1,13 +1,19 @@
 /**
  * ============================================================================
- * ARCHIVO: src/types/tecnologias.tipos.ts
- * PROPÓSITO: Define las interfaces para las tecnologías del stack en español.
+ * ARCHIVO: src/types/tecnologias.types.ts
+ * PROPÓSITO: Define la forma de cada tecnología de la cinta animada.
+ *
+ * LO USA:      src/data/tecnologias.data.ts (TECNOLOGIAS_FILA_1, 2 y 3)
+ * LO MUESTRA:  src/components/ui/CintaTecnologias.tsx
  * ============================================================================
  */
 export interface ItemTecnologia {
-  
-  nombre: string; /** Nombre de la tecnología o herramienta */
-  categoria: 'frontend' | 'backend' | 'database' | 'data-automation' | 'tools';  /** Categoría del stack */
-  colorResaltado?: string;  /** Color decorativo de texto */
-  rutaIcono?: string;  /** Ruta al icono SVG en public/ (ej: '/img/icons/react_dark.svg') */
+  /** Nombre de la tecnología o herramienta */
+  nombre: string;
+
+  /** Categoría del stack (sirve para ordenar las filas; hoy no cambia el diseño) */
+  categoria: 'frontend' | 'backend' | 'database' | 'data-automation' | 'tools';
+
+  /** Ruta al ícono SVG en public/ (ej: '/img/icons/react_dark.svg'). Si falta, se muestra un punto */
+  rutaIcono?: string;
 }

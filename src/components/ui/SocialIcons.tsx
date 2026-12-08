@@ -1,10 +1,17 @@
 import React from 'react';
 
 /**
- * SocialIcons.tsx
  * ============================================================================
- * Íconos SVG vectoriales nativos para marcas (LinkedIn y GitHub).
- * Al ser SVGs puros en React, cargan al instante sin dependencias externas.
+ * ARCHIVO: src/components/ui/SocialIcons.tsx
+ * PROPÓSITO: Íconos SVG de marcas (LinkedIn y GitHub) como componentes React.
+ *            Al ser SVGs escritos a mano, cargan al instante sin librerías.
+ *            (lucide-react no incluye logos de marcas, por eso están aquí.)
+ *
+ * LOS USAN: ContactSection y Footer
+ *
+ * CÓMO SE USA:
+ *   <LinkedinIcon className="w-4 h-4 text-purple-400" />
+ *   stroke="currentColor" hace que el ícono tome el color de la clase text-*
  * ============================================================================
  */
 

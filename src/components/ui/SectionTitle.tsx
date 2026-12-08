@@ -1,10 +1,16 @@
 import React from 'react';
 
 /**
- * SectionTitle.tsx
  * ============================================================================
- * Componente unificado para los títulos de cada sección del portafolio.
- * Estilo sobrio y maduro con acento ámbar.
+ * ARCHIVO: src/components/ui/SectionTitle.tsx
+ * PROPÓSITO: Título reutilizable de cada sección: subtítulo pequeño en morado
+ *            arriba + título grande con la segunda parte en morado.
+ *
+ * LO USAN: ExperienceSection, ProjectsSection, CertificationsSection
+ *
+ * CÓMO SE USA:
+ *   <SectionTitle regularText="Proyectos" highlightText="Destacados" subtitle="Portfolio" />
+ *   → "PORTFOLIO" (pequeño) / "Proyectos Destacados" (con "Destacados" en morado)
  * ============================================================================
  */
 interface SectionTitleProps {

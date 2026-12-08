@@ -13,7 +13,9 @@ import { HomePage } from './pages/HomePage';
  */
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-200 flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-200">
+    // Envoltorio de todo el sitio. Los colores de fondo, texto y selección
+    // ya vienen del <body> (index.css + index.html), así que aquí solo va el layout.
+    <div className="min-h-screen flex flex-col justify-between">
       {/* Barra de navegación superior */}
       <Navbar />
 

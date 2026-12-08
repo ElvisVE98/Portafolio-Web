@@ -1,7 +1,17 @@
 import React from 'react';
-import { ArrowRight, MapPin, GraduationCap, Code2, Send, ChevronDown } from 'lucide-react';
+import { ArrowRight, MapPin, GraduationCap, Code2, Send, ChevronDown, type LucideIcon } from 'lucide-react';
 import { DATOS_PERSONALES } from '../../data/personal.data';
+import { DatoRapido } from '../../types/personal.types';
 import profilePhoto from '../../assets/images/FOTO_RETRATO2.jpeg';
+
+// "Diccionario" que traduce la clave de cada mini-card (escrita en los datos)
+// al ícono real de lucide-react. Record<A, B> = un objeto cuyas claves son A
+// y sus valores son B. TypeScript avisa si falta alguna clave.
+const ICONOS_DATOS_RAPIDOS: Record<DatoRapido['icono'], LucideIcon> = {
+  ubicacion: MapPin,
+  titulo: GraduationCap,
+  enfoque: Code2,
+};
 
 /**
  * ============================================================================
@@ -22,9 +32,12 @@ import profilePhoto from '../../assets/images/FOTO_RETRATO2.jpeg';
  *   En celular las dos columnas quedan una debajo de la otra.
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO?
- *   - Nombre, títulos, ubicación, disponibilidad → src/data/personal.data.ts
+ *   - Todos los textos (nombre, títulos, biografía, mini-cards...) → src/data/personal.data.ts
  *   - Foto de perfil → src/assets/images/FOTO_RETRATO2.jpeg
- *   - Párrafo de biografía y textos de las mini-cards → directamente en este archivo
+ *   - Imagen de fondo → public/hero.jpg
+ *   Solo los textos de los botones ("Ver Proyectos", "Contáctame") están aquí.
+ *
+ * ARCHIVOS CONECTADOS: data/personal.data.ts, types/personal.types.ts
  * ============================================================================
  */
 export const HeroSection: React.FC = () => {
@@ -37,7 +50,7 @@ export const HeroSection: React.FC = () => {
       style={{ backgroundImage: `url('/hero.jpg')` }}
     >
       {/* Capa Overlay: Oscurece la foto con degradado para legibilidad perfecta */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/40 z-0 pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-r from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/40 z-0 pointer-events-none" />
 
       {/* Contenedor centrado. relative z-10 lo pone POR ENCIMA de la capa oscura */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto relative z-10">
@@ -70,39 +83,38 @@ export const HeroSection: React.FC = () => {
               </span>
             </h1>
 
-            {/* Párrafo de Biografía */}
+            {/* Párrafo de Biografía.
+                Recorre los fragmentos de DATOS_PERSONALES.biografia:
+                los que tienen "resaltado" van en <strong> (negrita blanca), el resto como texto normal */}
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-light">
-              Hola, soy <strong className="font-semibold text-white">{DATOS_PERSONALES.nombre}</strong>. Ingeniero en Informática egresado de <strong className="font-semibold text-white">Duoc UC</strong>, enfocado en desarrollo Full Stack y tecnologías web modernas. Construyo aplicaciones rápidas, escalables y orientadas a resolver problemas reales de negocio.
+              {DATOS_PERSONALES.biografia.map((fragmento, indice) =>
+                fragmento.resaltado ? (
+                  <strong key={indice} className="font-semibold text-white">{fragmento.texto}</strong>
+                ) : (
+                  <span key={indice}>{fragmento.texto}</span>
+                )
+              )}
             </p>
 
-            {/* Micro-tarjetas de datos rápidos (3 en fila desde sm:, una debajo de otra en celular) */}
+            {/* Micro-tarjetas de datos rápidos (3 en fila desde sm:, una debajo de otra en celular).
+                Antes eran 3 bloques copiados; ahora un .map dibuja una por cada elemento de datosRapidos */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              {/* Mini-card 1: Ubicación */}
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
-                <MapPin className="w-4 h-4 text-purple-400 shrink-0" />
-                <div>
-                  <p className="text-[10px] font-mono uppercase text-zinc-500">Ubicación</p>
-                  <p className="text-xs font-semibold text-zinc-200">{DATOS_PERSONALES.ubicacion}</p>
-                </div>
-              </div>
+              {DATOS_PERSONALES.datosRapidos.map((dato) => {
+                // Busca en el diccionario el ícono que corresponde a esta mini-card.
+                // Va con mayúscula porque se usa como componente: <Icono />
+                const Icono = ICONOS_DATOS_RAPIDOS[dato.icono];
 
-              {/* Mini-card 2: Título profesional */}
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
-                <GraduationCap className="w-4 h-4 text-purple-400 shrink-0" />
-                <div>
-                  <p className="text-[10px] font-mono uppercase text-zinc-500">Título</p>
-                  <p className="text-xs font-semibold text-zinc-200">Ing. en Informática</p>
-                </div>
-              </div>
-
-              {/* Mini-card 3: Enfoque */}
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
-                <Code2 className="w-4 h-4 text-purple-400 shrink-0" />
-                <div>
-                  <p className="text-[10px] font-mono uppercase text-zinc-500">Enfoque</p>
-                  <p className="text-xs font-semibold text-zinc-200">Full Stack & Datos</p>
-                </div>
-              </div>
+                return (
+                  // Mini-card: ícono morado a la izquierda, etiqueta + valor a la derecha
+                  <div key={dato.icono} className="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
+                    <Icono className="w-4 h-4 text-purple-400 shrink-0" />
+                    <div>
+                      <p className="text-[10px] font-mono uppercase text-zinc-500">{dato.etiqueta}</p>
+                      <p className="text-xs font-semibold text-zinc-200">{dato.valor}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Botones de Acción */}
@@ -146,11 +158,11 @@ export const HeroSection: React.FC = () => {
                   className="w-72 h-80 sm:w-80 sm:h-96 object-cover rounded-xl"
                 />
 
-                {/* Etiqueta flotante inferior (sobre la foto): nombre + "Software Developer" + punto verde */}
+                {/* Etiqueta flotante inferior (sobre la foto): nombre + cargo + punto verde */}
                 <div className="absolute bottom-5 left-5 right-5 p-3 rounded-xl bg-[#09090b]/90 backdrop-blur-md border border-zinc-800 flex items-center justify-between">
                   <div>
                     <p className="text-xs font-bold text-white leading-none">{DATOS_PERSONALES.nombre}</p>
-                    <p className="text-[10px] font-mono text-zinc-400 mt-0.5">Software Developer</p>
+                    <p className="text-[10px] font-mono text-zinc-400 mt-0.5">{DATOS_PERSONALES.cargo}</p>
                   </div>
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 </div>

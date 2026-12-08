@@ -2,7 +2,8 @@ import React from 'react';
 import { Award, FileText, ExternalLink, ShieldCheck } from 'lucide-react';
 import { CERTIFICACIONES } from '../../data/certificaciones.data';
 import { SectionTitle } from '../ui/SectionTitle';
-import { useCursorGlow } from '../../hooks/useCursorGlow';
+import { Card } from '../ui/Card';
+import { Badge } from '../ui/Badge';
 
 /**
  * ============================================================================
@@ -21,6 +22,12 @@ import { useCursorGlow } from '../../hooks/useCursorGlow';
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/certificaciones.data.ts
  * El título universitario es el elemento con id 'duoc-degree'; todos los demás
  * se muestran como cursos en la grilla.
+ *
+ * ARCHIVOS CONECTADOS:
+ *   - data/certificaciones.data.ts → el título y los cursos
+ *   - ui/Card.tsx                  → las tarjetas (con el efecto de luz incluido)
+ *   - ui/Badge.tsx                 → institución, habilidades y fechas
+ *   - public/docs/                 → PDF del certificado de título
  * ============================================================================
  */
 export const CertificationsSection: React.FC = () => {
@@ -29,11 +36,10 @@ export const CertificationsSection: React.FC = () => {
   // .filter → devuelve una LISTA con todos los que cumplan la condición
   const tituloUniversitario = CERTIFICACIONES.find((c) => c.id === 'duoc-degree');
   const cursosCertificaciones = CERTIFICACIONES.filter((c) => c.id !== 'duoc-degree');
-  const {handleMouseMove} = useCursorGlow(); // Efecto de brillo en las cards/
 
   return (
     // id="certifications" es el ancla a la que salta el link "Certificaciones" del Navbar
-    <section id="certifications" className="py-24 bg-gradient-to-b from-[#140d22] via-[#0f0b18] to-[#0b0813] relative">
+    <section id="certifications" className="py-24 bg-linear-to-b from-[#140d22] via-[#0f0b18] to-[#0b0813] relative">
 
       {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-6xl) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,13 +56,14 @@ export const CertificationsSection: React.FC = () => {
            ================================================================== */}
         {/* "tituloUniversitario && (...)" = solo se dibuja si existe en los datos */}
         {tituloUniversitario && (
-          // Envoltorio: solo agrega margen inferior (mb-10) para separarla de la grilla
-          <div
-          onMouseMove={handleMouseMove}
-          className="mb-10">
-            {/* LA CARD del título universitario.
-                En celular los elementos van en columna; desde md: en fila (texto | botón) */}
-            <div className=" interactive-card p-6 sm:p-8 rounded-2xl bg-[#121215] border border-purple-500/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          // LA CARD del título universitario (variante 'destacada' = borde morado).
+          // mb-10 la separa de la grilla. En celular los elementos van en columna;
+          // desde md: en fila (texto | botón).
+          // Antes había un <div> envoltorio solo para el margen; ya no hace falta.
+          <Card
+            variante="destacada"
+            className="mb-10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          >
 
               {/* Lado izquierdo: ícono + textos */}
               <div className="flex items-start gap-4">
@@ -68,9 +75,9 @@ export const CertificationsSection: React.FC = () => {
                 <div>
                   {/* Etiqueta morada con la institución + fecha */}
                   <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded border border-purple-500/30">
+                    <Badge variante="acento" className="font-bold uppercase tracking-wider">
                       {tituloUniversitario.institucion}
-                    </span>
+                    </Badge>
                     <span className="text-xs font-mono text-zinc-400">
                       • {tituloUniversitario.fecha}
                     </span>
@@ -89,9 +96,7 @@ export const CertificationsSection: React.FC = () => {
                   {/* Etiquetas de habilidades: una cajita por cada habilidad */}
                   <div className="flex flex-wrap gap-1.5 mt-3">
                     {tituloUniversitario.habilidades.map((hab) => (
-                      <span key={hab} className="text-xs font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">
-                        {hab}
-                      </span>
+                      <Badge key={hab}>{hab}</Badge>
                     ))}
                   </div>
                 </div>
@@ -112,8 +117,7 @@ export const CertificationsSection: React.FC = () => {
                 </div>
               )}
 
-            </div>
-          </div>
+          </Card>
         )}
 
         {/* ==================================================================
@@ -124,12 +128,9 @@ export const CertificationsSection: React.FC = () => {
           {/* Recorre los cursos y dibuja una card por cada uno. "cert" es el curso actual */}
           {cursosCertificaciones.map((cert) => (
 
-            // Cards de cada certificado y curso
-            <div
-              key={cert.id}
-              onMouseMove={handleMouseMove}
-              className=" interactive-card p-6 rounded-2xl bg-[#121215]/90 border border-zinc-800 hover:border-purple-500/40 shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
+            // LA CARD de cada curso (variante 'base' por defecto, con efecto de luz).
+            // El "key" se puede poner directo en un componente propio como Card.
+            <Card key={cert.id} className="p-6 flex flex-col justify-between">
               {/* Parte superior de la card (todo menos el enlace del pie) */}
               <div>
                 {/* Cabecera de la tarjeta: ícono + nombre + institución a la izquierda, fecha a la derecha */}
@@ -149,9 +150,9 @@ export const CertificationsSection: React.FC = () => {
                   </div>
 
                   {/* Fecha (cajita en la esquina superior derecha) */}
-                  <span className="text-[11px] font-mono text-zinc-400 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800 whitespace-nowrap">
+                  <Badge tamano="sm" className="whitespace-nowrap">
                     {cert.fecha}
-                  </span>
+                  </Badge>
                 </div>
 
                 {/* Descripción */}
@@ -162,12 +163,7 @@ export const CertificationsSection: React.FC = () => {
                 {/* Etiquetas de habilidades */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {cert.habilidades.map((hab) => (
-                    <span
-                      key={hab}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
-                    >
-                      {hab}
-                    </span>
+                    <Badge key={hab} tamano="sm">{hab}</Badge>
                   ))}
                 </div>
 
@@ -194,7 +190,7 @@ export const CertificationsSection: React.FC = () => {
                   </a>
                 </div>
               )}
-            </div>
+            </Card>
           ))}
         </div>
 

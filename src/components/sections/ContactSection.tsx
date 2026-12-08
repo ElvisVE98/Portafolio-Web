@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Check, Send } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '../ui/SocialIcons';
 import { DATOS_PERSONALES } from '../../data/personal.data';
-import { useCursorGlow } from '../../hooks/useCursorGlow';
-
+import { Card } from '../ui/Card';
 
 /**
  * ============================================================================
@@ -22,6 +21,11 @@ import { useCursorGlow } from '../../hooks/useCursorGlow';
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/personal.data.ts
  * (correo, ubicación, disponibilidad y links de redes vienen de DATOS_PERSONALES).
  * Los textos fijos (título, etiqueta) se editan directamente en este archivo.
+ *
+ * ARCHIVOS CONECTADOS:
+ *   - data/personal.data.ts → correo, ubicación, disponibilidad, redes
+ *   - ui/Card.tsx           → la card (variante 'acento', con efecto de luz)
+ *   - ui/SocialIcons.tsx    → íconos de LinkedIn y GitHub
  * ============================================================================
  */
 export const ContactSection: React.FC = () => {
@@ -37,34 +41,28 @@ export const ContactSection: React.FC = () => {
     setTimeout(() => setEstaCopiado(false), 2500);           // A los 2,5 s vuelve a "Copiar correo"
   };
 
-  const {handleMouseMove} = useCursorGlow(); // Efecto de brillo en las cards/
-
   return (
     // id="contact" es el ancla a la que saltan el link "Contacto" del Navbar
     // y el botón "Contáctame" del Hero
     <section
       id="contact"
-      className="pt-24 pb-16 relative overflow-hidden bg-gradient-to-b from-[#0b0813] via-[#1a0b2e]/40 to-[#0e071a]"
+      className="pt-24 pb-16 relative overflow-hidden bg-linear-to-b from-[#0b0813] via-[#1a0b2e]/40 to-[#0e071a]"
     >
       
       {/* Resplandor ambiental púrpura suave de fondo.
           Es un círculo de 650px muy difuminado (blur-3xl) centrado detrás de la card.
           pointer-events-none = no recibe clics ni el mouse */}
-      
-      <div 
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
       {/* Contenedor que centra la card y limita su ancho máximo (max-w-4xl).
           text-center centra todos los textos de adentro */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
 
+        {/* LA CARD de contacto (variante 'acento': fondo morado oscuro y esquinas
+            más redondeadas). Card ya trae el efecto de luz que sigue al cursor */}
+        <Card variante="acento" className="py-14 px-6 sm:px-12">
 
-        {/* LA CARD de contacto (recuadro morado oscuro con bordes redondeados).
-            onMouseMove + interactive-card = efecto de brillo que sigue al cursor */}
-        <div
-        onMouseMove={handleMouseMove}
-        className=" interactive-card py-14 px-6 sm:px-12 rounded-3xl bg-[#120a1f]/85 border border-purple-500/20 shadow-2xl shadow-purple-950/40 backdrop-blur-2xl">
-          
           {/* Subtítulo monoespaciado (la "pastilla" morada de arriba) */}
           <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-mono font-bold mb-4">
             <span>¿Hablamos de un proyecto?</span>
@@ -144,7 +142,7 @@ export const ContactSection: React.FC = () => {
             </a>
           </div>
 
-        </div>
+        </Card>
 
       </div>
     </section>

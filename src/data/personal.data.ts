@@ -2,36 +2,59 @@
  * ============================================================================
  * ARCHIVO: src/data/personal.data.ts
  * PROPÓSITO: Información personal, datos de contacto, enlaces y biografía.
+ *
+ * MOLDE:       src/types/personal.types.ts (interface DatosPersonales)
+ * LO MUESTRAN: HeroSection   → nombre, cargo, títulos, disponibilidad, biografía, mini-cards
+ *              ContactSection → ubicación, disponibilidad, correo, redes
+ *              Navbar        → ruta del CV
+ *              Footer        → nombre, correo, redes
  * ============================================================================
  */
 
-export interface ItemHabilidad {
-  nombre: string;
-  categoria: 'web' | 'datos';
-}
+import { DatosPersonales } from '../types/personal.types';
 
-export interface GrupoHabilidades {
-  titulo: string;
-  categoria: 'web' | 'datos';
-  habilidades: string[];
-}
+// Valores que se usan en más de un lugar de este archivo.
+// Se escriben una sola vez aquí para no repetirlos (y no olvidar cambiar uno).
+const NOMBRE = 'Elvis Velasquez';
+const UBICACION = 'Santiago, Chile';
 
-export const DATOS_PERSONALES = {
+export const DATOS_PERSONALES: DatosPersonales = {
   // Tu nombre completo visible
-  nombre: 'Elvis Velasquez',
+  nombre: NOMBRE,
 
-  // Título principal en el Hero
+  // Cargo que aparece en la etiqueta flotante sobre tu foto
+  cargo: 'Software Developer',
+
+  // Título principal en el Hero (dos líneas: la segunda va en color)
   titulo: 'Desarrollo Web',
   tituloResaltado: 'Código que resuelve.',
 
-  // Texto del indicador de disponibilidad
+  // Texto del indicador de disponibilidad (junto al punto parpadeante)
   textoDisponibilidad: 'Disponible para nuevos retos (Híbrido / Remoto)',
 
-  // Biografía profesional
-  descripcion: `Hola, soy Elvis Velasquez. Ingeniero en Informática egresado de Duoc UC, enfocado en desarrollo Full Stack y tecnologías web modernas. He desarrollado proyectos y aplicaciones internas utilizando React, JavaScript, TypeScript, Node.js y PostgreSQL, combinando frontend, backend y consumo de APIs REST. Actualmente continúo fortaleciendo mis conocimientos en desarrollo web moderno, aprendiendo constantemente y construyendo nuevas soluciones.`,
+  // Biografía del Hero, dividida en fragmentos.
+  // Los que tienen "resaltado: true" se muestran en negrita y blanco.
+  // OJO: los espacios al inicio/final de cada texto son los que separan las palabras.
+  biografia: [
+    { texto: 'Hola, soy ' },
+    { texto: NOMBRE, resaltado: true },
+    { texto: '. Ingeniero en Informática egresado de ' },
+    { texto: 'Duoc UC', resaltado: true },
+    {
+      texto:
+        ', enfocado en desarrollo Full Stack y tecnologías web modernas. Construyo aplicaciones rápidas, escalables y orientadas a resolver problemas reales de negocio.'
+    }
+  ],
 
-  // Ubicación y disponibilidad laboral
-  ubicacion: 'Santiago, Chile',
+  // Mini-cards del Hero. "icono" es una clave que HeroSection convierte en ícono
+  datosRapidos: [
+    { icono: 'ubicacion', etiqueta: 'Ubicación', valor: UBICACION },
+    { icono: 'titulo', etiqueta: 'Título', valor: 'Ing. en Informática' },
+    { icono: 'enfoque', etiqueta: 'Enfoque', valor: 'Full Stack & Datos' }
+  ],
+
+  // Ubicación y disponibilidad laboral (se muestran en Contacto)
+  ubicacion: UBICACION,
   disponibilidad: 'Disponible para proyectos de Desarrollo Full Stack, Inteligencia de Negocios, Automatización y Análisis de Datos (Remoto / Híbrido).',
 
   // Correo de contacto principal
@@ -44,31 +67,5 @@ export const DATOS_PERSONALES = {
   redesSociales: {
     linkedin: 'https://www.linkedin.com/in/elvisvelasquez-dev',
     github: 'https://github.com/ElvisVE98'
-  },
-
-  // Grupos de habilidades técnicas
-  gruposHabilidades: [
-    {
-      titulo: 'Desarrollo Web & Backend',
-      categoria: 'web' as const,
-      habilidades: [
-        'Frontend: HTML, CSS, Tailwind CSS, React',
-        'Backend: Node.js, Express',
-        'Lenguajes: JavaScript, TypeScript',
-        'APIs: Consumo e integración (Axios, REST)',
-        'Bases de datos: SQL Server, PostgreSQL (Supabase)',
-        'Control de versiones: Git / GitHub'
-      ]
-    },
-    {
-      titulo: 'Automatización & Datos',
-      categoria: 'datos' as const,
-      habilidades: [
-        'Power Automate',
-        'Power Apps',
-        'Power BI',
-        'Excel Avanzado (Macros VBA) / SQL Server'
-      ]
-    }
-  ]
+  }
 };

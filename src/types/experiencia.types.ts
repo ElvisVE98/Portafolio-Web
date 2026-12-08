@@ -1,7 +1,10 @@
 /**
  * ============================================================================
- * ARCHIVO: src/types/experiencia.tipos.ts
- * PROPÓSITO: Define las interfaces para la experiencia laboral en español.
+ * ARCHIVO: src/types/experiencia.types.ts
+ * PROPÓSITO: Define la forma de cada empleo de la trayectoria y sus logros.
+ *
+ * LO USA:     src/data/experiencia.data.ts (EXPERIENCIAS)
+ * LO MUESTRA: src/components/sections/ExperienceSection.tsx
  * ============================================================================
  */
 

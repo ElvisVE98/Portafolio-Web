@@ -2,7 +2,8 @@ import React from 'react';
 import { Briefcase, Calendar, Building2, CheckCircle2 } from 'lucide-react';
 import { EXPERIENCIAS } from '../../data/experiencia.data';
 import { SectionTitle } from '../ui/SectionTitle';
-import {useCursorGlow} from '../../hooks/useCursorGlow';
+import { Card } from '../ui/Card';
+import { Badge } from '../ui/Badge';
 
 /**
  * ============================================================================
@@ -18,15 +19,15 @@ import {useCursorGlow} from '../../hooks/useCursorGlow';
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/experiencia.data.ts
  * Este archivo solo define CÓMO se ve; los textos vienen de EXPERIENCIAS.
+ *
+ * ARCHIVOS CONECTADOS:
+ *   - data/experiencia.data.ts → los empleos
+ *   - ui/Card.tsx              → la tarjeta (con el efecto de luz incluido)
+ *   - ui/Badge.tsx             → la etiqueta de la fecha
  * ============================================================================
  */
 export const ExperienceSection: React.FC = () => {
-
-//* Efecto de brillo en las cards */
-  const { handleMouseMove } = useCursorGlow(); 
-  
   return (
-
     // id="experience" es el ancla a la que salta el link "Trayectoria" del Navbar
     <section id="experience" className="py-24 bg-linear-to-b from-[#0c0a12] via-[#0f0b18] to-[#140d22] relative">
 
@@ -60,15 +61,9 @@ export const ExperienceSection: React.FC = () => {
               />
 
               {/* Tarjeta de Experiencia (LA CARD).
-                  - onMouseMove + interactive-card = efecto de brillo que sigue al cursor
-                  - El fondo/borde cambia según si es el empleo actual (esActual) */}
-              <div 
-              onMouseMove={handleMouseMove}
-              className={`interactive-card p-6 sm:p-8 rounded-2xl transition-all duration-300 border ${
-                exp.esActual
-                  ? 'bg-[#121215] border-purple-500/30 shadow-xl'
-                  : 'bg-[#121215]/80 border-zinc-800/80 hover:border-purple-500/30'
-              }`}>
+                  - Card ya trae el efecto de luz que sigue al cursor
+                  - Si es el empleo actual usa la variante 'destacada' (borde morado) */}
+              <Card variante={exp.esActual ? 'destacada' : 'base'} className="p-6 sm:p-8">
                 
                 {/* Cabecera del puesto: cargo + empresa a la izquierda, fecha a la derecha.
                     La línea gris de abajo es su "border-b" */}
@@ -90,11 +85,12 @@ export const ExperienceSection: React.FC = () => {
                     </p>
                   </div>
                   
-                  {/* Fecha / Período */}
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 bg-zinc-900 px-3 py-1 rounded-lg w-fit border border-zinc-800">
+                  {/* Fecha / Período (Badge grande con ícono de calendario).
+                      w-fit = que no se estire a todo el ancho en celular */}
+                  <Badge tamano="lg" className="w-fit">
                     <Calendar className="w-3.5 h-3.5 text-purple-400" />
                     {exp.periodo}
-                  </span>
+                  </Badge>
                 </div>
 
                 {/* Resumen del rol */}
@@ -120,7 +116,7 @@ export const ExperienceSection: React.FC = () => {
                   </div>
                 )}
 
-              </div>
+              </Card>
             </div>
           ))}
 

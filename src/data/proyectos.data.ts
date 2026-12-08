@@ -2,6 +2,11 @@
  * ============================================================================
  * ARCHIVO: src/data/proyectos.data.ts
  * PROPÓSITO: Lista de proyectos destacados de Elvis Velásquez en español.
+ *
+ * MOLDE:      src/types/proyectos.types.ts (interface Proyecto)
+ * LO MUESTRA: src/components/sections/ProjectsSection.tsx
+ * El proyecto con "esDestacado: true" sale arriba en una card grande.
+ * Capturas de pantalla → public/img/projects/
  * ============================================================================
  */
 

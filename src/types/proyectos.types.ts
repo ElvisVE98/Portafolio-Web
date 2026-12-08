@@ -1,7 +1,10 @@
 /**
  * ============================================================================
- * ARCHIVO: src/types/proyectos.tipos.ts
- * PROPÓSITO: Define las interfaces y tipos para los proyectos en español.
+ * ARCHIVO: src/types/proyectos.types.ts
+ * PROPÓSITO: Define la forma de un proyecto y las categorías del filtro.
+ *
+ * LO USA:     src/data/proyectos.data.ts (PROYECTOS)
+ * LO MUESTRA: src/components/sections/ProjectsSection.tsx
  * ============================================================================
  */
 
@@ -46,7 +49,7 @@ export interface Proyecto {
   /** Texto de la insignia (ej: 'PROYECTO ESTRELLA') */
   insigniaDestacado?: string;
 
-  /** Tu rol en el proyecto */
+  /** Tu rol en el proyecto (aún no se muestra; reservado para los casos de estudio de la Fase 4) */
   rol?: string;
 
   /** Columnas con el detalle de arquitectura (solo proyecto estrella) */
@@ -58,7 +61,7 @@ export interface Proyecto {
   /** Enlace al sitio web en vivo */
   enlaceDemo?: string;
 
-  /** Enlace al repositorio de GitHub */
+  /** Enlace al repositorio de GitHub (aún no se muestra; se puede agregar un botón en las cards) */
   enlaceGithub?: string;
 
   /** Ruta a la captura de pantalla en public/img/projects/ */

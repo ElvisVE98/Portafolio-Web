@@ -2,6 +2,11 @@
  * ============================================================================
  * ARCHIVO: src/data/experiencia.data.ts
  * PROPÓSITO: Trayectoria laboral e historial profesional real de Elvis Velásquez.
+ *
+ * MOLDE:      src/types/experiencia.types.ts (interface ItemExperiencia)
+ * LO MUESTRA: src/components/sections/ExperienceSection.tsx
+ * El orden de la lista es el orden en pantalla (de arriba hacia abajo).
+ * "esActual: true" pinta el empleo con borde y punto morado.
  * ============================================================================
  */
 

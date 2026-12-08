@@ -1,54 +1,68 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Paleta Linear / Raycast (Carbón Profundo + Acento Ámbar/Oro Cálido)
+   ARCHIVO: src/index.css
+   PROPÓSITO: Estilos globales del sitio y todo lo que Tailwind no trae hecho.
+
+   ÍNDICE:
+     1. Tokens de diseño (@theme)   → fuentes y colores con nombre propio
+     2. Estilos base del documento  → fondo y color de texto de toda la página
+     3. Cinta infinita (marquee)    → la usa ui/CintaTecnologias.tsx
+     4. Barra de desplazamiento     → scrollbar personalizada
+     5. Efecto de luz en las cards  → la usa ui/Card.tsx (+ hooks/useCursorGlow.ts)
+
+   ¿Clase propia o de Tailwind? Si la encuentras definida aquí con un punto
+   delante (ej: .animate-marquee-left), es propia. Si no, es de Tailwind.
    ========================================================================== */
 
-@theme {
-  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  
-  --color-brand-accent: #f59e0b;    /* Ámbar cálido principal */
-  --color-brand-accent-light: #fbbf24;
-  --color-bg-base: #09090b;         /* Negro carbón neutro puro (Cero azul) */
-  --color-bg-surface: #121215;      /* Superficie de tarjetas */
-  --color-bg-surface-elevated: #18181b;
-}
 
 /* ==========================================================================
-   Estilos Base del Documento
+   1. TOKENS DE DISEÑO
+   Tailwind v4 crea clases automáticamente a partir de estas variables:
+   --color-bg-surface → bg-bg-surface, text-bg-surface, border-bg-surface...
+   --font-mono        → font-mono
+
+   ⚠️ PENDIENTE (ROADMAP Fase 1.2): los componentes todavía escriben los
+   colores a mano (bg-[#121215], purple-500...). Cuando se elija la paleta
+   propia, se actualizan estos valores y se reemplazan esos colores por tokens.
+   Los valores de abajo ya coinciden con lo que se ve hoy en pantalla.
+   ========================================================================== */
+@theme {
+  /* Fuentes (se cargan desde Google Fonts en index.html) */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Color de acento (hoy: morado, igual a purple-500 / purple-400 de Tailwind) */
+  --color-brand-accent: #a855f7;
+  --color-brand-accent-light: #c084fc;
+
+  /* Fondos */
+  --color-bg-base: #09090b;             /* Fondo general de la página (casi negro) */
+  --color-bg-surface: #121215;          /* Fondo de las cards */
+  --color-bg-surface-elevated: #18181b; /* Superficie un nivel más clara */
+}
+
+
+/* ==========================================================================
+   2. ESTILOS BASE DEL DOCUMENTO
    ========================================================================== */
 body {
   font-family: var(--font-sans);
   background-color: #09090b;
   color: #f4f4f5;
-  overflow-x: hidden;
+  overflow-x: hidden; /* Evita scroll horizontal por las cintas animadas */
 }
 
-/* Patrón de fondo sutil con cuadrícula de puntos neutros */
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
 
 /* ==========================================================================
-   Efecto Glassmorphism Neutro (Carbón + Borde Zinc sutil)
-   ========================================================================== */
-.glass-panel {
-  background: rgba(18, 18, 21, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
+   3. CINTA INFINITA (MARQUEE)
+   Usada por: src/components/ui/CintaTecnologias.tsx
 
-.glass-panel:hover {
-  border-color: rgba(245, 158, 11, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-}
-
-/* ==========================================================================
-   Animación Infinite Marquee (Cinta Continua)
+   ⚠️ El -25% está ligado a que CintaTecnologias repite cada lista 4 veces
+   (25% = 1 copia exacta). Si cambias uno, cambia el otro.
    ========================================================================== */
+
+/* Coreografía hacia la izquierda: de 0 a -25% de su propio ancho */
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);
@@ -58,6 +72,7 @@ body {
   }
 }
 
+/* Coreografía hacia la derecha: la misma, pero al revés */
 @keyframes marquee-right {
   0% {
     transform: translateX(-25%);
@@ -67,6 +82,8 @@ body {
   }
 }
 
+/* Clases que aplican la coreografía. "25s" = duración de una vuelta
+   (más bajo = más rápido). "linear" = velocidad constante. "infinite" = sin fin */
 .animate-marquee-left {
   display: flex;
   width: max-content;
@@ -79,7 +96,7 @@ body {
   animation: marquee-right 25s linear infinite;
 }
 
-/* Pausar la animación cuando el usuario pasa el mouse por encima */
+/* Pausar todas las cintas cuando el mouse está encima del contenedor */
 .marquee-container:hover .animate-marquee-left,
 .marquee-container:hover .animate-marquee-right {
   animation-play-state: paused;
@@ -91,7 +108,10 @@ body {
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/* Barra de desplazamiento personalizada y sobria */
+
+/* ==========================================================================
+   4. BARRA DE DESPLAZAMIENTO (Chrome, Edge, Safari)
+   ========================================================================== */
 ::-webkit-scrollbar {
   width: 7px;
 }
@@ -111,38 +131,44 @@ body {
 
 
 /* ==========================================================================
-   Animación Linternas en Cards
-   ========================================================================== */
+   5. EFECTO DE LUZ EN LAS CARDS ("linterna" que sigue al cursor)
+   Usada por: src/components/ui/Card.tsx (cuando conBrillo es true)
 
-   .interactive-card {
-    position: relative; /* Referencia para que ::before cubra solo esta card */
-    overflow: hidden;   /* Recorta el brillo respetando el border-radius */
-  }
-  
+   Cómo funciona:
+     1. hooks/useCursorGlow.ts guarda la posición del mouse en --glow-x / --glow-y
+     2. Aquí, el pseudo-elemento ::before dibuja un círculo de luz en esa posición
+     3. Solo se ve mientras el mouse está encima (:hover)
+   ========================================================================== */
+.interactive-card {
+  position: relative; /* Referencia para que ::before cubra solo esta card */
+  overflow: hidden;   /* Recorta el brillo respetando el border-radius */
+}
+
+.interactive-card::before {
+  content: '';
+  pointer-events: none; /* CRÍTICO: deja pasar los clics a botones y enlaces */
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 280ms ease;
+
+  /* Foco circular de 460px centrado en la posición del cursor.
+     Si aún no hay posición (50%), queda centrado en la card */
+  background: radial-gradient(
+    460px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(168, 85, 247, 0.25),
+    transparent 65%
+  );
+}
+
+.interactive-card:hover::before {
+  opacity: 1;
+}
+
+/* Accesibilidad: sin transición si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
   .interactive-card::before {
-    content: '';
-    pointer-events: none; /* CRÍTICO: deja pasar los clics a botones y enlaces */
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 280ms ease;
-  
-    /* Foco circular de 460px centrado en la posición del cursor */
-    background: radial-gradient(
-      460px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      rgba(168, 85, 247, 0.25),
-      transparent 65%
-    );
+    transition: none;
   }
-  
-  .interactive-card:hover::before {
-    opacity: 1;
-  }
-  
-  /* Accesibilidad: sin transición si el usuario prefiere menos movimiento */
-  @media (prefers-reduced-motion: reduce) {
-    .interactive-card::before {
-      transition: none;
-    }
-  }
+}

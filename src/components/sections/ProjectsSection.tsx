@@ -3,6 +3,8 @@ import { ExternalLink, FolderGit2, Layers, Image as ImageIcon } from 'lucide-rea
 import { PROYECTOS } from '../../data/proyectos.data';
 import { CategoriaProyecto } from '../../types/proyectos.types';
 import { SectionTitle } from '../ui/SectionTitle';
+import { Card } from '../ui/Card';
+import { Badge } from '../ui/Badge';
 
 /**
  * ============================================================================
@@ -21,6 +23,13 @@ import { SectionTitle } from '../ui/SectionTitle';
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/proyectos.data.ts
  * Capturas de pantalla → public/img/projects/*.png
+ *
+ * ARCHIVOS CONECTADOS:
+ *   - data/proyectos.data.ts   → los proyectos
+ *   - types/proyectos.types.ts → CategoriaProyecto (los valores del filtro)
+ *   - ui/Card.tsx              → las tarjetas (aquí SIN efecto de luz: conBrillo={false},
+ *                                para no teñir las capturas de pantalla)
+ *   - ui/Badge.tsx             → insignia y etiquetas de tecnologías
  * ============================================================================
  */
 export const ProjectsSection: React.FC = () => {
@@ -49,7 +58,7 @@ export const ProjectsSection: React.FC = () => {
 
   return (
     // id="projects" es el ancla del link "Proyectos" del Navbar y del botón "Ver Proyectos" del Hero
-    <section id="projects" className="py-24 bg-gradient-to-b from-[#140d22] via-[#1b1030] to-[#140d22] relative">
+    <section id="projects" className="py-24 bg-linear-to-b from-[#140d22] via-[#1b1030] to-[#140d22] relative">
 
       {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-6xl) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,18 +75,21 @@ export const ProjectsSection: React.FC = () => {
            ================================================================== */}
         {/* Solo se dibuja si algún proyecto tiene esDestacado: true */}
         {proyectoEstrella && (
-          // Envoltorio: solo agrega margen inferior (mb-14) para separarla del filtro
-          <div className="mb-14">
-            {/* LA CARD del proyecto estrella */}
-            <div className="relative rounded-2xl p-6 sm:p-8 bg-[#121215] border border-purple-500/30 shadow-2xl backdrop-blur-xl group">
-              
+          // LA CARD del proyecto estrella (variante 'destacada' = borde morado).
+          // mb-14 la separa del filtro. Sin efecto de luz, igual que antes.
+          <Card
+            variante="destacada"
+            conBrillo={false}
+            className="mb-14 relative p-6 sm:p-8 backdrop-blur-xl group"
+          >
+
               {/* Encabezado del proyecto estrella: insignia morada a la izquierda,
                   botón "Ver Proyecto en Vivo" a la derecha (solo si tiene enlaceDemo).
                   "a || b" = usa insigniaDestacado y, si está vacío, el texto 'PROYECTO ESTRELLA' */}
               <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-bold bg-purple-500/10 text-purple-300 border border-purple-500/30">
+                <Badge variante="acento" tamano="lg" className="font-bold">
                   {proyectoEstrella.insigniaDestacado || 'PROYECTO ESTRELLA'}
-                </span>
+                </Badge>
 
                 {proyectoEstrella.enlaceDemo && (
                   <a
@@ -126,17 +138,11 @@ export const ProjectsSection: React.FC = () => {
               {/* Etiquetas del proyecto estrella */}
               <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-800">
                 {proyectoEstrella.etiquetas.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-mono px-3 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800"
-                  >
-                    #{tag}
-                  </span>
+                  <Badge key={tag} tamano="lg">#{tag}</Badge>
                 ))}
               </div>
 
-            </div>
-          </div>
+          </Card>
         )}
 
         {/* ==================================================================
@@ -181,10 +187,13 @@ export const ProjectsSection: React.FC = () => {
           {proyectosFiltrados
             .filter((p) => !p.esDestacado || categoriaActiva !== 'todos')
             .map((proyecto) => (
-              // LA CARD de cada proyecto ("group" permite que los hijos reaccionen al hover de la card)
-              <div
+              // LA CARD de cada proyecto (variante 'base', sin efecto de luz para no teñir la captura).
+              // "group" permite que los hijos reaccionen al hover de la card (zoom de la imagen).
+              // Para probar el efecto de luz aquí, basta con borrar conBrillo={false}.
+              <Card
                 key={proyecto.id}
-                className="group rounded-2xl bg-[#121215]/90 border border-zinc-800 hover:border-purple-500/40 shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                conBrillo={false}
+                className="group flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* Espacio para la vista previa / captura de pantalla (proporción 16:9).
@@ -249,17 +258,12 @@ export const ProjectsSection: React.FC = () => {
                 <div className="p-6 pt-0">
                   <div className="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-800/80 mt-auto">
                     {proyecto.etiquetas.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800"
-                      >
-                        {tag}
-                      </span>
+                      <Badge key={tag} tamano="sm">{tag}</Badge>
                     ))}
                   </div>
                 </div>
 
-              </div>
+              </Card>
             ))}
         </div>
 
