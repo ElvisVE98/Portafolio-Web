@@ -1,6 +1,6 @@
 # Fase 5 — Página de detalle por proyecto
 
-> **Estado:** Borrador
+> **Estado:** aprobado
 > **Depende de:** Fase 4 (`specs/fase-4-contenido.md`): usa los campos `tipoProyecto`, `rol`, `casoEstudio` e `historia`.
 > **Fecha:** 2026-12-09
 > **Objetivo:** Que cada proyecto tenga su propia página (`/proyectos/<id>`), hecha con react-router, donde se lea su historia completa.
