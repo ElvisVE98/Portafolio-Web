@@ -175,8 +175,9 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
     - Una etiqueta visible en la card con el campo nuevo `tipoProyecto`: `En producción` / `Proyecto para cliente` / `Proyecto laboral · demo` / `Proyecto académico` / `Proyecto de práctica`.
     - Sin botón de GitHub (decisión 2026-12-09): `enlaceGithub` se borra del tipo.
   - **Hecho:** cada card muestra la etiqueta de tipo, el rol y el caso de estudio en 3 líneas (en lugar de la descripción); la card estrella lo muestra en 3 columnas. Textos de la interfaz en `ETIQUETAS_TIPO` y `TITULOS_CASO` (`ProjectsSection.tsx`).
-- [ ] **4.2 Formulario de contacto real** ⭐⭐
+- [x] **4.2 Formulario de contacto real** ⭐⭐
   - Con Formspree (sin backend propio). **Aprendes:** formularios controlados con `useState` y envío con `fetch`.
+  - **Hecho:** `ui/FormularioContacto.tsx` (4 estados de envío, honeypot, zona `aria-live`) en un panel de vidrio; Contacto en 2 columnas desde `lg` con el formulario primero en celular.
 
 ---
 

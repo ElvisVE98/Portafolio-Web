@@ -6,6 +6,7 @@
  * MOLDE:       src/types/personal.types.ts (interface DatosPersonales)
  * LO MUESTRAN: HeroSection   → nombre, cargo, títulos, disponibilidad, biografía, mini-cards
  *              ContactSection → ubicación, disponibilidad, correo, redes
+ *              FormularioContacto → id de Formspree y correo (mensaje de error)
  *              Navbar        → ruta del CV
  *              Footer        → nombre, correo, redes
  * ============================================================================
@@ -59,6 +60,10 @@ export const DATOS_PERSONALES: DatosPersonales = {
 
   // Correo de contacto principal
   correo: 'evelasquez_98@hotmail.com',
+
+  // Id del formulario de Formspree (formspree.io → formulario "portafolioweb").
+  // El formulario de Contacto envía los mensajes a https://formspree.io/f/xyejkwoz
+  idFormularioContacto: 'xyejkwoz',
 
   // Ruta a tu Curriculum Vitae en PDF (dentro de public/docs/)
   rutaCv: '/docs/CV - Evelasquez.pdf',

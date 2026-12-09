@@ -56,7 +56,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'Tareo — Gestor de Tareas Fullstack',
     categoria: 'fullstack',
     tipoProyecto: 'practica',
-    rol: 'Desarrollador full stack (proyecto completo)',
+    rol: 'Desarrollador full stack',
     rutaImagen: '/img/projects/tareo.webp',
     descripcion:
       'Aplicación fullstack de gestión de tareas construida con arquitectura moderna. Incluye autenticación completa con JWT, CRUD de tareas con filtros y buscador, dashboard con métricas en tiempo real y diseño responsive. Backend desplegado en Railway con PostgreSQL y frontend en Netlify.',
@@ -85,7 +85,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'Resolva — Sistema de Gestión de Tickets de Soporte',
     categoria: 'fullstack',
     tipoProyecto: 'laboral',
-    rol: 'Desarrollador full stack (proyecto completo)',
+    rol: 'Desarrollador full stack',
     rutaImagen: '/img/projects/resolva.webp',
     descripcion:
       'Plataforma fullstack de mesa de ayuda con control de acceso por roles (solicitante, soporte, administrador), auditoría completa de cambios de estado, adjuntos con URLs firmadas y paginación. Incluye flujo de autenticación con invitación por correo y recuperación de contraseña. Backend desplegado en Railway, frontend en Vercel.',
@@ -116,7 +116,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'V&L Group SpA — Sitio Web Corporativo',
     categoria: 'fullstack',
     tipoProyecto: 'produccion',
-    rol: 'Desarrollador full stack (proyecto completo)',
+    rol: 'Desarrollador full stack',
     rutaImagen: '/img/projects/VyLgroup.webp',
     descripcion:
       'Desarrollo completo de sitio web corporativo para empresa de externalización de RR.HH. y contabilidad. Incluye una landing page moderna con secciones informativas, formulario funcional conectado al correo corporativo vía EmailJS y un portal privado para clientes con autenticación contra base de datos MySQL, descarga de documentos y rutas protegidas.',
@@ -142,7 +142,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'InventaFlow — Gestión de Activos & Inventario',
     categoria: 'fullstack',
     tipoProyecto: 'laboral',
-    rol: 'Desarrollador full stack (proyecto completo)',
+    rol: 'Desarrollador full stack',
     rutaImagen: '/img/projects/inventaflow.webp',
     descripcion:
       'Plataforma web de gestión de inventario y activos desarrollada para uso empresarial real. Permite controlar equipos, dispositivos móviles, tablets y licencias de software asignadas a colaboradores, reemplazando planillas Excel. Incluye dashboard con KPIs y gráficos de costos por sucursal, historial de asignaciones y panel de administración.',
@@ -168,7 +168,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'Mercado Local — E-commerce Fullstack',
     categoria: 'fullstack',
     tipoProyecto: 'practica',
-    rol: 'Desarrollador full stack (proyecto completo)',
+    rol: 'Desarrollador full stack',
     rutaImagen: '/img/projects/mercado.webp',
     descripcion:
       'Plataforma de e-commerce desarrollada con tecnologías modernas. Incluye autenticación de usuarios, catálogo de productos con filtros y buscador, carrito de compras con Context API, historial de pedidos y página interactiva con animaciones GSAP.',
@@ -195,7 +195,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'FinChile — Dashboard Financiero',
     categoria: 'frontend',
     tipoProyecto: 'practica',
-    rol: 'Desarrollador frontend (proyecto completo)',
+    rol: 'Desarrollador frontend',
     rutaImagen: '/img/projects/finchile.webp',
     descripcion:
       'Aplicación web interactiva que consume la API de Mindicador.cl en tiempo real. Conversor de divisas multidireccional con TypeScript, gráficos históricos interactivos de los últimos 30 días con Chart.js y diseño responsive. Desplegada en Netlify con CI/CD.',
@@ -213,7 +213,7 @@ export const PROYECTOS: Proyecto[] = [
     titulo: 'EvenProd — Landing Page de Eventos',
     categoria: 'frontend',
     tipoProyecto: 'cliente',
-    rol: 'Desarrollador full stack (proyecto completo)',
+    rol: 'Desarrollador full stack',
     rutaImagen: '/img/projects/evenprod.webp',
     descripcion:
       'Plataforma web moderna y responsiva para productora de eventos de autor, desarrollada con React y Tailwind CSS. Incluye diseño Glassmorphism, bento grids, modal lightbox interactivo y formulario de cotizaciones validado.',

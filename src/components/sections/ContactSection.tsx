@@ -4,20 +4,26 @@ import { LinkedinIcon, GithubIcon } from '../ui/SocialIcons';
 import { DATOS_PERSONALES } from '../../data/personal.data';
 import { Card } from '../ui/Card';
 import { Aparecer } from '../ui/Aparecer';
+import { FormularioContacto } from '../ui/FormularioContacto';
 
 /**
  * ============================================================================
  * ARCHIVO: src/components/sections/ContactSection.tsx
- * PROPÓSITO: Sección de Contacto Directo con enlaces y copia de correo.
+ * PROPÓSITO: Sección de Contacto: formulario real (Fase 4.2), correo y redes.
  *
  * MAPA VISUAL (de arriba hacia abajo en pantalla):
  *   - Resplandor morado difuso detrás de todo (decorativo)
  *   - UNA SOLA CARD grande y centrada que contiene:
- *       1. Etiqueta "¿Hablamos de un proyecto?"
- *       2. Título "Vamos a crear soluciones que generan valor"
- *       3. Párrafo con ubicación y disponibilidad
- *       4. Botón morado con tu correo  +  botón gris "Copiar correo"
- *       5. Línea separadora y botones de LinkedIn / GitHub
+ *       1. Etiqueta "¿Hablamos de un proyecto?"            (centrada)
+ *       2. Título "Vamos a crear soluciones que generan valor" (centrado)
+ *       3. Párrafo con ubicación y disponibilidad           (centrado)
+ *       4. GRILLA de 2 columnas desde lg (alineada a la izquierda):
+ *            ┌─ Izquierda (lg: 5/12) ────────┐ ┌─ Derecha (lg: 7/12) ─────────┐
+ *            │ Botón con tu correo           │ │ <FormularioContacto />       │
+ *            │ Botón "Copiar correo"         │ │ Nombre · Correo · Mensaje    │
+ *            │ ── LinkedIn · GitHub          │ │ [ Enviar mensaje ] (violeta) │
+ *            └───────────────────────────────┘ └──────────────────────────────┘
+ *          En celular: una sola columna, con el FORMULARIO PRIMERO (order-*).
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/personal.data.ts
  * (correo, ubicación, disponibilidad y links de redes vienen de DATOS_PERSONALES).
@@ -25,6 +31,7 @@ import { Aparecer } from '../ui/Aparecer';
  *
  * ARCHIVOS CONECTADOS:
  *   - data/personal.data.ts → correo, ubicación, disponibilidad, redes
+ *   - ui/FormularioContacto.tsx → el formulario (campos, envío a Formspree y avisos)
  *   - ui/Card.tsx           → la card (variante 'acento', con efecto de luz)
  *   - ui/SocialIcons.tsx    → íconos de LinkedIn y GitHub
  * ============================================================================
@@ -85,68 +92,92 @@ export const ContactSection: React.FC = () => {
           </h2>
 
           {/* Disponibilidad y ubicación */}
-          <p className="text-texto-suave text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed font-light">
+          <p className="text-texto-suave text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed font-light">
             Actualmente resido en <strong className="text-texto font-semibold">{DATOS_PERSONALES.ubicacion}</strong> y estoy {DATOS_PERSONALES.disponibilidad}
           </p>
 
-          {/* Botones de acción directa: en celular uno debajo del otro, desde sm: lado a lado */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            
-            {/* Botón Principal: Abre el cliente de correo */}
-            <a
-              href={`mailto:${DATOS_PERSONALES.correo}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-acento hover:brightness-110 text-texto font-bold text-xs sm:text-sm font-mono shadow-lg hover:shadow-brillo motion-safe:hover:-translate-y-0.5 transition-all"
-            >
-              <Send className="w-4 h-4" />
-              <span>{DATOS_PERSONALES.correo}</span>
-            </a>
+          {/* GRILLA de 2 columnas (Fase 4.2): una columna en celular; desde lg, 12 columnas
+              repartidas 5 (correo y redes) + 7 (formulario).
+              text-left: el contenedor de la sección centra todo, pero las etiquetas
+              y los campos centrados se leen mal */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 text-left">
 
-            {/* Botón Secundario: Copiar correo al portapapeles.
-                "estaCopiado ? (A) : (B)" = si ya se copió muestra A (check), si no muestra B (copiar).
-                Los <> </> vacíos (Fragment) agrupan ícono + texto sin agregar un div extra */}
-            <button
-              onClick={copiarCorreo}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-superficie-alta/90 border border-borde hover:border-acento/40 text-texto-suave hover:text-texto font-semibold text-xs sm:text-sm font-mono transition-all"
-              title="Copiar dirección de correo"
-            >
-              {estaCopiado ? (
-                <>
-                  <Check className="w-4 h-4 text-acento-suave" />
-                  <span className="text-acento-suave">¡Copiado al portapapeles!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-texto-tenue" />
-                  <span>Copiar correo</span>
-                </>
-              )}
-            </button>
-          </div>
+            {/* COLUMNA DERECHA en PC: el formulario.
+                order-1 = en celular va PRIMERO; lg:order-2 = en PC pasa a la derecha */}
+            {/* relative + isolate: crean una "capa" propia, para que las manchas (-z-10)
+                queden detrás del formulario pero delante del fondo de la card */}
+            <div className="order-1 lg:order-2 lg:col-span-7 relative isolate">
 
-          {/* Enlaces de Redes Sociales. La línea gris de arriba es su "border-t".
-              target="_blank" abre el link en una pestaña nueva */}
-          <div className="pt-6 border-t border-borde flex items-center justify-center gap-3">
-            {/* Botón LinkedIn */}
-            <a
-              href={DATOS_PERSONALES.redesSociales.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie-alta border border-borde text-texto-suave hover:text-acento-suave hover:border-acento/40 text-xs font-mono font-semibold transition-all shadow-sm"
-            >
-              <LinkedinIcon className="w-4 h-4 text-acento-suave" />
-              <span>LinkedIn</span>
-            </a>
+              {/* Manchas violetas DECORATIVAS detrás del formulario: son lo que el vidrio
+                  desenfoca. Sin algo de color detrás, el efecto vidrio no se nota.
+                  aria-hidden: no son contenido; pointer-events-none: no tapan los clics */}
+              <div aria-hidden="true" className="pointer-events-none absolute -z-10 -top-6 -right-4 w-48 h-48 rounded-full bg-acento/40 blur-2xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -z-10 -bottom-6 -left-6 w-40 h-40 rounded-full bg-acento-suave/25 blur-2xl" />
 
-            {/* Botón GitHub */}
-            <a
-              href={DATOS_PERSONALES.redesSociales.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie-alta border border-borde text-texto-suave hover:text-acento-suave hover:border-acento/40 text-xs font-mono font-semibold transition-all shadow-sm"
-            >
-              <GithubIcon className="w-4 h-4 text-acento-suave" />
-              <span>GitHub</span>
-            </a>
+              <FormularioContacto />
+            </div>
+
+            {/* COLUMNA IZQUIERDA en PC: correo, copiar y redes.
+                order-2 = en celular va DESPUÉS del formulario; lg:order-1 = en PC a la izquierda */}
+            <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col gap-4">
+
+              {/* Botón de correo: abre tu programa de correo.
+                  Desde la Fase 4.2 es SECUNDARIO (gris): el violeta sólido es para "Enviar mensaje" */}
+              <a
+                href={`mailto:${DATOS_PERSONALES.correo}`}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-superficie-alta/90 border border-borde hover:border-acento/40 text-texto-suave hover:text-texto font-semibold text-xs sm:text-sm font-mono transition-all break-all"
+              >
+                <Send className="w-4 h-4 shrink-0 text-acento-suave" />
+                <span>{DATOS_PERSONALES.correo}</span>
+              </a>
+
+              {/* Botón Secundario: Copiar correo al portapapeles.
+                  "estaCopiado ? (A) : (B)" = si ya se copió muestra A (check), si no muestra B (copiar).
+                  Los <> </> vacíos (Fragment) agrupan ícono + texto sin agregar un div extra */}
+              <button
+                onClick={copiarCorreo}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-superficie-alta/90 border border-borde hover:border-acento/40 text-texto-suave hover:text-texto font-semibold text-xs sm:text-sm font-mono transition-all"
+                title="Copiar dirección de correo"
+              >
+                {estaCopiado ? (
+                  <>
+                    <Check className="w-4 h-4 text-acento-suave" />
+                    <span className="text-acento-suave">¡Copiado al portapapeles!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-texto-tenue" />
+                    <span>Copiar correo</span>
+                  </>
+                )}
+              </button>
+
+              {/* Enlaces de Redes Sociales. La línea gris de arriba es su "border-t".
+                  target="_blank" abre el link en una pestaña nueva */}
+              <div className="mt-2 pt-6 border-t border-borde flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                {/* Botón LinkedIn */}
+                <a
+                  href={DATOS_PERSONALES.redesSociales.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie-alta border border-borde text-texto-suave hover:text-acento-suave hover:border-acento/40 text-xs font-mono font-semibold transition-all shadow-sm"
+                >
+                  <LinkedinIcon className="w-4 h-4 text-acento-suave" />
+                  <span>LinkedIn</span>
+                </a>
+
+                {/* Botón GitHub */}
+                <a
+                  href={DATOS_PERSONALES.redesSociales.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie-alta border border-borde text-texto-suave hover:text-acento-suave hover:border-acento/40 text-xs font-mono font-semibold transition-all shadow-sm"
+                >
+                  <GithubIcon className="w-4 h-4 text-acento-suave" />
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
           </div>
 
         </Card>
