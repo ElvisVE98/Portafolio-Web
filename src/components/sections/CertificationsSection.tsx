@@ -4,6 +4,7 @@ import { CERTIFICACIONES } from '../../data/certificaciones.data';
 import { SectionTitle } from '../ui/SectionTitle';
 import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
+import { Aparecer } from '../ui/Aparecer';
 
 /**
  * ============================================================================
@@ -59,13 +60,14 @@ export const CertificationsSection: React.FC = () => {
            ================================================================== */}
         {/* "tituloUniversitario && (...)" = solo se dibuja si existe en los datos */}
         {tituloUniversitario && (
-          // LA CARD del título universitario (variante 'destacada' = borde morado).
-          // mb-10 la separa de la grilla. En celular los elementos van en columna;
-          // desde md: en fila (texto | botón).
-          // Antes había un <div> envoltorio solo para el margen; ya no hace falta.
+          // <Aparecer> (Fase 3.1): la card del título sube y aparece al llegar con el scroll.
+          // mb-10 (en el envoltorio) la separa de la grilla
+          <Aparecer className="mb-10">
+          {/* LA CARD del título universitario (variante 'destacada' = borde morado).
+              En celular los elementos van en columna; desde md: en fila (texto | botón) */}
           <Card
             variante="destacada"
-            className="mb-10 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+            className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
           >
 
               {/* Lado izquierdo: ícono + textos */}
@@ -121,6 +123,7 @@ export const CertificationsSection: React.FC = () => {
               )}
 
           </Card>
+          </Aparecer>
         )}
 
         {/* ==================================================================
@@ -128,12 +131,14 @@ export const CertificationsSection: React.FC = () => {
            ================================================================== */}
         {/* Contenedor de la grilla: 1 columna en celular, 2 en tablet (md), 3 en PC (lg) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Recorre los cursos y dibuja una card por cada uno. "cert" es el curso actual */}
-          {cursosCertificaciones.map((cert) => (
-
-            // LA CARD de cada curso (variante 'base' por defecto, con efecto de luz).
-            // El "key" se puede poner directo en un componente propio como Card.
-            <Card key={cert.id} className="p-6 flex flex-col justify-between">
+          {/* Recorre los cursos y dibuja una card por cada uno. "cert" es el curso actual.
+              <Aparecer> (Fase 3.1): igual que en Proyectos, el retraso depende de la columna
+              (indice % 3) y h-full mantiene todas las cards de una fila con la misma altura */}
+          {cursosCertificaciones.map((cert, indice) => (
+            <Aparecer key={cert.id} retraso={(indice % 3) * 0.1} className="h-full">
+            {/* LA CARD de cada curso (variante 'base' por defecto, con efecto de luz).
+                El "key" va en <Aparecer>, porque ahora es el elemento de afuera del .map() */}
+            <Card className="h-full p-6 flex flex-col justify-between">
               {/* Parte superior de la card (todo menos el enlace del pie) */}
               <div>
                 {/* Cabecera de la tarjeta: ícono + nombre + institución a la izquierda, fecha a la derecha */}
@@ -194,6 +199,7 @@ export const CertificationsSection: React.FC = () => {
                 </div>
               )}
             </Card>
+            </Aparecer>
           ))}
         </div>
 

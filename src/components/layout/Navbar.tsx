@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, FileDown } from 'lucide-react';
 import { DATOS_PERSONALES } from '../../data/personal.data';
+import { useSeccionActiva } from '../../hooks/useSeccionActiva';
 import logo from '../../assets/images/logo.webp'; // generado por npm run optimizar-imagenes
 
 /**
@@ -13,6 +14,8 @@ import logo from '../../assets/images/logo.webp'; // generado por npm run optimi
  *   - Derecha en PC (md o más): links a cada sección + botón "Descargar CV"
  *   - Derecha en celular: botón hamburguesa (☰ / ✕) que abre un menú desplegable
  *   - Al bajar más de 20px, la barra se vuelve semitransparente con desenfoque
+ *   - El enlace de la sección que se está viendo queda resaltado (Fase 3.2):
+ *     texto claro + rayita violeta debajo (PC) o barrita a la izquierda (celular)
  *
  * ¿DÓNDE SE EDITA?
  *   - Links del menú → arreglo enlacesNavegacion (más abajo en este archivo).
@@ -25,6 +28,22 @@ import logo from '../../assets/images/logo.webp'; // generado por npm run optimi
  *     El apellido usa un degradado de firma con tokens (acento-suave → acento).
  * ============================================================================
  */
+// Lista de enlaces de navegación.
+// Se usa dos veces: en el menú de PC y en el menú desplegable de celular.
+// Está FUERA del componente (Fase 3.2) para que sea siempre el MISMO arreglo: si estuviera
+// adentro, React crearía uno nuevo en cada redibujo y useSeccionActiva reiniciaría su
+// observador cada vez (su useEffect depende de la lista)
+const enlacesNavegacion = [
+  { nombre: 'Inicio', ruta: '#hero' },
+  { nombre: 'Trayectoria', ruta: '#experience' },
+  { nombre: 'Proyectos', ruta: '#projects' },
+  { nombre: 'Certificaciones', ruta: '#certifications' },
+  { nombre: 'Contacto', ruta: '#contact' },
+];
+
+// Los ids de las secciones que vigila useSeccionActiva: la ruta sin el "#" ('#hero' → 'hero')
+const IDS_SECCIONES = enlacesNavegacion.map((enlace) => enlace.ruta.slice(1));
+
 export const Navbar: React.FC = () => {
   // Estado para abrir/cerrar el menú en celulares
   const [estaAbierto, setEstaAbierto] = useState(false);
@@ -45,15 +64,9 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', manejarScroll);
   }, []);
 
-  // Lista de enlaces de navegación.
-  // Se usa dos veces: en el menú de PC y en el menú desplegable de celular
-  const enlacesNavegacion = [
-    { nombre: 'Inicio', ruta: '#hero' },
-    { nombre: 'Trayectoria', ruta: '#experience' },
-    { nombre: 'Proyectos', ruta: '#projects' },
-    { nombre: 'Certificaciones', ruta: '#certifications' },
-    { nombre: 'Contacto', ruta: '#contact' },
-  ];
+  // ¿Qué sección se está viendo ahora? (Fase 3.2). Devuelve su id, p. ej. "projects".
+  // Toda la lógica (IntersectionObserver) vive en el hook; aquí solo se usa el resultado
+  const seccionActiva = useSeccionActiva(IDS_SECCIONES);
 
   return (
     // La barra completa. "fixed top-0" la deja pegada arriba siempre.
@@ -99,15 +112,37 @@ export const Navbar: React.FC = () => {
             "hidden md:flex" = oculto en celular, visible desde md (tablet/PC) */}
         {/* aria-label: nombre del menú para lectores de pantalla ("navegación principal") */}
         <nav aria-label="Principal" className="hidden md:flex items-center gap-7">
-          {enlacesNavegacion.map((enlace) => (
-            <a
-              key={enlace.nombre}
-              href={enlace.ruta}
-              className="text-xs font-mono text-texto-suave hover:text-acento-suave transition-colors py-1"
-            >
-              {enlace.nombre}
-            </a>
-          ))}
+          {/* ¿Este enlace es el de la sección que se está viendo? Se compara su ruta
+              ('#projects') con el id activo ('projects') agregándole el "#" */}
+          {enlacesNavegacion.map((enlace) => {
+            const esActivo = enlace.ruta === `#${seccionActiva}`;
+
+            return (
+              <a
+                key={enlace.nombre}
+                href={enlace.ruta}
+                // aria-current: el lector de pantalla anuncia "actual" en el enlace activo.
+                // undefined = el atributo no se escribe en los demás
+                aria-current={esActivo ? 'true' : undefined}
+                // relative: para ubicar la rayita (absolute) justo debajo del texto
+                className={`relative text-xs font-mono transition-colors py-1 ${
+                  esActivo ? 'text-texto' : 'text-texto-suave hover:text-acento-suave'
+                }`}
+              >
+                {enlace.nombre}
+                {/* RAYITA VIOLETA bajo el enlace activo. Siempre existe, pero en los inactivos
+                    está "aplastada" a ancho 0 (scale-x-0). Al activarse crece a su ancho
+                    completo (scale-x-100) desde la izquierda (origin-left) con una transición.
+                    aria-hidden: es solo decorativa */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-acento-suave origin-left transition-transform duration-300 ${
+                    esActivo ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </a>
+            );
+          })}
 
 
           {/* Botón Descargar CV */}
@@ -147,16 +182,27 @@ export const Navbar: React.FC = () => {
           Cada link cierra el menú al hacer clic (onClick → setEstaAbierto(false)) */}
       {estaAbierto && (
         <nav id="menu-movil" aria-label="Menú móvil" className="md:hidden bg-fondo/98 backdrop-blur-2xl border-b border-borde px-6 py-6 space-y-3 shadow-2xl">
-          {enlacesNavegacion.map((enlace) => (
-            <a
-              key={enlace.nombre}
-              href={enlace.ruta}
-              onClick={() => setEstaAbierto(false)}
-              className="block text-sm font-mono text-texto-suave hover:text-acento-suave transition-colors py-2 border-b border-borde"
-            >
-              {enlace.nombre}
-            </a>
-          ))}
+          {/* Igual que en PC: el enlace activo va en texto claro, con una barrita
+              violeta a la izquierda (border-l) en vez de la rayita de abajo */}
+          {enlacesNavegacion.map((enlace) => {
+            const esActivo = enlace.ruta === `#${seccionActiva}`;
+
+            return (
+              <a
+                key={enlace.nombre}
+                href={enlace.ruta}
+                onClick={() => setEstaAbierto(false)}
+                aria-current={esActivo ? 'true' : undefined}
+                className={`block text-sm font-mono transition-colors py-2 pl-3 border-b border-l-2 border-b-borde ${
+                  esActivo
+                    ? 'text-texto border-l-acento-suave'
+                    : 'text-texto-suave hover:text-acento-suave border-l-transparent'
+                }`}
+              >
+                {enlace.nombre}
+              </a>
+            );
+          })}
           {/* Botón "Descargar CV" versión celular (ancho completo) */}
           <div className="pt-2">
             <a

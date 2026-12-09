@@ -147,13 +147,16 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 ## 🎬 Fase 3 — Movimiento
 
-- [ ] **3.1 Instalar Motion y animar la entrada de las secciones al hacer scroll** ⭐⭐
+- [x] **3.1 Instalar Motion y animar la entrada de las secciones al hacer scroll** ⭐⭐
   - Librería: [`motion`](https://motion.dev/) (antes llamada framer-motion). Respetando `prefers-reduced-motion`.
+  - **Hecho:** componente `ui/Aparecer.tsx` (Hero al cargar, en cascada; el resto al hacer scroll). Motion cargado en diferido (+15 KB al inicio). Se anima con `transform` para no bloquear el celular.
   - **Aprendes:** instalar y usar una librería externa; animaciones declarativas en React.
-- [ ] **3.2 Navbar que marca la sección actual** ⭐⭐⭐
+- [x] **3.2 Navbar que marca la sección actual** ⭐⭐⭐
   - Hook propio `useSeccionActiva` con `IntersectionObserver`.
   - **Aprendes:** `useEffect` con limpieza y APIs del navegador.
-- [ ] **3.3 (Opcional) Scroll suave con Lenis** ⭐
+  - **Hecho:** hook `hooks/useSeccionActiva.ts`; en PC, rayita violeta que crece bajo el enlace activo, y en celular, barrita a la izquierda.
+- [x] **3.3 (Opcional) Scroll suave con Lenis** ⭐
+  - **Hecho:** `lib/scrollSuave.ts`. La rueda del PC se desliza con inercia y los enlaces recorren la página en 1,1 s con una curva suave. Se apaga con "reducir movimiento".
 
 ---
 
@@ -206,6 +209,9 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 *Anotar aquí, en una línea, lo aprendido en cada tarea terminada.*
 
+- **Fase 3.3:** integrar una librería que controla el scroll (Lenis), estado compartido en un módulo (`lib/`) en vez de props, curvas de animación (*easing*) y por qué dos sistemas de scroll suave compiten entre sí.
+- **Fase 3.2:** `IntersectionObserver` (API del navegador), un hook propio con `useState` + `useEffect`, la función de limpieza (`disconnect`), por qué las dependencias del efecto deben ser estables (constantes fuera del componente) y `aria-current`.
+- **Fase 3.1:** instalar y usar una librería externa (`motion`), animaciones declarativas (`initial` → `animate` / `whileInView`), un componente envoltorio reutilizable, `import()` dinámico para dividir el JS, `useReducedMotion`, y medir antes y después para que el efecto no cueste rendimiento.
 - **Fase 2.4:** medir con Lighthouse sobre el build de producción, métricas FCP / LCP / TBT / CLS, aislar una causa con experimentos y medir varias veces (mediana), `will-change`, cargar CSS externo sin bloquear (`preload` + `onload`).
 - **Fase 2.3:** accesibilidad: `:focus-visible`, `prefers-reduced-motion` + variante `motion-safe:`, `aria-hidden` / `aria-expanded` / `aria-pressed` / `aria-label`, `alt=""` para imágenes decorativas, enlace "saltar al contenido" con `sr-only`; una auditoría automática no reemplaza la revisión manual.
 - **Fase 2.2:** Open Graph (`og:*`) y Twitter cards, por qué las URL deben ser absolutas, `canonical`, `robots.txt` y `sitemap.xml`, generar una imagen desde HTML con un navegador invisible (`playwright-core`).

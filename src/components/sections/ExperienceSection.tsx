@@ -4,6 +4,7 @@ import { EXPERIENCIAS } from '../../data/experiencia.data';
 import { SectionTitle } from '../ui/SectionTitle';
 import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
+import { Aparecer } from '../ui/Aparecer';
 
 /**
  * ============================================================================
@@ -49,9 +50,10 @@ export const ExperienceSection: React.FC = () => {
         <div className="relative pl-6 sm:pl-8 border-l border-borde space-y-10 ml-2 sm:ml-4">
 
           {/* Recorre la lista EXPERIENCIAS y dibuja un bloque (punto + card) por cada empleo.
-              "exp" es el empleo actual de la vuelta */}
+              "exp" es el empleo actual de la vuelta.
+              <Aparecer> (Fase 3.1): cada empleo sube y aparece al llegar a él con el scroll */}
           {EXPERIENCIAS.map((exp) => (
-            <div key={exp.id} className="relative group">
+            <Aparecer key={exp.id} className="relative group">
               
               {/* Punto indicador del Timeline (el circulito sobre la línea vertical).
                   Si exp.esActual es true se pinta morado; si no, gris */}
@@ -120,7 +122,7 @@ export const ExperienceSection: React.FC = () => {
                 )}
 
               </Card>
-            </div>
+            </Aparecer>
           ))}
 
         </div>

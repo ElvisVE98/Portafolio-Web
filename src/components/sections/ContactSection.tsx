@@ -3,6 +3,7 @@ import { Copy, Check, Send } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '../ui/SocialIcons';
 import { DATOS_PERSONALES } from '../../data/personal.data';
 import { Card } from '../ui/Card';
+import { Aparecer } from '../ui/Aparecer';
 
 /**
  * ============================================================================
@@ -61,6 +62,8 @@ export const ContactSection: React.FC = () => {
           text-center centra todos los textos de adentro */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
 
+        {/* <Aparecer> (Fase 3.1): toda la card sube y aparece al llegar con el scroll */}
+        <Aparecer>
         {/* LA CARD de contacto (variante 'acento': fondo morado oscuro y esquinas
             más redondeadas). Card ya trae el efecto de luz que sigue al cursor */}
         <Card variante="acento" className="py-14 px-6 sm:px-12">
@@ -147,6 +150,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
         </Card>
+        </Aparecer>
 
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Aparecer } from './Aparecer';
 
 /**
  * ============================================================================
@@ -44,7 +45,9 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
   centrado = false
 }) => {
   return (
-    <div className={`mb-12 ${centrado ? 'text-center' : ''}`}>
+    // <Aparecer> (Fase 3.1): el título sube y aparece al llegar con el scroll.
+    // Como está AQUÍ, todos los títulos de sección quedan animados sin tocar las secciones.
+    <Aparecer className={`mb-12 ${centrado ? 'text-center' : ''}`}>
       {/* Línea superior (estilo editorial): "01 ── SUBTÍTULO".
           Solo se dibuja si hay número o subtítulo.
           inline-flex + gap-3 = número, rayita y subtítulo en fila, con espacio entre ellos */}
@@ -69,6 +72,6 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
           {textoResaltado}
         </span>
       </h2>
-    </div>
+    </Aparecer>
   );
 };

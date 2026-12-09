@@ -45,7 +45,9 @@ Otras carpetas:
   - `CintaTecnologias`: una cinta animada; recibe `tecnologias` y `direccion`.
   - `SectionTitle`: título de sección; props `numero` ("01", en lima), `textoNormal`, `textoResaltado` (en violeta), `subtitulo` y `centrado`. Numeración: 01 Trayectoria, 02 Proyectos, 03 Certificaciones (Contacto sin número).
   - `SocialIcons`.
-- `src/hooks/`: hooks propios. `useCursorGlow` devuelve `handleMouseMove`, que guarda la posición del cursor en las variables CSS `--glow-x`/`--glow-y`; solo lo usa `Card`.
+  - `Aparecer` (Fase 3.1): envoltorio que hace aparecer su contenido (sube 24 px + opacidad). Props `retraso` (segundos, para cascadas), `alCargar` (anima al cargar en vez de al hacer scroll; solo el Hero) y `className` (layout; en grillas, `h-full` en el envoltorio **y** en la `Card`). Ya va dentro de `SectionTitle`. Las secciones usan `Aparecer` y no importan Motion directamente.
+- `src/lib/`: utilidades sin JSX. `funcionesMotion.ts` exporta `domAnimation`, que `App.tsx` carga en diferido. `scrollSuave.ts` (Fase 3.3) enciende Lenis desde `App.tsx` (no se enciende con "reducir movimiento") y exporta `irArriba()`. Por Lenis, `index.html` ya **no** lleva `scroll-smooth`: no volver a ponerlo, porque compiten.
+- `src/hooks/`: hooks propios. `useCursorGlow` devuelve `handleMouseMove`, que guarda la posición del cursor en las variables CSS `--glow-x`/`--glow-y`; solo lo usa `Card`. `useSeccionActiva(ids)` (Fase 3.2) devuelve el id de la sección que cruza la franja central de la pantalla (IntersectionObserver); lo usa la `Navbar`, cuya lista `enlacesNavegacion` vive fuera del componente para que el efecto no se reinicie. Un enlace nuevo del menú necesita una `<section>` con ese id.
 
 **Agregar o editar contenido** (proyectos, empleos, certificaciones, stack tecnológico) normalmente solo requiere tocar `src/data/` (y `src/types/` si se necesita un campo nuevo), no los componentes de sección.
 
@@ -66,6 +68,12 @@ Reglas para todo código nuevo:
 - **Botones de solo ícono:** siempre `aria-label`. Botones que cambian de estado: `aria-expanded` (abre/cierra) o `aria-pressed` (activo/inactivo).
 - **Contenido repetido solo por efecto visual** (copias de la cinta): `aria-hidden`.
 - El primer elemento del sitio es el enlace "Saltar al contenido" (`App.tsx`) → `<main id="contenido">`.
+
+## Animaciones (Fase 3)
+
+- Librería `motion` (en `dependencies`). `App.tsx` envuelve todo en `LazyMotion` (funciones cargadas en diferido desde `src/lib/funcionesMotion.ts`, con `strict`) y `MotionConfig reducedMotion="user"`. Por eso se usa **`m.div`, nunca `motion.div`**.
+- Animar **solo `opacity` y `transform` escrito como texto** (`transform: 'translateY(24px)'`), no los atajos `x`/`y`/`scale` de Motion: los atajos se calculan con JavaScript en cada cuadro y en celular sumaron ~400 ms de bloqueo en Lighthouse. Como `reducedMotion` no detecta `transform` escrito como texto, `Aparecer` usa `useReducedMotion()` para quitar el desplazamiento.
+- Duración ~0,5 s, `easeOut`, una sola vez (`viewport.once`). Para desplazarse por código usar `irArriba()` o la instancia de Lenis, no `window.scrollTo` con `behavior: 'smooth'`. Cascadas en grillas: `retraso={(indice % 3) * 0.1}`.
 
 ## Recursos
 

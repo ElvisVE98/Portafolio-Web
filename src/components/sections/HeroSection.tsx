@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, MapPin, GraduationCap, Code2, Send, ChevronDown, type LucideIcon } from 'lucide-react';
 import { DATOS_PERSONALES } from '../../data/personal.data';
 import { DatoRapido } from '../../types/personal.types';
+import { Aparecer } from '../ui/Aparecer';
 import profilePhoto from '../../assets/images/foto-retrato.webp'; // generado por npm run optimizar-imagenes
 
 // "Diccionario" que traduce la clave de cada mini-card (escrita en los datos)
@@ -37,7 +38,12 @@ const ICONOS_DATOS_RAPIDOS: Record<DatoRapido['icono'], LucideIcon> = {
  *   - Imagen de fondo → original en recursos-originales/hero.jpg → npm run optimizar-imagenes
  *   Solo los textos de los botones ("Ver Proyectos", "Contáctame") están aquí.
  *
- * ARCHIVOS CONECTADOS: data/personal.data.ts, types/personal.types.ts
+ * ANIMACIÓN DE ENTRADA (Fase 3.1): apenas carga la página, cada bloque entra en
+ * cascada con <Aparecer alCargar retraso={...}>: disponibilidad (0) → título (0,1)
+ * → biografía (0,2) → mini-cards (0,3) → botones (0,4); la foto en 0,25 y
+ * "Explorar" al final (0,6). Para cambiar el orden, se cambian esos retrasos.
+ *
+ * ARCHIVOS CONECTADOS: data/personal.data.ts, types/personal.types.ts, ui/Aparecer.tsx
  * ============================================================================
  */
 export const HeroSection: React.FC = () => {
@@ -62,8 +68,8 @@ export const HeroSection: React.FC = () => {
              ================================================================= */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Texto de disponibilidad con degradado llamativo */}
-            <div className="flex items-center gap-2.5">
+            {/* Texto de disponibilidad con degradado llamativo (entra primero: retraso 0) */}
+            <Aparecer alCargar className="flex items-center gap-2.5">
               {/* Punto LIMA de "disponible" con onda de radar (animate-ping).
                   La lima reemplaza al verde: mismo significado ("activo"), pero de la paleta */}
               <span className="relative flex h-3 w-3">
@@ -76,9 +82,11 @@ export const HeroSection: React.FC = () => {
               <span className="text-xs sm:text-sm font-mono font-bold tracking-wide bg-linear-to-r from-lima to-acento-suave bg-clip-text text-transparent">
                 {DATOS_PERSONALES.textoDisponibilidad}
               </span>
-            </div>
+            </Aparecer>
 
-            {/* Título Principal */}
+            {/* Título Principal (retraso 0,1). Es el elemento MÁS GRANDE de la primera pantalla
+                (el "LCP" que mide Lighthouse), por eso entra casi de inmediato */}
+            <Aparecer alCargar retraso={0.1}>
             <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-texto leading-tight">
               {DATOS_PERSONALES.titulo} <br />
               {/* acento-suave (no acento): es TEXTO sobre fondo oscuro */}
@@ -86,10 +94,13 @@ export const HeroSection: React.FC = () => {
                 {DATOS_PERSONALES.tituloResaltado}
               </span>
             </h1>
+            </Aparecer>
 
             {/* Párrafo de Biografía.
                 Recorre los fragmentos de DATOS_PERSONALES.biografia:
-                los que tienen "resaltado" van en <strong> (negrita blanca), el resto como texto normal */}
+                los que tienen "resaltado" van en <strong> (negrita blanca), el resto como texto normal.
+                Entra en 0,2 s */}
+            <Aparecer alCargar retraso={0.2}>
             <p className="text-base sm:text-lg text-texto-suave leading-relaxed font-light">
               {DATOS_PERSONALES.biografia.map((fragmento, indice) =>
                 fragmento.resaltado ? (
@@ -99,10 +110,12 @@ export const HeroSection: React.FC = () => {
                 )
               )}
             </p>
+            </Aparecer>
 
             {/* Micro-tarjetas de datos rápidos (3 en fila desde sm:, una debajo de otra en celular).
-                Antes eran 3 bloques copiados; ahora un .map dibuja una por cada elemento de datosRapidos */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                Antes eran 3 bloques copiados; ahora un .map dibuja una por cada elemento de datosRapidos.
+                Entran juntas en 0,3 s */}
+            <Aparecer alCargar retraso={0.3} className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               {DATOS_PERSONALES.datosRapidos.map((dato) => {
                 // Busca en el diccionario el ícono que corresponde a esta mini-card.
                 // Va con mayúscula porque se usa como componente: <Icono />
@@ -119,10 +132,10 @@ export const HeroSection: React.FC = () => {
                   </div>
                 );
               })}
-            </div>
+            </Aparecer>
 
-            {/* Botones de Acción */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Botones de Acción (entran en 0,4 s) */}
+            <Aparecer alCargar retraso={0.4} className="flex flex-wrap items-center gap-4 pt-2">
               {/* Botón PRINCIPAL en LIMA: salta a la sección de Proyectos (#projects).
                   Es el punto más llamativo de la pantalla, a propósito: lleva la mirada
                   a los proyectos. Texto SIEMPRE text-tinta (oscuro) sobre la lima.
@@ -143,14 +156,14 @@ export const HeroSection: React.FC = () => {
                 <Send className="w-3.5 h-3.5 text-acento-suave" />
                 <span>Contáctame</span>
               </a>
-            </div>
+            </Aparecer>
 
           </div>
 
           {/* =================================================================
-              COLUMNA DERECHA: Foto de perfil con marco carbón
+              COLUMNA DERECHA: Foto de perfil con marco carbón (entra en 0,25 s)
              ================================================================= */}
-          <div className="lg:col-span-5 flex justify-center">
+          <Aparecer alCargar retraso={0.25} className="lg:col-span-5 flex justify-center">
             <div className="relative">
               
               {/* Esquinas decorativas sutiles */}
@@ -176,14 +189,14 @@ export const HeroSection: React.FC = () => {
               </div>
 
             </div>
-          </div>
+          </Aparecer>
 
         </div>
       </div>
 
       {/* Indicador de scroll inferior animado: "Explorar" + flecha que rebota (animate-bounce).
-          Al hacer clic salta a la cinta de tecnologías (#tech-stack) */}
-      <div className="w-full flex justify-center pt-8 relative z-10">
+          Al hacer clic salta a la cinta de tecnologías (#tech-stack). Entra al final (0,6 s) */}
+      <Aparecer alCargar retraso={0.6} className="w-full flex justify-center pt-8 relative z-10">
         <a
           href="#tech-stack"
           className="inline-flex flex-col items-center gap-1 text-[11px] font-mono text-texto-tenue hover:text-texto transition-colors"
@@ -193,7 +206,7 @@ export const HeroSection: React.FC = () => {
           <span>Explorar</span>
           <ChevronDown className="w-4 h-4 animate-bounce" />
         </a>
-      </div>
+      </Aparecer>
 
     </section>
   );

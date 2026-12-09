@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
+import { iniciarScrollSuave } from './lib/scrollSuave';
 
 /**
  * App.tsx
@@ -9,12 +11,34 @@ import { HomePage } from './pages/HomePage';
  * Componente Raíz de la Aplicación React.
  * Define la estructura general: Barra de navegación superior, la página principal
  * y el pie de página.
+ *
+ * ANIMACIONES (Fase 3.1): todo el sitio va dentro de dos "configuradores" de Motion:
+ *   - LazyMotion: carga SOLO las funciones de animación que usa el sitio (domAnimation:
+ *     aparecer, mover, opacidad) y además las baja DESPUÉS, en un archivo aparte
+ *     (lib/funcionesMotion.ts). Por eso los componentes usan "m.div" (versión liviana)
+ *     y no "motion.div"; "strict" avisa con un error si alguien usa motion.div por error.
+ *   - MotionConfig reducedMotion="user": si la persona activó "reducir movimiento"
+ *     en su sistema, Motion quita los desplazamientos y deja solo el cambio de opacidad.
+ *
+ * SCROLL SUAVE (Fase 3.3): el useEffect de abajo enciende Lenis una vez al cargar
+ * (ver src/lib/scrollSuave.ts) y lo apaga si App desaparece.
  * ============================================================================
  */
+// Carga DIFERIDA de las funciones de animación: import() pide el archivo
+// lib/funcionesMotion.ts recién cuando hace falta, y Vite lo separa en su propio .js.
+const cargarFuncionesMotion = () => import('./lib/funcionesMotion').then((modulo) => modulo.default);
+
 export const App: React.FC = () => {
+  // Enciende el scroll suave al cargar. iniciarScrollSuave() devuelve la función
+  // de limpieza, y useEffect la ejecuta si App desaparece. [] = solo una vez
+  useEffect(() => iniciarScrollSuave(), []);
+
   return (
-    // Envoltorio de todo el sitio. Los colores de fondo, texto y selección
-    // ya vienen del <body> (index.css + index.html), así que aquí solo va el layout.
+    // Configuración de Motion para TODO lo que está adentro (ver explicación arriba)
+    <LazyMotion features={cargarFuncionesMotion} strict>
+    <MotionConfig reducedMotion="user">
+    {/* Envoltorio de todo el sitio. Los colores de fondo, texto y selección
+        ya vienen del <body> (index.css + index.html), así que aquí solo va el layout. */}
     <div className="min-h-screen flex flex-col justify-between">
       {/* ENLACE "SALTAR AL CONTENIDO" (accesibilidad, Fase 2.3).
           Es lo PRIMERO que encuentra quien navega con Tab: le permite saltarse el menú.
@@ -36,6 +60,8 @@ export const App: React.FC = () => {
       {/* Pie de página */}
       <Footer />
     </div>
+    </MotionConfig>
+    </LazyMotion>
   );
 };
 

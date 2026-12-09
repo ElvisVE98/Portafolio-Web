@@ -232,7 +232,8 @@ body {
    migrañas o trastornos vestibulares). El navegador lo informa con
    prefers-reduced-motion: reduce. Aquí se apagan TODAS las animaciones del sitio:
    la cinta de tecnologías, el punto que late, la flecha que rebota, las
-   transiciones y el scroll suave (scroll-smooth de index.html).
+   y las transiciones. (El scroll suave de Lenis ni siquiera se enciende en ese caso:
+   ver src/lib/scrollSuave.ts. La regla de html queda por si se usa scroll suave nativo.)
    Las subidas y zooms al pasar el mouse usan motion-safe: en los componentes
    (solo se activan si la persona NO pidió reducir el movimiento). */
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,8 @@ import React from 'react';
 import { Mail, ArrowUp } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '../ui/SocialIcons';
 import { DATOS_PERSONALES } from '../../data/personal.data';
+// irArriba: sube suavemente al inicio (con Lenis si está activo). Ver src/lib/scrollSuave.ts
+import { irArriba } from '../../lib/scrollSuave';
 
 /**
  * ============================================================================
@@ -19,11 +21,6 @@ import { DATOS_PERSONALES } from '../../data/personal.data';
 export const Footer: React.FC = () => {
   // Año actual calculado automáticamente (no hay que cambiarlo cada año)
   const anioActual = new Date().getFullYear();
-
-  // Función para subir suavemente al inicio de la página
-  const irArriba = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     // Fondo bg-superficie/50: la misma franja apenas más clara que la cinta de tecnologías

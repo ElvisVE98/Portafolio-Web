@@ -5,6 +5,7 @@ import { CategoriaProyecto } from '../../types/proyectos.types';
 import { SectionTitle } from '../ui/SectionTitle';
 import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
+import { Aparecer } from '../ui/Aparecer';
 
 /**
  * ============================================================================
@@ -79,12 +80,14 @@ export const ProjectsSection: React.FC = () => {
            ================================================================== */}
         {/* Solo se dibuja si algún proyecto tiene esDestacado: true */}
         {proyectoEstrella && (
-          // LA CARD del proyecto estrella (variante 'destacada' = borde morado).
-          // mb-14 la separa del filtro. Sin efecto de luz, igual que antes.
+          // <Aparecer> (Fase 3.1): la card estrella sube y aparece al llegar con el scroll.
+          // mb-14 (en el envoltorio) la separa del filtro.
+          <Aparecer className="mb-14">
+          {/* LA CARD del proyecto estrella (variante 'destacada' = borde morado). Sin efecto de luz */}
           <Card
             variante="destacada"
             conBrillo={false}
-            className="mb-14 relative p-6 sm:p-8 backdrop-blur-xl group"
+            className="relative p-6 sm:p-8 backdrop-blur-xl group"
           >
 
               {/* Encabezado del proyecto estrella: insignia morada a la izquierda,
@@ -147,6 +150,7 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
           </Card>
+          </Aparecer>
         )}
 
         {/* ==================================================================
@@ -190,17 +194,24 @@ export const ProjectsSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* .filter extra: con el filtro en 'todos' se oculta el proyecto estrella,
               porque ya aparece arriba en su card grande (así no sale repetido).
-              Luego .map dibuja una card por cada proyecto que quede */}
+              Luego .map dibuja una card por cada proyecto que quede.
+              <Aparecer> (Fase 3.1): cada card aparece al llegar con el scroll. El retraso depende
+              de la COLUMNA (indice % 3 → 0, 0,1 o 0,2 s): las cards de una misma fila entran en
+              cascada de izquierda a derecha. h-full (envoltorio y card) = todas las cards de una
+              fila con la misma altura, como antes. Al cambiar el filtro, las cards nuevas también
+              aparecen animadas porque se montan de nuevo */}
           {proyectosFiltrados
             .filter((p) => !p.esDestacado || categoriaActiva !== 'todos')
-            .map((proyecto) => (
-              // LA CARD de cada proyecto (variante 'base', sin efecto de luz para no teñir la captura).
-              // "group" permite que los hijos reaccionen al hover de la card (zoom de la imagen).
-              // Para probar el efecto de luz aquí, basta con borrar conBrillo={false}.
+            .map((proyecto, indice) => (
+              <Aparecer key={proyecto.id} retraso={(indice % 3) * 0.1} className="h-full">
+              {/* LA CARD de cada proyecto (variante 'base', sin efecto de luz para no teñir la captura).
+                  "group" permite que los hijos reaccionen al hover de la card (zoom de la imagen).
+                  Para probar el efecto de luz aquí, basta con borrar conBrillo={false}.
+                  OJO: dentro de una etiqueta JSX los comentarios van con llaves, no con "//"
+                  (con "//" React los muestra como texto en pantalla) */}
               <Card
-                key={proyecto.id}
                 conBrillo={false}
-                className="group flex flex-col justify-between overflow-hidden"
+                className="group h-full flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* Espacio para la vista previa / captura de pantalla (proporción 16:9).
@@ -279,6 +290,7 @@ export const ProjectsSection: React.FC = () => {
                 </div>
 
               </Card>
+              </Aparecer>
             ))}
         </div>
 
