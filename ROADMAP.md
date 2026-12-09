@@ -166,14 +166,15 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 > 📄 **Detalle completo de esta fase:** [`specs/fase-4-contenido.md`](specs/fase-4-contenido.md) (manda el spec si algo de aquí no coincide)
 
-- [ ] **4.1 Proyectos como mini casos de estudio** ⭐⭐
-  - Estructura **Problema → Solución → Resultado** (con números si los hay). Nuevos campos en `types/proyectos.types.ts`: `casoEstudio` (`problema`, `solucion`, `resultado`), `tipoProyecto` e `historia` (reservado para la 5.1); y por fin se muestran `rol` y `enlaceGithub`.
+- [x] **4.1 Proyectos como mini casos de estudio** ⭐⭐
+  - Estructura **Problema → Solución → Resultado** (con números si los hay). Nuevos campos en `types/proyectos.types.ts`: `casoEstudio` (`problema`, `solucion`, `resultado`), `tipoProyecto` e `historia` (reservado para la 5.1); y por fin se muestra `rol`.
   - **En la card va un mini detalle** (3 líneas cortas, se entiende en 10 segundos). La historia completa va en la página dedicada de la Fase 5 (campo opcional `historia`).
   - **Ser honesto con el tipo de proyecto** (eso suma credibilidad, no la resta). Dos formas de contarlo:
     - **Proyectos reales:** *V&L Group* (sitio de una empresa, en producción), *InventaFlow* y *Resolva* (hechos en el trabajo, con una problemática real; el link es una versión demo), *EvenProd* (para una empresa real, aún sin uso). Problema real → qué construiste → qué cambió (tiempo ahorrado, procesos que se ordenaron, cuántas personas lo usan).
     - **Proyectos de práctica:** Tareo, Mercado Local y FinChile. Clickbot es **académico** (proyecto en equipo con Scrum). Se cuentan como **desafío técnico**: "quería aprender X, así que me propuse resolver Y" → qué decisiones tomaste → qué aprendiste. Se les puede plantear una problemática creíble (p. ej. "organizar tareas de un equipo pequeño"), sin inventar usuarios ni cifras.
     - Una etiqueta visible en la card con el campo nuevo `tipoProyecto`: `En producción` / `Proyecto para cliente` / `Proyecto laboral · demo` / `Proyecto académico` / `Proyecto de práctica`.
     - Sin botón de GitHub (decisión 2026-12-09): `enlaceGithub` se borra del tipo.
+  - **Hecho:** cada card muestra la etiqueta de tipo, el rol y el caso de estudio en 3 líneas (en lugar de la descripción); la card estrella lo muestra en 3 columnas. Textos de la interfaz en `ETIQUETAS_TIPO` y `TITULOS_CASO` (`ProjectsSection.tsx`).
 - [ ] **4.2 Formulario de contacto real** ⭐⭐
   - Con Formspree (sin backend propio). **Aprendes:** formularios controlados con `useState` y envío con `fetch`.
 

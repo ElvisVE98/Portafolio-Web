@@ -1,7 +1,7 @@
 # Fase 4 — Contenido que convence
 
 > **Estado:** aprobado
-> **Iniciada:** *(al comenzar la 4.1)*
+> **Iniciada:** 2026-12-09 (rama `spec-fase-4-contenido`)
 
 ---
 
@@ -201,7 +201,7 @@ src/
 
 ## 4. Tareas
 
-### ⬜ 4.1 Proyectos como mini casos de estudio ⭐⭐
+### ✅ 4.1 Proyectos como mini casos de estudio ⭐⭐
 
 **Paso 0 — Reunir la información.** ✅ Tipos y roles confirmados (tabla 2.1). Repositorios: no se muestran (2.3). Borradores (2.8) aceptados como texto inicial; el dueño los ajusta después en `data/`.
 
@@ -222,12 +222,14 @@ src/
 3. **Card destacada:** etiqueta de tipo junto a "PROYECTO ESTRELLA", rol bajo el título y caso de estudio en 3 columnas (`md:grid-cols-3`) entre la descripción y las columnas técnicas.
 4. Comentarios estilo del proyecto: actualizar el MAPA VISUAL del archivo.
 
+**Archivos tocados:** `types/proyectos.types.ts`, `data/proyectos.data.ts`, `sections/ProjectsSection.tsx`, `ui/Badge.tsx` (solo su comentario "LO USAN").
+
 **Verificación:**
-- [ ] `npm run typecheck` sin errores.
-- [ ] Los 8 proyectos tienen `tipoProyecto`, `rol` y `casoEstudio`.
-- [ ] Revisión visual en PC y celular: las cards de una fila siguen con la misma altura, el texto no se corta y la etiqueta de tipo se lee.
-- [ ] El filtro por categoría sigue funcionando y las animaciones de la Fase 3 siguen bien.
-- [ ] Prueba de los 10 segundos: mirar una card 10 s y poder decir "qué es y qué hizo él".
+- [x] `npm run typecheck` sin errores (y `npm run build` también).
+- [x] Los 8 proyectos tienen `tipoProyecto`, `rol` y `casoEstudio`.
+- [x] Revisión visual en PC y celular: las cards de una fila siguen con la misma altura, el texto no se corta y la etiqueta de tipo se lee (dueño, 2026-12-09).
+- [x] El filtro por categoría sigue funcionando y las animaciones de la Fase 3 siguen bien.
+- [x] Prueba de los 10 segundos: mirar una card 10 s y poder decir "qué es y qué hizo él".
 
 ### ⬜ 4.2 Formulario de contacto real ⭐⭐
 
@@ -272,12 +274,13 @@ src/
 | 2026-12-08 | — | Spec creado con el plan de la fase | `8aa2563` |
 | 2026-12-09 | — | Revisión antes de iniciar: carpeta `spec/` → `specs/` (referencias actualizadas en docs y comentarios); Clickbot sin "Mi rol" duplicado; proyecto estrella en la grilla al filtrar; Formspree con clave `email` (responder con un clic); honeypot, `autoComplete` y zona `aria-live` siempre presente; `text-left` en el formulario. ROADMAP 4.1 alineado con el spec (`casoEstudio`, tipo `academico`) | *(pendiente)* |
 | 2026-12-09 | — | Respuestas del dueño: tipos confirmados (+ `cliente` para EvenProd, "· demo" en los laborales), roles, botón GitHub descartado (`enlaceGithub` se borra), `historia` opcional, id de Formspree `xyejkwoz`, borradores del caso de estudio (2.8) | *(pendiente)* |
+| 2026-12-09 | 4.1 | Tipos `TipoProyecto` y `CasoEstudio` (+ `historia?`, − `enlaceGithub`); los 8 proyectos con tipo, rol y caso de estudio (borradores 2.8 tal cual); Clickbot sin "Mi rol" en la descripción; `ProjectsSection` con `ETIQUETAS_TIPO`, `TITULOS_CASO` y el componente local `EtiquetaTipo`, caso de estudio como `<dl>` (3 filas en la grilla, 3 columnas en la estrella). Revisión visual aprobada por el dueño | *(pendiente)* |
 
 ---
 
 ## 6. Pendientes y notas para retomar
 
-- **Antes de la 4.1:** ✅ tipos, roles y borradores (2.8) listos. Pendiente para después (no bloquea): el dueño reemplazará los textos ⚠️ por los datos reales.
+- **4.1 terminada.** Pendiente para después (no bloquea): el dueño reemplazará los textos ⚠️ de los casos de estudio por los datos reales, directo en `proyectos.data.ts`.
 - **Antes de la 4.2:** ✅ id de Formspree listo (`xyejkwoz`).
 - **Se conecta con la Fase 5** (`specs/fase-5-pagina-proyecto.md`, página por proyecto): `descripcion`, `casoEstudio` y la `historia` opcional son el contenido de esa página.
 - **Se conecta con "Ideas para después" del ROADMAP:** reordenar las secciones (Proyectos antes que Trayectoria) tiene más sentido cuando los proyectos ya cuentan su historia.

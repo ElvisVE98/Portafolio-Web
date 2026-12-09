@@ -57,7 +57,7 @@ Convenciones de datos importantes:
 - Cinta de tecnologías: `CintaTecnologias` repite cada fila **4 veces** porque los keyframes de `index.css` desplazan un `-25%` (una copia exacta). Si cambia uno, hay que cambiar el otro.
 - Datos personales: la biografía del Hero es una lista de `FragmentoTexto` (`resaltado: true` = negrita); las mini-cards (`datosRapidos`) guardan una clave de ícono que `HeroSection` traduce a un ícono de lucide con el diccionario `ICONOS_DATOS_RAPIDOS`.
 - Las clases de color de Tailwind que se guardan como texto en los datos (`claseColor` de proyectos) deben escribirse completas para que Tailwind las detecte.
-- `rol` y `enlaceGithub` de `Proyecto` existen en el tipo pero aún no se muestran (reservados para el roadmap).
+- Proyectos (Fase 4.1): `tipoProyecto` (`TipoProyecto`: `'produccion' | 'cliente' | 'laboral' | 'academico' | 'practica'`) y `casoEstudio` (`problema`, `solucion`, `resultado`, ~110 caracteres cada uno, sin inventar cifras) son obligatorios; `rol` se muestra bajo el título. Los textos de cada tipo y los títulos del caso de estudio viven en `ETIQUETAS_TIPO` / `TITULOS_CASO` de `ProjectsSection.tsx`. En la grilla el caso de estudio reemplaza a `descripcion` (que la sigue usando la card estrella y la usará la Fase 5, junto con `historia?`). No hay `enlaceGithub`.
 
 ## Accesibilidad (Fase 2.3)
 

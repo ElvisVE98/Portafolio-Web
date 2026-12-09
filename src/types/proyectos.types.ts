@@ -28,6 +28,39 @@ export interface ColumnaDetalleProyecto {
 export type CategoriaProyecto = 'todos' | 'fullstack' | 'frontend' | 'backend-datos';
 
 /**
+ * Qué tipo de proyecto es (Fase 4.1). Se muestra como una etiqueta en la card
+ * para que quien la mire sepa de inmediato si es un sitio real o una práctica.
+ *
+ * - 'produccion': sitio real de un cliente, en uso hoy ("En producción").
+ * - 'cliente':    hecho para una empresa real, entregado pero aún sin uso.
+ * - 'laboral':    hecho en el trabajo; el link lleva a una versión demo.
+ * - 'academico':  hecho en la carrera (en equipo, con metodología).
+ * - 'practica':   hecho por cuenta propia para aprender.
+ *
+ * Los textos visibles de cada tipo están en ETIQUETAS_TIPO (ProjectsSection.tsx).
+ */
+export type TipoProyecto = 'produccion' | 'cliente' | 'laboral' | 'academico' | 'practica';
+
+/**
+ * Mini caso de estudio de un proyecto (Fase 4.1): 3 líneas que cuentan
+ * qué había, qué hiciste y qué cambió.
+ *
+ * Regla de honestidad: no se inventan usuarios, cifras ni clientes.
+ * Los títulos de cada línea ("Problema", "Desafío"...) cambian según el tipo
+ * y viven en TITULOS_CASO (ProjectsSection.tsx), no aquí.
+ */
+export interface CasoEstudio {
+  /** Qué necesidad o dolor existía (en prácticas: el desafío). Máximo ~110 caracteres */
+  problema: string;
+
+  /** Qué construiste TÚ y con qué decisión clave. Máximo ~110 caracteres */
+  solucion: string;
+
+  /** Qué cambió o qué se logró (en prácticas: qué aprendiste). Números solo si son reales. Máximo ~110 caracteres */
+  resultado: string;
+}
+
+/**
  * Estructura de datos completa de un Proyecto.
  */
 export interface Proyecto {
@@ -49,8 +82,17 @@ export interface Proyecto {
   /** Texto de la insignia (ej: 'PROYECTO ESTRELLA') */
   insigniaDestacado?: string;
 
-  /** Tu rol en el proyecto (aún no se muestra; reservado para los casos de estudio de la Fase 4) */
+  /** Tipo de proyecto: decide la etiqueta y los títulos del caso de estudio (obligatorio) */
+  tipoProyecto: TipoProyecto;
+
+  /** Tu rol en el proyecto; se muestra bajo el título como "Rol: ..." (ej: 'Desarrollador full stack') */
   rol?: string;
+
+  /** Mini caso de estudio de 3 líneas; en la grilla reemplaza a la descripción (obligatorio) */
+  casoEstudio: CasoEstudio;
+
+  /** Párrafos largos con la historia completa. Opcional y aún no se muestra: lo usará la página de detalle de la Fase 5 */
+  historia?: string[];
 
   /** Columnas con el detalle de arquitectura (solo proyecto estrella) */
   columnasDetalle?: ColumnaDetalleProyecto[];
@@ -60,9 +102,6 @@ export interface Proyecto {
 
   /** Enlace al sitio web en vivo */
   enlaceDemo?: string;
-
-  /** Enlace al repositorio de GitHub (aún no se muestra; se puede agregar un botón en las cards) */
-  enlaceGithub?: string;
 
   /** Ruta a la captura de pantalla en public/img/projects/ */
   rutaImagen?: string;
