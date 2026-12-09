@@ -10,6 +10,7 @@ import React from 'react';
  *   - ExperienceSection     → fecha de cada empleo (tamaño lg, con ícono)
  *   - ProjectsSection       → insignia del proyecto estrella (acento), etiquetas #tag (lg)
  *                             y etiquetas al pie de cada proyecto (sm)
+ *   - EtiquetaTipo (ui/)    → etiqueta de tipo de proyecto (sm / md; ver ETIQUETAS_TIPO)
  *   - CertificationsSection → institución del título (acento), habilidades (md / sm)
  *                             y fecha de cada curso (sm)
  *

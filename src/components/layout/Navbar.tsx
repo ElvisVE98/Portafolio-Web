@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, FileDown } from 'lucide-react';
 import { DATOS_PERSONALES } from '../../data/personal.data';
+import { useLocation } from 'react-router';
 import { useSeccionActiva } from '../../hooks/useSeccionActiva';
 import logo from '../../assets/images/logo.webp'; // generado por npm run optimizar-imagenes
 
@@ -16,6 +17,8 @@ import logo from '../../assets/images/logo.webp'; // generado por npm run optimi
  *   - Al bajar más de 20px, la barra se vuelve semitransparente con desenfoque
  *   - El enlace de la sección que se está viendo queda resaltado (Fase 3.2):
  *     texto claro + rayita violeta debajo (PC) o barrita a la izquierda (celular)
+ *   - En la página de un proyecto (Fase 5) se ve igual, pero sus enlaces llevan
+ *     al inicio ('/#projects' en vez de '#projects') y ninguno queda marcado
  *
  * ¿DÓNDE SE EDITA?
  *   - Links del menú → arreglo enlacesNavegacion (más abajo en este archivo).
@@ -64,9 +67,25 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', manejarScroll);
   }, []);
 
+  // ¿En qué página estamos? (Fase 5). useLocation() de react-router devuelve la
+  // dirección actual; pathname es la parte de la ruta: '/' o '/proyectos/tareo'
+  const { pathname } = useLocation();
+  const enInicio = pathname === '/';
+
+  // Las secciones (#projects, #contact...) solo existen en el inicio:
+  //   - en el inicio: '#projects' → Lenis baja suave hasta la sección (como siempre)
+  //   - en otra página: '/#projects' → el navegador carga el inicio y baja a esa sección
+  const prefijoEnlace = enInicio ? '' : '/';
+
   // ¿Qué sección se está viendo ahora? (Fase 3.2). Devuelve su id, p. ej. "projects".
-  // Toda la lógica (IntersectionObserver) vive en el hook; aquí solo se usa el resultado
-  const seccionActiva = useSeccionActiva(IDS_SECCIONES);
+  // Toda la lógica (IntersectionObserver) vive en el hook; aquí solo se usa el resultado.
+  // pathname (Fase 5): si cambia la página, el hook vuelve a buscar las secciones
+  const seccionActiva = useSeccionActiva(IDS_SECCIONES, pathname);
+
+  // ¿Este enlace es el de la sección que se está viendo? Se compara su ruta
+  // ('#projects') con el id activo ('projects') agregándole el "#".
+  // Fuera del inicio no hay secciones a la vista, así que ninguno queda marcado
+  const esEnlaceActivo = (ruta: string) => enInicio && ruta === `#${seccionActiva}`;
 
   return (
     // La barra completa. "fixed top-0" la deja pegada arriba siempre.
@@ -80,9 +99,10 @@ export const Navbar: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         
-        {/* Logo y Nombre (es un link: al hacer clic vuelve a #hero) */}
+        {/* Logo y Nombre (es un link: al hacer clic vuelve a #hero;
+            desde la página de un proyecto, a /#hero) */}
         <a
-          href="#hero"
+          href={`${prefijoEnlace}#hero`}
           className="flex items-center gap-2.5 group text-texto font-bold text-base tracking-tight transition-colors">
 
           {/*LOGO*/}
@@ -112,15 +132,14 @@ export const Navbar: React.FC = () => {
             "hidden md:flex" = oculto en celular, visible desde md (tablet/PC) */}
         {/* aria-label: nombre del menú para lectores de pantalla ("navegación principal") */}
         <nav aria-label="Principal" className="hidden md:flex items-center gap-7">
-          {/* ¿Este enlace es el de la sección que se está viendo? Se compara su ruta
-              ('#projects') con el id activo ('projects') agregándole el "#" */}
+          {/* Un enlace por sección. href: '#projects' en el inicio, '/#projects' en otra página */}
           {enlacesNavegacion.map((enlace) => {
-            const esActivo = enlace.ruta === `#${seccionActiva}`;
+            const esActivo = esEnlaceActivo(enlace.ruta);
 
             return (
               <a
                 key={enlace.nombre}
-                href={enlace.ruta}
+                href={`${prefijoEnlace}${enlace.ruta}`}
                 // aria-current: el lector de pantalla anuncia "actual" en el enlace activo.
                 // undefined = el atributo no se escribe en los demás
                 aria-current={esActivo ? 'true' : undefined}
@@ -185,12 +204,12 @@ export const Navbar: React.FC = () => {
           {/* Igual que en PC: el enlace activo va en texto claro, con una barrita
               violeta a la izquierda (border-l) en vez de la rayita de abajo */}
           {enlacesNavegacion.map((enlace) => {
-            const esActivo = enlace.ruta === `#${seccionActiva}`;
+            const esActivo = esEnlaceActivo(enlace.ruta);
 
             return (
               <a
                 key={enlace.nombre}
-                href={enlace.ruta}
+                href={`${prefijoEnlace}${enlace.ruta}`}
                 onClick={() => setEstaAbierto(false)}
                 aria-current={esActivo ? 'true' : undefined}
                 className={`block text-sm font-mono transition-colors py-2 pl-3 border-b border-l-2 border-b-borde ${

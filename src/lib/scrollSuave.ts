@@ -10,6 +10,7 @@ import 'lenis/dist/lenis.css';
  * LO USAN:
  *   - App.tsx    → llama a iniciarScrollSuave() una vez al cargar (y lo apaga al salir)
  *   - Footer.tsx → llama a irArriba() en el botón "volver arriba"
+ *   - pages/ProyectoPage.tsx → llama a irArribaAlInstante() al abrirse (Fase 5)
  *
  * ¿POR QUÉ EN lib/ Y NO EN UN COMPONENTE? No dibuja nada: es configuración.
  * Además guarda la instancia de Lenis en UNA variable compartida, para que el
@@ -75,5 +76,24 @@ export function irArriba(): void {
   } else {
     // Sin Lenis = la persona pidió "reducir movimiento": salto directo, sin animación
     window.scrollTo({ top: 0 });
+  }
+}
+
+/**
+ * Sube al inicio de la página AL INSTANTE, sin animación (Fase 5).
+ * La usa ProyectoPage al abrirse: al hacer clic en un <Link>, React cambia la
+ * página pero el scroll quedaría donde estaba (a mitad de la grilla).
+ *
+ * Es una función aparte (y no un parámetro de irArriba) porque el Footer usa
+ * onClick={irArriba}: React le pasaría el evento del clic como primer parámetro.
+ */
+export function irArribaAlInstante(): void {
+  if (lenis) {
+    // immediate: true = salta directo, sin recorrido suave.
+    // Se usa Lenis (y no window.scrollTo) para que Lenis sepa dónde quedó el scroll
+    lenis.scrollTo(0, { immediate: true });
+  } else {
+    // Sin Lenis: salto directo del navegador
+    window.scrollTo(0, 0);
   }
 }

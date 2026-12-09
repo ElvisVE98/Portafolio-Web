@@ -1,7 +1,8 @@
 # Fase 4 — Contenido que convence
 
-> **Estado:** aprobado
-> **Iniciada:** *(al comenzar la 4.1)*
+> **Estado:** implementado
+> **Iniciada:** 2026-12-09 (rama `spec-fase-4-contenido`)
+> **Terminada:** 2026-12-09
 
 ---
 
@@ -201,7 +202,7 @@ src/
 
 ## 4. Tareas
 
-### ⬜ 4.1 Proyectos como mini casos de estudio ⭐⭐
+### ✅ 4.1 Proyectos como mini casos de estudio ⭐⭐
 
 **Paso 0 — Reunir la información.** ✅ Tipos y roles confirmados (tabla 2.1). Repositorios: no se muestran (2.3). Borradores (2.8) aceptados como texto inicial; el dueño los ajusta después en `data/`.
 
@@ -222,14 +223,16 @@ src/
 3. **Card destacada:** etiqueta de tipo junto a "PROYECTO ESTRELLA", rol bajo el título y caso de estudio en 3 columnas (`md:grid-cols-3`) entre la descripción y las columnas técnicas.
 4. Comentarios estilo del proyecto: actualizar el MAPA VISUAL del archivo.
 
-**Verificación:**
-- [ ] `npm run typecheck` sin errores.
-- [ ] Los 8 proyectos tienen `tipoProyecto`, `rol` y `casoEstudio`.
-- [ ] Revisión visual en PC y celular: las cards de una fila siguen con la misma altura, el texto no se corta y la etiqueta de tipo se lee.
-- [ ] El filtro por categoría sigue funcionando y las animaciones de la Fase 3 siguen bien.
-- [ ] Prueba de los 10 segundos: mirar una card 10 s y poder decir "qué es y qué hizo él".
+**Archivos tocados:** `types/proyectos.types.ts`, `data/proyectos.data.ts`, `sections/ProjectsSection.tsx`, `ui/Badge.tsx` (solo su comentario "LO USAN").
 
-### ⬜ 4.2 Formulario de contacto real ⭐⭐
+**Verificación:**
+- [x] `npm run typecheck` sin errores (y `npm run build` también).
+- [x] Los 8 proyectos tienen `tipoProyecto`, `rol` y `casoEstudio`.
+- [x] Revisión visual en PC y celular: las cards de una fila siguen con la misma altura, el texto no se corta y la etiqueta de tipo se lee (dueño, 2026-12-09).
+- [x] El filtro por categoría sigue funcionando y las animaciones de la Fase 3 siguen bien.
+- [x] Prueba de los 10 segundos: mirar una card 10 s y poder decir "qué es y qué hizo él".
+
+### ✅ 4.2 Formulario de contacto real ⭐⭐
 
 **Paso 0 — Formspree:** ✅ hecho (id `xyejkwoz`, ver 2.5).
 
@@ -254,13 +257,15 @@ src/
 2. El botón de correo pasa a estilo secundario; el violeta sólido queda para "Enviar mensaje".
 3. Actualizar el MAPA VISUAL.
 
+**Archivos tocados:** `types/personal.types.ts`, `data/personal.data.ts`, `ui/FormularioContacto.tsx` (nuevo), `sections/ContactSection.tsx`.
+
 **Verificación:**
-- [ ] `npm run typecheck` sin errores.
-- [ ] Enviar un mensaje de prueba **desde `npm run dev`** y confirmar que llega al correo.
-- [ ] Probar los 4 estados: inactivo, enviando (se ve un instante), enviado (se vacía) y error (cambiando el id por uno falso: el texto no se pierde).
-- [ ] Enviar vacío o con un correo mal escrito: el navegador lo frena.
-- [ ] Recorrer el formulario solo con el teclado (Tab): se ve el foco y se puede enviar con Enter.
-- [ ] Revisión visual en PC y celular.
+- [x] `npm run typecheck` sin errores (y `npm run build` también).
+- [x] Enviar un mensaje de prueba **desde `npm run dev`** y confirmar que llega al correo (dueño, 2026-12-09).
+- [x] Probar los 4 estados: inactivo, enviando (se ve un instante), enviado (se vacía) y error (cambiando el id por uno falso: el texto no se pierde).
+- [x] Enviar vacío o con un correo mal escrito: el navegador lo frena.
+- [x] Recorrer el formulario solo con el teclado (Tab): se ve el foco y se puede enviar con Enter.
+- [x] Revisión visual en PC y celular (incluido el ajuste del panel de vidrio).
 - [ ] Después de publicar en Netlify: un último envío desde el sitio real.
 
 ---
@@ -272,13 +277,18 @@ src/
 | 2026-12-08 | — | Spec creado con el plan de la fase | `8aa2563` |
 | 2026-12-09 | — | Revisión antes de iniciar: carpeta `spec/` → `specs/` (referencias actualizadas en docs y comentarios); Clickbot sin "Mi rol" duplicado; proyecto estrella en la grilla al filtrar; Formspree con clave `email` (responder con un clic); honeypot, `autoComplete` y zona `aria-live` siempre presente; `text-left` en el formulario. ROADMAP 4.1 alineado con el spec (`casoEstudio`, tipo `academico`) | *(pendiente)* |
 | 2026-12-09 | — | Respuestas del dueño: tipos confirmados (+ `cliente` para EvenProd, "· demo" en los laborales), roles, botón GitHub descartado (`enlaceGithub` se borra), `historia` opcional, id de Formspree `xyejkwoz`, borradores del caso de estudio (2.8) | *(pendiente)* |
+| 2026-12-09 | 4.1 | Tipos `TipoProyecto` y `CasoEstudio` (+ `historia?`, − `enlaceGithub`); los 8 proyectos con tipo, rol y caso de estudio (borradores 2.8 tal cual); Clickbot sin "Mi rol" en la descripción; `ProjectsSection` con `ETIQUETAS_TIPO`, `TITULOS_CASO` y el componente local `EtiquetaTipo`, caso de estudio como `<dl>` (3 filas en la grilla, 3 columnas en la estrella). Revisión visual aprobada por el dueño | *(pendiente)* |
+| 2026-12-09 | 4.2 | `idFormularioContacto` en tipo y datos; nuevo `ui/FormularioContacto.tsx` (campos controlados, `EstadoEnvio`, `fetch` a Formspree con clave `email`, honeypot `_gotcha`, zona `aria-live` fija); `ContactSection` en grilla 5/7 desde `lg` (formulario primero en celular, `text-left`) y botón de correo pasa a secundario. Sin el texto opcional "Respondo en menos de 48 h" | *(pendiente)* |
+| 2026-12-09 | 4.2 | Ajuste visual pedido por el dueño: el formulario va en un panel de vidrio y los campos son semitransparentes (`bg-superficie-alta/60`, se vuelven sólidos al escribir; borde violeta suave al pasar el mouse). El primer vidrio (oscuro, copiado de la Navbar) no se notaba porque detrás no había nada que desenfocar → vidrio con tinte claro (`from-texto/8 to-texto/2`), `backdrop-blur-xl`, borde `acento/30` y 2 manchas violetas decorativas detrás (`aria-hidden`, en `ContactSection`). Además: Nombre y Correo lado a lado desde `sm`, botón a todo el ancho y etiquetas en mono/mayúsculas | *(pendiente)* |
+| 2026-12-09 | — | Fase cerrada: 4.1 y 4.2 verificadas por el dueño; estado del spec → implementado | *(pendiente)* |
+| 2026-12-09 | 4.1 | Roles acortados (decisión del dueño): se quita "(proyecto completo)" por ser muy largo en la card; Clickbot mantiene "(equipo Scrum)" | *(pendiente)* |
 
 ---
 
 ## 6. Pendientes y notas para retomar
 
-- **Antes de la 4.1:** ✅ tipos, roles y borradores (2.8) listos. Pendiente para después (no bloquea): el dueño reemplazará los textos ⚠️ por los datos reales.
-- **Antes de la 4.2:** ✅ id de Formspree listo (`xyejkwoz`).
+- **4.1 terminada.** Pendiente para después (no bloquea): el dueño reemplazará los textos ⚠️ de los casos de estudio por los datos reales, directo en `proyectos.data.ts`.
+- **4.2 terminada.** Queda solo un envío de prueba desde el sitio publicado en Netlify, después del merge. El texto opcional "Respondo en menos de 48 h" no se puso: agregarlo solo si es verdad (columna izquierda de `ContactSection`).
 - **Se conecta con la Fase 5** (`specs/fase-5-pagina-proyecto.md`, página por proyecto): `descripcion`, `casoEstudio` y la `historia` opcional son el contenido de esa página.
 - **Se conecta con "Ideas para después" del ROADMAP:** reordenar las secciones (Proyectos antes que Trayectoria) tiene más sentido cuando los proyectos ya cuentan su historia.
 - Siguiendo la preferencia del dueño, la verificación es **visual + typecheck** (sin Lighthouse ni auditorías automáticas).

@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
 import { LazyMotion, MotionConfig } from 'motion/react';
+import { Routes, Route, Navigate } from 'react-router';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
+import { ProyectoPage } from './pages/ProyectoPage';
 import { iniciarScrollSuave } from './lib/scrollSuave';
 
 /**
@@ -22,6 +24,10 @@ import { iniciarScrollSuave } from './lib/scrollSuave';
  *
  * SCROLL SUAVE (Fase 3.3): el useEffect de abajo enciende Lenis una vez al cargar
  * (ver src/lib/scrollSuave.ts) y lo apaga si App desaparece.
+ *
+ * RUTAS (Fase 5): en vez de mostrar siempre <HomePage />, un <Routes> elige qué
+ * página dibujar según la URL. La lista de rutas vive aquí, en un solo lugar.
+ * (El <BrowserRouter> que hace funcionar esto está en main.tsx.)
  * ============================================================================
  */
 // Carga DIFERIDA de las funciones de animación: import() pide el archivo
@@ -54,8 +60,21 @@ export const App: React.FC = () => {
       {/* Barra de navegación superior */}
       <Navbar />
 
-      {/* Contenido de la página */}
-      <HomePage />
+      {/* CONTENIDO SEGÚN LA URL (Fase 5): <Routes> mira la dirección actual y
+          dibuja SOLO el <Route> que coincide. Navbar y Footer quedan fuera, por
+          eso se ven en todas las páginas. */}
+      <Routes>
+        {/* "/" = página de inicio con todas las secciones */}
+        <Route path="/" element={<HomePage />} />
+
+        {/* "/proyectos/:id" = página de un proyecto. ":id" es un comodín:
+            /proyectos/tareo → ProyectoPage lee id = 'tareo' con useParams() */}
+        <Route path="/proyectos/:id" element={<ProyectoPage />} />
+
+        {/* "*" = cualquier otra dirección: vuelve al inicio.
+            replace = no deja la dirección equivocada en el historial ("Atrás") */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       {/* Pie de página */}
       <Footer />

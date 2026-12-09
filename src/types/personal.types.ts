@@ -73,6 +73,14 @@ export interface DatosPersonales {
   /** Correo de contacto */
   correo: string;
 
+  /**
+   * Id del formulario de Formspree (Fase 4.2): los mensajes del formulario de
+   * Contacto se envían a https://formspree.io/f/<este id> y llegan a tu correo.
+   * Sale del panel de formspree.io (formulario "portafolioweb").
+   * No es secreto: siempre queda visible en el navegador.
+   */
+  idFormularioContacto: string;
+
   /** Ruta al CV en PDF dentro de public/ */
   rutaCv: string;
 
