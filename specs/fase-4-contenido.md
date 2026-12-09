@@ -158,7 +158,8 @@ En celular: una columna (formulario primero, luego botones y redes).
 
 Escritos por Claude a partir de la `descripcion` actual de cada proyecto (2026-12-09). **No inventan cifras.**
 - Las líneas con ⚠️ **suponen algo** que la descripción no dice (el problema de origen o el efecto real). Revisa esas líneas antes de pasarlas a los datos.
-- Si una línea ⚠️ no es cierta, se cambia o se deja más general. No se publica una suposición.
+- Si una línea ⚠️ no es cierta, se cambia o se deja más general.
+- ✅ **Decisión del dueño (2026-12-09):** los borradores se usan **tal cual** como texto inicial (también las líneas ⚠️). El dueño los corregirá en `proyectos.data.ts` cuando tenga los datos reales; cambiarlos no toca el código.
 
 | Proyecto | Problema / Desafío | Solución / Cómo lo resolví | Resultado / Qué aprendí |
 |---|---|---|---|
@@ -202,7 +203,7 @@ src/
 
 ### ⬜ 4.1 Proyectos como mini casos de estudio ⭐⭐
 
-**Paso 0 — Reunir la información.** ✅ Tipos y roles confirmados (tabla 2.1). Repositorios: no se muestran (2.3). Falta **solo** revisar las líneas ⚠️ de los borradores (2.8): se puede hacer de a poco, porque los textos viven en `data/` y cambiarlos después no toca el código.
+**Paso 0 — Reunir la información.** ✅ Tipos y roles confirmados (tabla 2.1). Repositorios: no se muestran (2.3). Borradores (2.8) aceptados como texto inicial; el dueño los ajusta después en `data/`.
 
 **Paso 1 — Tipos** (`proyectos.types.ts`):
 1. Agregar `export type TipoProyecto = 'produccion' | 'cliente' | 'laboral' | 'academico' | 'practica';`
@@ -211,7 +212,7 @@ src/
 4. Actualizar el comentario de `rol` (deja de decir "aún no se muestra") y **borrar** `enlaceGithub`.
 
 **Paso 2 — Datos** (`proyectos.data.ts`):
-1. Completar `tipoProyecto`, `rol` y `casoEstudio` en los **8** proyectos con las tablas 2.1 y 2.8 (las líneas ⚠️ ya revisadas por el dueño).
+1. Completar `tipoProyecto`, `rol` y `casoEstudio` en los **8** proyectos con las tablas 2.1 y 2.8, copiando los borradores tal cual (decisión 2.8).
 2. Quitar "Mi rol: …" de la `descripcion` de Clickbot (2.3).
 3. `npm run typecheck`: si a algún proyecto le falta `tipoProyecto` o `casoEstudio`, TypeScript lo marca.
 
@@ -223,7 +224,7 @@ src/
 
 **Verificación:**
 - [ ] `npm run typecheck` sin errores.
-- [ ] Ninguna línea ⚠️ sin revisar pasó a los datos.
+- [ ] Los 8 proyectos tienen `tipoProyecto`, `rol` y `casoEstudio`.
 - [ ] Revisión visual en PC y celular: las cards de una fila siguen con la misma altura, el texto no se corta y la etiqueta de tipo se lee.
 - [ ] El filtro por categoría sigue funcionando y las animaciones de la Fase 3 siguen bien.
 - [ ] Prueba de los 10 segundos: mirar una card 10 s y poder decir "qué es y qué hizo él".
@@ -276,7 +277,7 @@ src/
 
 ## 6. Pendientes y notas para retomar
 
-- **Antes de la 4.1:** ✅ tipos y roles confirmados. Solo queda revisar las líneas ⚠️ de los borradores (2.8).
+- **Antes de la 4.1:** ✅ tipos, roles y borradores (2.8) listos. Pendiente para después (no bloquea): el dueño reemplazará los textos ⚠️ por los datos reales.
 - **Antes de la 4.2:** ✅ id de Formspree listo (`xyejkwoz`).
 - **Se conecta con la Fase 5** (`specs/fase-5-pagina-proyecto.md`, página por proyecto): `descripcion`, `casoEstudio` y la `historia` opcional son el contenido de esa página.
 - **Se conecta con "Ideas para después" del ROADMAP:** reordenar las secciones (Proyectos antes que Trayectoria) tiene más sentido cuando los proyectos ya cuentan su historia.

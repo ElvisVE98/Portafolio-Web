@@ -3,8 +3,8 @@
 # AutoCreateBranch — controls whether /spec-impl creates the git branch automatically.
 #   true  → /spec-impl creates and switches to spec-NN-slug without asking
 #   false → /spec-impl asks for [y/N] confirmation before creating the branch
-# Elegido por el dueño (2026-12-09): false, para decidir él si trabaja en main o en una rama.
-AutoCreateBranch: false
+# Elegido por el dueño (2026-12-09): true. Regla del proyecto: SIEMPRE se trabaja en una rama, nunca en main.
+AutoCreateBranch: true
 
 # AutoCommitSteps — controls whether /spec-impl commits each finished step.
 #   false (default) → /spec-impl never commits; committing is up to you
