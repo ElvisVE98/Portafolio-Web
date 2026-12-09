@@ -13,11 +13,11 @@
 2. **Hacer:** escribir el cambio con comentarios que expliquen qué es cada cosa.
 3. **Verificar tipos:** `npm run typecheck` (no debe mostrar errores).
 4. **Verlo funcionar:** `npm run dev` y revisar en el navegador, también en tamaño celular (F12 → ícono de celular).
-5. **Documentar:** actualizar el spec de la fase en `spec/` (estado de la tarea, archivos tocados y registro de cambios).
+5. **Documentar:** actualizar el spec de la fase en `specs/` (estado de la tarea, archivos tocados y registro de cambios).
 6. **Guardar:** un commit por tarea (código + spec juntos), con un mensaje que diga qué se hizo.
 7. **Cerrar:** marcar la tarea con `[x]` aquí y, si se aprendió un patrón nuevo, agregarlo a `ARQUITECTURA_FRONTEND_GUIA.md`.
 
-> 📂 Cada fase tiene su documento detallado en [`spec/`](spec/README.md): una fase = un spec.
+> 📂 Cada fase tiene su documento detallado en [`specs/`](specs/README.md): una fase = un spec.
 
 ---
 
@@ -69,7 +69,7 @@
 
 *Objetivo: dejar atrás el "look genérico de IA" (negro + degradado morado→fucsia + brillos en todo).*
 
-> 📄 **Detalle completo de esta fase:** [`spec/fase-1-identidad-visual.md`](spec/fase-1-identidad-visual.md)
+> 📄 **Detalle completo de esta fase:** [`specs/fase-1-identidad-visual.md`](specs/fase-1-identidad-visual.md)
 
 - [x] **1.1 Elegir la paleta** ⭐
   - **Hecho:** **paleta B (violeta + lima)** con el violeta en 3 tonos por contraste (`acento` para rellenos, `acento-suave` para texto sobre oscuro, `acento-fuerte` para texto sobre claro), tipografía **Bricolage Grotesque** para títulos y tokens con **nombres en español** (`bg-fondo`, `text-acento-suave`...). Tabla de tokens en el spec.
@@ -123,13 +123,13 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 | Acento secundario | `#FF7A5C` | Coral, para llamadas a la acción |
 *Tipografía sugerida para títulos: **Bricolage Grotesque** o **Fraunces**.*
 
-> ✅ **Decisión (2026-12-08): opción B**, con ajustes de contraste. Ver `spec/fase-1-identidad-visual.md`, secciones 2 y 3.
+> ✅ **Decisión (2026-12-08): opción B**, con ajustes de contraste. Ver `specs/fase-1-identidad-visual.md`, secciones 2 y 3.
 
 ---
 
 ## ⚡ Fase 2 — Calidad profesional
 
-> 📄 **Detalle completo de esta fase:** [`spec/fase-2-calidad-profesional.md`](spec/fase-2-calidad-profesional.md)
+> 📄 **Detalle completo de esta fase:** [`specs/fase-2-calidad-profesional.md`](specs/fase-2-calidad-profesional.md)
 
 - [x] **2.1 Optimizar imágenes** ⭐
   - **Hecho:** originales movidos a `recursos-originales/` (no se publican) y script `npm run optimizar-imagenes` (con `sharp`) que genera versiones `.webp` al tamaño justo: **5 MB → 212 KB (−96%)**. `loading="lazy"` en las capturas de proyectos.
@@ -147,6 +147,8 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 ## 🎬 Fase 3 — Movimiento
 
+> 📄 **Detalle completo de esta fase:** [`specs/fase-3-movimiento.md`](specs/fase-3-movimiento.md)
+
 - [x] **3.1 Instalar Motion y animar la entrada de las secciones al hacer scroll** ⭐⭐
   - Librería: [`motion`](https://motion.dev/) (antes llamada framer-motion). Respetando `prefers-reduced-motion`.
   - **Hecho:** componente `ui/Aparecer.tsx` (Hero al cargar, en cascada; el resto al hacer scroll). Motion cargado en diferido (+15 KB al inicio). Se anima con `transform` para no bloquear el celular.
@@ -162,13 +164,16 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 ## 💼 Fase 4 — Contenido que convence
 
+> 📄 **Detalle completo de esta fase:** [`specs/fase-4-contenido.md`](specs/fase-4-contenido.md) (manda el spec si algo de aquí no coincide)
+
 - [ ] **4.1 Proyectos como mini casos de estudio** ⭐⭐
-  - Estructura **Problema → Solución → Resultado** (con números si los hay). Nuevos campos en `types/proyectos.types.ts` (`problema`, `solucion`, `resultado`) y por fin se muestran `rol` y `enlaceGithub`.
-  - **En la card va un mini detalle** (3 líneas cortas, se entiende en 10 segundos). La historia completa va en la página dedicada de la Fase 5.1, así que conviene escribir desde ya un poco más de lo que se muestra.
+  - Estructura **Problema → Solución → Resultado** (con números si los hay). Nuevos campos en `types/proyectos.types.ts`: `casoEstudio` (`problema`, `solucion`, `resultado`), `tipoProyecto` e `historia` (reservado para la 5.1); y por fin se muestran `rol` y `enlaceGithub`.
+  - **En la card va un mini detalle** (3 líneas cortas, se entiende en 10 segundos). La historia completa va en la página dedicada de la Fase 5 (campo opcional `historia`).
   - **Ser honesto con el tipo de proyecto** (eso suma credibilidad, no la resta). Dos formas de contarlo:
-    - **Proyectos reales:** *V&L Group* (sitio de una empresa, en producción), *InventaFlow* y *Resolva* (hechos en el trabajo, con una problemática real). Problema real → qué construiste → qué cambió (tiempo ahorrado, procesos que se ordenaron, cuántas personas lo usan).
-    - **Proyectos de práctica:** el resto (Tareo, Mercado Local, FinChile, EvenProd...). Se cuentan como **desafío técnico**: "quería aprender X, así que me propuse resolver Y" → qué decisiones tomaste → qué aprendiste. Se les puede plantear una problemática creíble (p. ej. "organizar tareas de un equipo pequeño"), sin inventar usuarios ni cifras.
-    - Idea: una etiqueta visible en la card, `En producción` / `Proyecto laboral` / `Proyecto de práctica`, como un campo nuevo `tipoProyecto`.
+    - **Proyectos reales:** *V&L Group* (sitio de una empresa, en producción), *InventaFlow* y *Resolva* (hechos en el trabajo, con una problemática real; el link es una versión demo), *EvenProd* (para una empresa real, aún sin uso). Problema real → qué construiste → qué cambió (tiempo ahorrado, procesos que se ordenaron, cuántas personas lo usan).
+    - **Proyectos de práctica:** Tareo, Mercado Local y FinChile. Clickbot es **académico** (proyecto en equipo con Scrum). Se cuentan como **desafío técnico**: "quería aprender X, así que me propuse resolver Y" → qué decisiones tomaste → qué aprendiste. Se les puede plantear una problemática creíble (p. ej. "organizar tareas de un equipo pequeño"), sin inventar usuarios ni cifras.
+    - Una etiqueta visible en la card con el campo nuevo `tipoProyecto`: `En producción` / `Proyecto para cliente` / `Proyecto laboral · demo` / `Proyecto académico` / `Proyecto de práctica`.
+    - Sin botón de GitHub (decisión 2026-12-09): `enlaceGithub` se borra del tipo.
 - [ ] **4.2 Formulario de contacto real** ⭐⭐
   - Con Formspree (sin backend propio). **Aprendes:** formularios controlados con `useState` y envío con `fetch`.
 
@@ -176,9 +181,12 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 ## 🚀 Fase 5 — Avanzado
 
-- [ ] **5.1 Página de detalle por proyecto** ⭐⭐⭐ — con `react-router`.
-- [ ] **5.2 Versión en inglés** ⭐⭐⭐ — los archivos de `data/` en dos idiomas.
-- [ ] **5.3 (Si hace falta) shadcn/ui** ⭐⭐ — solo si se necesita un modal, pestañas o un menú accesible.
+> 📄 **Detalle completo de esta fase:** [`specs/fase-5-pagina-proyecto.md`](specs/fase-5-pagina-proyecto.md)
+
+- [ ] **5.1 Página de detalle por proyecto** ⭐⭐⭐ — con `react-router` (`/proyectos/<id>`).
+  - **Aprendes:** qué es una SPA, `Routes` / `Route` / `Link` / `useParams`, y por qué Netlify necesita `_redirects`.
+- ~~**5.2 Versión en inglés**~~ — **fuera** (2026-12-09): duplica todo el contenido y cada cambio habría que hacerlo dos veces.
+- ~~**5.3 shadcn/ui**~~ — **descartada** (2026-12-09): el sitio ya tiene sus propios componentes y no necesita modal ni pestañas.
 
 ---
 

@@ -235,11 +235,11 @@ src/
 
 | Fecha | Tarea | Qué se hizo | Commit |
 |---|---|---|---|
-| 2026-12-08 | — | Spec creado con el plan de la fase | *(pendiente)* |
-| 2026-12-08 | 3.1 | `motion` instalado; `ui/Aparecer.tsx` + `lib/funcionesMotion.ts` nuevos; Hero en cascada al cargar; títulos, empleos, proyectos, certificaciones y contacto al hacer scroll. Motion en diferido (JS inicial 76 → 91 KB gzip). Animación con `transform` como texto (con `y` sumaba ~400 ms de TBT) | *(pendiente)* |
-| 2026-12-08 | 3.1 (arreglo) | Comentarios con `//` dentro de `<Aparecer>` se mostraban como texto en las cards de Proyectos y Certificaciones (y las estiraban). Pasados a `{/* */}` | *(pendiente)* |
-| 2026-12-08 | 3.2 | Hook `useSeccionActiva` (IntersectionObserver con franja central y limpieza). La Navbar marca el enlace activo: rayita violeta que crece (PC), barrita izquierda (celular) y `aria-current` | *(pendiente)* |
-| 2026-12-08 | 3.3 | Lenis: `lib/scrollSuave.ts` nuevo (rueda con lerp, enlaces y "volver arriba" con 1,1 s + easeInOutCubic; apagado con "reducir movimiento"); se quitó `scroll-smooth` de `index.html`. **Fase 3 terminada** | *(pendiente)* |
+| 2026-12-08 | — | Spec creado con el plan de la fase | `8aa2563` |
+| 2026-12-08 | 3.1 | `motion` instalado; `ui/Aparecer.tsx` + `lib/funcionesMotion.ts` nuevos; Hero en cascada al cargar; títulos, empleos, proyectos, certificaciones y contacto al hacer scroll. Motion en diferido (JS inicial 76 → 91 KB gzip). Animación con `transform` como texto (con `y` sumaba ~400 ms de TBT) | `8aa2563` |
+| 2026-12-08 | 3.1 (arreglo) | Comentarios con `//` dentro de `<Aparecer>` se mostraban como texto en las cards de Proyectos y Certificaciones (y las estiraban). Pasados a `{/* */}` | `8aa2563` |
+| 2026-12-08 | 3.2 | Hook `useSeccionActiva` (IntersectionObserver con franja central y limpieza). La Navbar marca el enlace activo: rayita violeta que crece (PC), barrita izquierda (celular) y `aria-current` | `8aa2563` |
+| 2026-12-08 | 3.3 | Lenis: `lib/scrollSuave.ts` nuevo (rueda con lerp, enlaces y "volver arriba" con 1,1 s + easeInOutCubic; apagado con "reducir movimiento"); se quitó `scroll-smooth` de `index.html`. **Fase 3 terminada** | `8aa2563` |
 
 ---
 

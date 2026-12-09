@@ -3,7 +3,7 @@
  * ARCHIVO: scripts/generar-imagen-compartir.mjs
  * PROPÓSITO: Genera public/og-image.jpg, la imagen que aparece al compartir el
  *            link del portafolio en LinkedIn, WhatsApp, etc. (Open Graph).
- *            (ROADMAP Fase 2.2 · detalle en spec/fase-2-calidad-profesional.md)
+ *            (ROADMAP Fase 2.2 · detalle en specs/fase-2-calidad-profesional.md)
  *
  * CÓMO SE USA:
  *   npm run generar-imagen-compartir

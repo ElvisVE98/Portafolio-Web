@@ -41,7 +41,7 @@ export const CertificationsSection: React.FC = () => {
   return (
     // id="certifications" es el ancla a la que salta el link "Certificaciones" del Navbar
     // Fondo base (bg-fondo). Ritmo del sitio: las secciones alternan fondo base y franja
-    // (bg-superficie/40). Ver spec/fase-1-identidad-visual.md, tarea 1.4
+    // (bg-superficie/40). Ver specs/fase-1-identidad-visual.md, tarea 1.4
     <section id="certifications" className="py-24 bg-fondo relative">
 
       {/* Contenedor que centra el contenido y limita el ancho máximo (max-w-6xl) */}

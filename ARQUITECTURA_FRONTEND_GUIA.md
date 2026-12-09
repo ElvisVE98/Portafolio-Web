@@ -311,7 +311,7 @@ Es la misma técnica con la que se hace un **modo claro / oscuro** completo (cam
 <a className="hover:shadow-brillo hover:-translate-y-0.5">  {/* sube y brilla al pasar el mouse */}
 ```
 
-> 📌 **Estado actual del portafolio (Fase 1 terminada):** todo el sitio usa tokens (paleta B "violeta + lima", ver `spec/fase-1-identidad-visual.md`). No queda ningún color, brillo ni degradado escrito a mano.
+> 📌 **Estado actual del portafolio (Fase 1 terminada):** todo el sitio usa tokens (paleta B "violeta + lima", ver `specs/fase-1-identidad-visual.md`). No queda ningún color, brillo ni degradado escrito a mano.
 
 **¿Clase de Tailwind o clase propia?** Busca el nombre con `Ctrl+Shift+F`. Si aparece definido en `index.css` con un punto (`.animate-marquee-left {`), es propia. Si no aparece en ningún lado, es de Tailwind.
 

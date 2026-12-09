@@ -19,7 +19,7 @@
 
 /* ==========================================================================
    1. TOKENS DE DISEÑO — Paleta B "Violeta + lima" (ROADMAP Fase 1)
-   Detalle y porqué de cada color: spec/fase-1-identidad-visual.md (secciones 2 y 3)
+   Detalle y porqué de cada color: specs/fase-1-identidad-visual.md (secciones 2 y 3)
 
    Un token es un color (o fuente) con NOMBRE PROPIO, definido UNA sola vez.
    Tailwind v4 lee cada variable --color-XXX de este bloque y crea solo las
@@ -128,7 +128,7 @@ body {
 /* will-change: transform le avisa al navegador que este elemento SOLO se va a
    desplazar. Así lo pinta una vez en su propia "capa" y la tarjeta gráfica la
    mueve, sin recalcular las 96 pastillas en cada cuadro. Lighthouse en celular
-   fue más estable con esto (spec/fase-2-calidad-profesional.md, tarea 2.4).
+   fue más estable con esto (specs/fase-2-calidad-profesional.md, tarea 2.4).
    Usarlo con cuidado: solo en elementos que de verdad se animan todo el tiempo. */
 
 /* Pausar todas las cintas cuando el mouse está encima del contenedor */
@@ -213,7 +213,7 @@ body {
 
 
 /* ==========================================================================
-   6. ACCESIBILIDAD (ROADMAP Fase 2.3 · detalle en spec/fase-2-calidad-profesional.md)
+   6. ACCESIBILIDAD (ROADMAP Fase 2.3 · detalle en specs/fase-2-calidad-profesional.md)
    ========================================================================== */
 
 /* --- 6.1 FOCO VISIBLE ---

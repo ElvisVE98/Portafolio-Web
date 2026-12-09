@@ -241,7 +241,7 @@ Regla: un degradado es premium **porque es escaso**. Si se agrega en más lugare
 
 | Fecha | Tarea | Qué se hizo | Commit |
 |---|---|---|---|
-| 2026-12-08 | 1.1 | Paleta B, tipografía y nombres de tokens decididos; se crea `spec/` | *(pendiente)* |
+| 2026-12-08 | 1.1 | Paleta B, tipografía y nombres de tokens decididos; se crea `specs/` | *(pendiente)* |
 | 2026-12-08 | 1.2 · paso 1 | `index.css` bloque 1: los tokens viejos (`brand-accent`, `bg-base`, `bg-surface`...) se reemplazan por los 13 de la paleta B. **Efecto esperado:** `bg-bg-base` de la Navbar deja de existir hasta el paso 3 | *(pendiente)* |
 | 2026-12-08 | 1.2 · paso 2 | `index.css` bloques 2, 4 y 5 con `var(--color-...)`: `body` (fondo + texto), scrollbar (riel = fondo, barra = acento, hover = acento-suave; antes el hover se apagaba a gris) y brillo de las cards con `color-mix(in srgb, var(--color-acento) 25%, transparent)`. **`index.css` ya no tiene colores escritos a mano** fuera de `@theme` | *(pendiente)* |
 | 2026-12-08 | 1.2 · paso 3 | `layout/Navbar.tsx`: 8 líneas a tokens (`bg-bg-base`→`bg-fondo`, `zinc-800/900`→`borde`, `white`→`texto`, `zinc-300`→`texto-suave`, `purple-300/400`→`acento-suave`, `zinc-900`→`superficie-alta`, `zinc-950`→`tinta`, `#09090b`→`fondo`). Se arregla el fondo de la barra al hacer scroll. **Quedan para la 1.6:** degradado `purple-400→fuchsia-500` del apellido y `hover:shadow-[...rgba...]` del botón CV. Nota "Colores →" agregada al encabezado | *(pendiente)* |

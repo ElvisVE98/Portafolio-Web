@@ -3,7 +3,7 @@
  * ARCHIVO: scripts/optimizar-imagenes.mjs
  * PROPÓSITO: Convierte las imágenes ORIGINALES (pesadas) a formato .webp,
  *            achicadas al tamaño en que realmente se ven en pantalla.
- *            (ROADMAP Fase 2.1 · detalle en spec/fase-2-calidad-profesional.md)
+ *            (ROADMAP Fase 2.1 · detalle en specs/fase-2-calidad-profesional.md)
  *
  * CÓMO SE USA:
  *   npm run optimizar-imagenes

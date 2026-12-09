@@ -13,7 +13,7 @@ Este portafolio es un **camino de aprendizaje de frontend**. El dueño está apr
 - Cuando pida guía, explicar sin editar el código para que lo escriba él; cuando pida que lo hagas tú, hacerlo y explicar después qué cambió.
 - Todo código nuevo va **bien comentado**: cada archivo de sección empieza con un bloque "MAPA VISUAL" y "¿DÓNDE SE EDITA EL CONTENIDO?"; cada bloque JSX lleva un comentario de qué es en pantalla. Mantener ese estilo.
 - El plan de mejoras está en `ROADMAP.md`, se avanza en orden y se marca cada tarea al terminarla.
-- **Una fase = un spec** en `spec/` (`spec/fase-N-nombre.md`, índice en `spec/README.md`). Antes de trabajar en una fase, leer su spec; al terminar cada tarea, actualizarlo (estado, archivos tocados, registro de cambios) en el mismo commit que el código. El spec de una fase nueva se crea al empezarla, con la misma estructura.
+- **Una fase = un spec** en `specs/` (`specs/fase-N-nombre.md`, índice en `specs/README.md`). Antes de trabajar en una fase, leer su spec; al terminar cada tarea, actualizarlo (estado, archivos tocados, registro de cambios) en el mismo commit que el código. El spec de una fase nueva se crea al empezarla, con la misma estructura.
 
 ## Comandos
 
@@ -87,7 +87,7 @@ Tailwind v4 mediante el plugin `@tailwindcss/vite` (sin `tailwind.config.js`). `
 
 **Fuentes** (cargadas en un solo `<link>` de Google Fonts en `index.html`): `font-titulo` = Bricolage Grotesque, **solo** en h1/h2/h3 y el nombre de la Navbar; `font-sans` = Outfit (texto, por defecto); `font-mono` = JetBrains Mono (fechas, etiquetas, botones).
 
-**Colores: solo tokens.** Paleta B "violeta + lima" (detalle en `spec/fase-1-identidad-visual.md`). Los 13 tokens del `@theme` tienen nombres en español y se eligen **por rol**, nunca escribir colores a mano (`purple-500`, `zinc-800`, `bg-[#...]`):
+**Colores: solo tokens.** Paleta B "violeta + lima" (detalle en `specs/fase-1-identidad-visual.md`). Los 13 tokens del `@theme` tienen nombres en español y se eligen **por rol**, nunca escribir colores a mano (`purple-500`, `zinc-800`, `bg-[#...]`):
 - Fondos: `fondo` (página), `superficie` (cards), `superficie-alta` (cajitas dentro de cards, botones secundarios), `claro` (secciones claras). Bordes: `borde`.
 - Texto: `texto` (títulos), `texto-suave` (párrafos), `texto-tenue` (fechas, secundarios), `tinta` (sobre fondo claro o sobre lima).
 - Violeta en 3 tonos: `acento` = **rellenos**; `acento-suave` = **texto/íconos sobre oscuro** (el `acento` como texto no da contraste); `acento-fuerte` = texto sobre claro.
