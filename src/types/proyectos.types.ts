@@ -37,7 +37,7 @@ export type CategoriaProyecto = 'todos' | 'fullstack' | 'frontend' | 'backend-da
  * - 'academico':  hecho en la carrera (en equipo, con metodología).
  * - 'practica':   hecho por cuenta propia para aprender.
  *
- * Los textos visibles de cada tipo están en ETIQUETAS_TIPO (ProjectsSection.tsx).
+ * Los textos visibles de cada tipo están en ETIQUETAS_TIPO (components/ui/EtiquetaTipo.tsx).
  */
 export type TipoProyecto = 'produccion' | 'cliente' | 'laboral' | 'academico' | 'practica';
 
@@ -47,7 +47,7 @@ export type TipoProyecto = 'produccion' | 'cliente' | 'laboral' | 'academico' | 
  *
  * Regla de honestidad: no se inventan usuarios, cifras ni clientes.
  * Los títulos de cada línea ("Problema", "Desafío"...) cambian según el tipo
- * y viven en TITULOS_CASO (ProjectsSection.tsx), no aquí.
+ * y viven en TITULOS_CASO (components/ui/CasoEstudio.tsx), no aquí.
  */
 export interface CasoEstudio {
   /** Qué necesidad o dolor existía (en prácticas: el desafío). Máximo ~110 caracteres */
@@ -91,7 +91,12 @@ export interface Proyecto {
   /** Mini caso de estudio de 3 líneas; en la grilla reemplaza a la descripción (obligatorio) */
   casoEstudio: CasoEstudio;
 
-  /** Párrafos largos con la historia completa. Opcional y aún no se muestra: lo usará la página de detalle de la Fase 5 */
+  /**
+   * Historia completa, un string por párrafo (opcional). Solo se ve en la página del
+   * proyecto (Fase 5), donde REEMPLAZA a la descripción. Guía: contexto → qué construiste
+   * y por qué → lo difícil → resultado y aprendizaje. ~4 párrafos, sin cifras inventadas
+   * ni datos internos de la empresa
+   */
   historia?: string[];
 
   /** Columnas con el detalle de arquitectura (solo proyecto estrella) */

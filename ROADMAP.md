@@ -185,8 +185,9 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 
 > 📄 **Detalle completo de esta fase:** [`specs/fase-5-pagina-proyecto.md`](specs/fase-5-pagina-proyecto.md)
 
-- [ ] **5.1 Página de detalle por proyecto** ⭐⭐⭐ — con `react-router` (`/proyectos/<id>`).
+- [x] **5.1 Página de detalle por proyecto** ⭐⭐⭐ — con `react-router` (`/proyectos/<id>`).
   - **Aprendes:** qué es una SPA, `Routes` / `Route` / `Link` / `useParams`, y por qué Netlify necesita `_redirects`.
+  - **Hecho:** `pages/ProyectoPage.tsx` (captura, caso de estudio, descripción e historia, detalle técnico y tecnologías), rutas en `App.tsx`, `public/_redirects`, "Ver caso completo →" en cada card, `ui/EtiquetaTipo.tsx` y `ui/CasoEstudio.tsx` compartidos, y Navbar que funciona desde cualquier página. Falta comprobar los criterios de aceptación del spec (el último, después de publicar en Netlify).
 - ~~**5.2 Versión en inglés**~~ — **fuera** (2026-12-09): duplica todo el contenido y cada cambio habría que hacerlo dos veces.
 - ~~**5.3 shadcn/ui**~~ — **descartada** (2026-12-09): el sitio ya tiene sus propios componentes y no necesita modal ni pestañas.
 
@@ -200,6 +201,7 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 - [ ] **Reordenar las secciones:** Hero → Proyectos → Trayectoria → Stack → Credenciales → Contacto. Las pruebas (proyectos) van primero y la cinta de logos baja. Toca solo `pages/HomePage.tsx` y los enlaces de la `Navbar`. ⭐
 - [ ] **Hero con una frase de valor** ("Construyo X para Y") y un botón "Ver proyectos" que baje directo a esa sección. ⭐
 - [ ] **Stack con más información:** separar "lo uso a diario" de "lo estoy aprendiendo" (la cinta puede quedar como decoración). ⭐⭐
+- [ ] **Íconos en las etiquetas de tecnologías de los proyectos** (idea surgida en la Fase 5, 2026-12-09): usar los `.svg` de `public/img/icons/` (los de la cinta, con su `rutaIcono` en `tecnologias.data.ts`). Antes hay que decidir: cómo se unen las `etiquetas` (texto libre, ej. `'Typescript'`) con los nombres de la cinta (ej. `'TypeScript'`); qué se muestra en las que no tienen ícono (Scrum, Gemini AI, REST API, Chart.js...); y si va solo en la página del proyecto o también en las cards. ⭐⭐
 
 ### Secciones nuevas
 - [ ] **Sección "Ahora" (Now):** qué estoy aprendiendo y construyendo este mes (este ROADMAP sirve como contenido). ⭐
@@ -218,6 +220,8 @@ El morado puede seguir siendo tu sello. Lo que lo hace ver genérico no es el co
 ## 📒 Bitácora de aprendizaje
 
 *Anotar aquí, en una línea, lo aprendido en cada tarea terminada.*
+
+- **Fase 5.1:** SPA y react-router en modo declarativo (`BrowserRouter`, `Routes` / `Route`, `Navigate`, `Link` vs `<a>`, `useParams`, `useLocation`), la regla `_redirects` de Netlify, los hooks siempre antes de un `return` temprano, `document.title` con `useEffect` + limpieza, una ruta como dependencia de un efecto, y "si algo se usa en 2 lugares, se vuelve un componente".
 
 - **Fase 3.3:** integrar una librería que controla el scroll (Lenis), estado compartido en un módulo (`lib/`) en vez de props, curvas de animación (*easing*) y por qué dos sistemas de scroll suave compiten entre sí.
 - **Fase 3.2:** `IntersectionObserver` (API del navegador), un hook propio con `useState` + `useEffect`, la función de limpieza (`disconnect`), por qué las dependencias del efecto deben ser estables (constantes fuera del componente) y `aria-current`.

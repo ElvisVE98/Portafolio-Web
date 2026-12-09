@@ -43,8 +43,8 @@ mi-proyecto/
 │   ├── pages/             📄 PANTALLAS (Página de Inicio, Detalle de proyecto)
 │   ├── hooks/             🪝 LÓGICA REUTILIZABLE (useCursorGlow, useScroll...)
 │   ├── assets/            🎨 RECURSOS INTERNOS procesados por Vite (imágenes importadas)
-│   ├── App.tsx            🚀 Componente Raíz de la Aplicación
-│   ├── main.tsx           ⚡ Punto de Entrada que monta React en el HTML
+│   ├── App.tsx            🚀 Componente Raíz: Navbar/Footer + lista de RUTAS
+│   ├── main.tsx           ⚡ Punto de Entrada que monta React (dentro de <BrowserRouter>)
 │   └── index.css          🎨 Estilos Globales, tokens @theme y animaciones
 │
 ├── index.html             🌐 El documento HTML único donde vive tu SPA
@@ -136,6 +136,53 @@ export const HomePage: React.FC = () => (
   </main>
 );
 ```
+
+---
+
+## 🧭 Patrón: Rutas con react-router (varias páginas en una SPA)
+
+Una **SPA** (aplicación de una sola página) descarga **un solo** `index.html`. Cuando cambia la dirección (URL), el navegador no pide otra página al servidor: React mira la URL y decide qué componente dibujar. Eso hace **react-router** con 4 piezas:
+
+| Pieza | Qué hace | Dónde está en este sitio |
+|---|---|---|
+| `BrowserRouter` | Vigila la URL y se la entrega a toda la app. Va UNA vez, por fuera de todo | `main.tsx` |
+| `Routes` + `Route` | La lista de rutas: dibuja SOLO el `Route` cuyo `path` coincide | `App.tsx` |
+| `Link` | Un enlace que cambia la URL **sin recargar** la página | "Ver caso completo →" de cada card |
+| `useParams` | Lee los comodines de la URL (`:id`) | `ProyectoPage.tsx` |
+
+```tsx
+// main.tsx: el "cerebro" envuelve toda la app
+<BrowserRouter>
+  <App />
+</BrowserRouter>
+
+// App.tsx: la lista de rutas. Lo que está FUERA de <Routes> se ve en todas las páginas
+<Navbar />
+<Routes>
+  <Route path="/" element={<HomePage />} />
+  <Route path="/proyectos/:id" element={<ProyectoPage />} />   {/* ":id" = comodín */}
+  <Route path="*" element={<Navigate to="/" replace />} />     {/* cualquier otra → inicio */}
+</Routes>
+<Footer />
+
+// ProjectsSection.tsx: Link en vez de <a>
+<Link to={`/proyectos/${proyecto.id}`}>Ver caso completo →</Link>
+
+// ProyectoPage.tsx: leer el comodín y buscar en los datos
+const { id } = useParams();                          // /proyectos/tareo → id = 'tareo'
+const proyecto = PROYECTOS.find((p) => p.id === id); // undefined si no existe
+```
+
+**`<Link>` o `<a>`:**
+- `<Link to="/proyectos/tareo">`: cambia de página **sin recargar**. Es instantáneo y no se pierde el estado. Se usa para ir a otra ruta de la app.
+- `<a href="/#projects">`: **recarga** el inicio y el navegador baja solo a la sección. Se usa a propósito desde la página de un proyecto, porque las secciones solo existen en el inicio.
+
+**Tres cosas que una SPA debe resolver a mano:**
+1. **El servidor.** Al abrir `/proyectos/tareo` directo, Netlify busca ese archivo, no existe y responde 404. Por eso existe `public/_redirects` (`/*  /index.html  200`): "para cualquier dirección, entrega `index.html` y que React decida".
+2. **El scroll.** Al cambiar de página con `Link`, el scroll queda donde estaba. La página nueva sube arriba en un `useEffect`.
+3. **El título de la pestaña.** Un solo `index.html` = un solo `<title>`. Cada página lo cambia en un `useEffect` con `document.title`, y lo devuelve en la limpieza.
+
+> 💡 **Los hooks van antes de cualquier `return`.** `ProyectoPage` tiene un `return` temprano ("No encontré ese proyecto"). Su `useEffect` va **arriba** de ese `if`, porque React reconoce cada hook por el orden en que se llama, y ese orden debe ser el mismo en cada dibujo.
 
 ---
 
@@ -370,6 +417,8 @@ dist
 | **Variable CSS (`--nombre`)** | Valor guardado en CSS que se lee con `var(--nombre)`; JavaScript puede cambiarlo en vivo. |
 | **Token de diseño** | Color, fuente o medida con nombre propio (`accent`, `surface`) definido una sola vez y usado en todo el sitio. |
 | **SPA (Single Page App)**| Aplicación web de una sola página que nunca recarga la pantalla por completo al navegar. |
+| **Ruta** | Una dirección de la app (`/`, `/proyectos/tareo`) asociada a un componente. En este sitio la lista está en `App.tsx`. |
+| **Comodín de ruta (`:id`)** | Parte de la URL que puede cambiar. `/proyectos/:id` sirve para todos los proyectos; `useParams()` dice qué se escribió ahí. |
 | **Vite** | La herramienta ultrarrápida que compila, recarga y prepara tu código React para producción. |
 | **Clean Code** | Código fácil de leer, fácil de entender y fácil de modificar por cualquier desarrollador. |
 

@@ -149,8 +149,16 @@ export const PROYECTOS: Proyecto[] = [
     casoEstudio: {
       problema: 'Los equipos, celulares y licencias asignados a cada colaborador se controlaban en planillas Excel.',
       solucion: 'Plataforma con historial de asignaciones, panel de administración y dashboard de costos por sucursal.',
-      resultado: 'Reemplazó las planillas: cada activo y su responsable quedan en un solo lugar.'
+      resultado: 'Centraliza en un solo lugar cada activo, su responsable y su historial de asignaciones.'
     },
+    // Historia completa (Fase 5): se muestra en la página del proyecto (/proyectos/inventaflow)
+    // en lugar de la descripción. Un string por párrafo.
+    historia: [
+      'En una empresa con varias sucursales, el inventario de activos TI (equipos, celulares, tablets y licencias) se llevaba en una planilla Excel mantenida a mano. No había historial de asignaciones, era difícil saber con certeza quién tenía qué y cada consulta de costos por sucursal se armaba manualmente. Una primera solución en SharePoint y Power Apps ordenó los datos, pero no permitía análisis ni consultas complejas, así que propuse dar el siguiente paso con una aplicación web propia.',
+      'La desarrollé de punta a punta, pensada para el equipo de soporte TI. Usé React, Express y PostgreSQL sobre Supabase, que entrega una base de datos administrada sin mantener un servidor. Dejé un solo nivel de acceso: el sistema era para un único equipo y agregar roles solo sumaba complejidad. El centro del sistema es el historial de asignaciones; el dashboard de costos por sucursal fue lo más valorado por la jefatura.',
+      'El mayor desafío fue el modelo de datos. Cada asignación tiene fecha de inicio y de término, y la que sigue abierta es la vigente: así un activo cambia de responsable sin perder su historia. Personas y activos nunca se borran, solo cambian de estado; si alguien se desvincula, sus asignaciones se cierran y sus activos quedan disponibles. Además, la carga del Excel original reveló RUT duplicados, equipos de taller registrados como personas y celulares asignados a exempleados. En vez de migrar datos sucios, planifiqué una limpieza previa y agregué validaciones, como el RUT único, para que no se repitiera.',
+      'La versión real ya está desplegada en la infraestructura de la empresa, y el equipo de soporte comenzará a usarla al terminar la limpieza de datos; la de este portafolio es una demo con datos ficticios. El sistema centraliza la información: permite ver al instante qué tiene asignado cada persona y el historial de cada activo. Aprendí que en un sistema así el modelo de datos pesa más que la interfaz, y que la limpieza de datos va antes que la tecnología.'
+    ],
     etiquetas: [
       'React',
       'TypeScript',

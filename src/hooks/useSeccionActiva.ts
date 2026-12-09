@@ -21,9 +21,15 @@ import { useEffect, useState } from 'react';
  *   │                      │  ← 50% inferior: se ignora
  *   └──────────────────────┘
  *   La sección que cruza esa franja es la "activa".
+ *
+ * SEGUNDO PARÁMETRO "ruta" (Fase 5): la página actual (ej: '/' o '/proyectos/tareo').
+ * Al ir a la página de un proyecto, las secciones del inicio desaparecen; al
+ * volver con "Atrás", React dibuja secciones NUEVAS. El observador seguiría
+ * vigilando las viejas (que ya no existen), así que la ruta entra en las
+ * dependencias del efecto: si cambia, el observador se apaga y se rehace.
  * ============================================================================
  */
-export function useSeccionActiva(idsSecciones: string[]): string {
+export function useSeccionActiva(idsSecciones: string[], ruta: string): string {
   // Id de la sección activa. Empieza en la primera (el Hero), que es la que se ve al cargar
   const [seccionActiva, setSeccionActiva] = useState(idsSecciones[0] ?? '');
 
@@ -60,9 +66,11 @@ export function useSeccionActiva(idsSecciones: string[]): string {
     //    observador; sin esto seguiría vigilando aunque la Navbar ya no exista.
     return () => observador.disconnect();
 
-    // [idsSecciones] = volver a ejecutar el efecto solo si cambia la lista de ids.
-    // Por eso la Navbar define la lista FUERA del componente (es siempre la misma).
-  }, [idsSecciones]);
+    // [idsSecciones, ruta] = volver a ejecutar el efecto solo si cambia la lista de ids
+    // (por eso la Navbar define la lista FUERA del componente: es siempre la misma)
+    // o si cambia la página (Fase 5: al volver al inicio hay que vigilar las secciones nuevas).
+    // En una página sin esas secciones (un proyecto), simplemente no encuentra nada que vigilar.
+  }, [idsSecciones, ruta]);
 
   return seccionActiva;
 }

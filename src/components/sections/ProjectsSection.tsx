@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { ExternalLink, FolderGit2, Layers, Image as ImageIcon } from 'lucide-react';
 import { PROYECTOS } from '../../data/proyectos.data';
-import { CasoEstudio, CategoriaProyecto, TipoProyecto } from '../../types/proyectos.types';
+import { CategoriaProyecto } from '../../types/proyectos.types';
 import { SectionTitle } from '../ui/SectionTitle';
 import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { Aparecer } from '../ui/Aparecer';
+import { EtiquetaTipo } from '../ui/EtiquetaTipo';
+import { CasoEstudio } from '../ui/CasoEstudio';
 
 /**
  * ============================================================================
@@ -15,91 +18,65 @@ import { Aparecer } from '../ui/Aparecer';
  * MAPA VISUAL (de arriba hacia abajo en pantalla):
  *   1. Título "Proyectos Destacados"  → <SectionTitle>
  *   2. CARD GRANDE del proyecto estrella (el que tiene esDestacado: true):
- *        insignia + etiqueta de tipo, botón "Ver Proyecto en Vivo", título, rol,
+ *        insignia + etiqueta de tipo, "Ver caso completo →" + botón "Ver Proyecto en Vivo", título, rol,
  *        descripción, caso de estudio en 3 columnas (Problema · Solución · Resultado),
  *        3 columnas de detalle técnico y etiquetas (#tag)
  *   3. Barra de filtros: "Explorar por Categoría" + botones (Todos, Full Stack...)
  *   4. GRILLA de proyectos (1 / 2 / 3 columnas). Una CARD por proyecto con:
  *        captura de pantalla, botón flotante al demo, categoría + etiqueta de tipo,
- *        título, rol, caso de estudio (3 filas) y etiquetas al pie
+ *        título, rol, caso de estudio (3 filas), "Ver caso completo →" y etiquetas al pie
  *
- *   Caso de estudio (Fase 4.1): 3 líneas por proyecto. Sus títulos cambian según el tipo:
- *     producción / cliente / laboral / académico → Problema · Solución · Resultado
- *     práctica                                   → Desafío · Cómo lo resolví · Qué aprendí
+ *   "Ver caso completo →" (Fase 5): <Link> a /proyectos/<id> → pages/ProyectoPage.tsx
+ *
+ *   Caso de estudio (Fase 4.1): 3 líneas por proyecto. Sus títulos cambian según el tipo
+ *   (ver ui/CasoEstudio.tsx).
  *
  * ¿DÓNDE SE EDITA EL CONTENIDO? → src/data/proyectos.data.ts
  *   (tipoProyecto, rol y casoEstudio de cada proyecto también están ahí).
- *   Los textos FIJOS de la interfaz (nombre de cada tipo, títulos del caso de estudio)
- *   están aquí abajo, en ETIQUETAS_TIPO y TITULOS_CASO.
+ *   Los textos FIJOS de la interfaz viven en sus componentes (Fase 5):
+ *     nombre de cada tipo         → ETIQUETAS_TIPO en ui/EtiquetaTipo.tsx
+ *     títulos del caso de estudio → TITULOS_CASO en ui/CasoEstudio.tsx
  * Capturas de pantalla → originales en recursos-originales/proyectos/ → npm run optimizar-imagenes
  *   (genera public/img/projects/*.webp; la ruta se escribe en proyectos.data.ts)
  *
  * ARCHIVOS CONECTADOS:
  *   - data/proyectos.data.ts   → los proyectos
- *   - types/proyectos.types.ts → CategoriaProyecto (los valores del filtro),
- *                                TipoProyecto y CasoEstudio (Fase 4.1)
+ *   - types/proyectos.types.ts → CategoriaProyecto (los valores del filtro)
  *   - ui/Card.tsx              → las tarjetas (aquí SIN efecto de luz: conBrillo={false},
  *                                para no teñir las capturas de pantalla)
- *   - ui/Badge.tsx             → insignia, etiqueta de tipo y etiquetas de tecnologías
+ *   - ui/Badge.tsx             → insignia y etiquetas de tecnologías
+ *   - ui/EtiquetaTipo.tsx      → etiqueta de tipo ("En producción"...) (Fase 5)
+ *   - ui/CasoEstudio.tsx       → las 3 líneas del caso de estudio (Fase 5)
  * ============================================================================
  */
 
-// ----------------------------------------------------------------------------
-// TEXTOS DE LA INTERFAZ (Fase 4.1)
-// Viven aquí (no en data/) porque son textos fijos de la pantalla, igual que
-// ICONOS_DATOS_RAPIDOS del Hero. "Record<TipoProyecto, ...>" obliga a tener una
-// entrada por CADA tipo: si mañana se agrega un tipo nuevo, TypeScript avisa aquí.
-// ----------------------------------------------------------------------------
-
 /**
- * Cómo se ve la etiqueta de cada tipo de proyecto.
- *   texto     = lo que dice la etiqueta
- *   variante  = color del <Badge> ('acento' = violeta, 'neutral' = gris)
- *   conPunto  = punto lima delante (la lima ya significa "activo" en el Hero)
+ * Enlace "Ver caso completo →" hacia la página del proyecto (/proyectos/<id>) (Fase 5).
+ * Lo usan la card estrella y cada card de la grilla.
+ *
+ * Es un <Link> de react-router y NO un <a>: <Link> cambia de página SIN recargar
+ * (React solo cambia lo que se ve), así que es instantáneo.
+ *
+ * Como el texto se repite en todas las cards, se agrega el nombre del proyecto
+ * solo para el lector de pantalla (sr-only): "Ver caso completo de Tareo".
  */
-const ETIQUETAS_TIPO: Record<
-  TipoProyecto,
-  { texto: string; variante: 'neutral' | 'acento'; conPunto: boolean }
-> = {
-  produccion: { texto: 'En producción', variante: 'neutral', conPunto: true },
-  cliente: { texto: 'Proyecto para cliente', variante: 'neutral', conPunto: false },
-  laboral: { texto: 'Proyecto laboral · demo', variante: 'acento', conPunto: false },
-  academico: { texto: 'Proyecto académico', variante: 'neutral', conPunto: false },
-  practica: { texto: 'Proyecto de práctica', variante: 'neutral', conPunto: false },
-};
-
-// Títulos de las 3 líneas del caso de estudio (uno por cada campo de CasoEstudio)
-type TitulosCaso = Record<keyof CasoEstudio, string>;
-
-// Los proyectos reales usan "Problema / Solución / Resultado"; los de práctica no
-// tienen un "resultado de negocio", así que cuentan el desafío y lo aprendido.
-const TITULOS_REALES: TitulosCaso = { problema: 'Problema', solucion: 'Solución', resultado: 'Resultado' };
-
-const TITULOS_CASO: Record<TipoProyecto, TitulosCaso> = {
-  produccion: TITULOS_REALES,
-  cliente: TITULOS_REALES,
-  laboral: TITULOS_REALES,
-  academico: TITULOS_REALES,
-  practica: { problema: 'Desafío', solucion: 'Cómo lo resolví', resultado: 'Qué aprendí' },
-};
-
-// Orden en que se muestran las 3 líneas del caso de estudio
-const LINEAS_CASO: (keyof CasoEstudio)[] = ['problema', 'solucion', 'resultado'];
-
-/**
- * Etiqueta del tipo de proyecto ("En producción", "Proyecto de práctica"...).
- * Componente pequeño de este archivo: lo usan la card estrella y las cards de la grilla.
- */
-const EtiquetaTipo: React.FC<{ tipo: TipoProyecto; tamano: 'sm' | 'md' }> = ({ tipo, tamano }) => {
-  const etiqueta = ETIQUETAS_TIPO[tipo];
-  return (
-    <Badge variante={etiqueta.variante} tamano={tamano}>
-      {/* Punto lima solo en "En producción". aria-hidden: es decorativo, el texto ya lo dice */}
-      {etiqueta.conPunto && <span className="w-1.5 h-1.5 rounded-full bg-lima" aria-hidden="true" />}
-      {etiqueta.texto}
-    </Badge>
-  );
-};
+const EnlaceCasoCompleto: React.FC<{ id: string; titulo: string }> = ({ id, titulo }) => (
+  <Link
+    to={`/proyectos/${id}`}
+    className="group/enlace inline-flex items-center gap-1 font-mono text-xs text-acento-suave hover:text-texto transition-colors"
+  >
+    Ver caso completo
+    <span className="sr-only"> de {titulo}</span>
+    {/* La flecha se corre un poco a la derecha al pasar el mouse (solo con motion-safe).
+        group/enlace = reacciona al hover de ESTE enlace, no al de la card entera */}
+    <span
+      aria-hidden="true"
+      className="transition-transform motion-safe:group-hover/enlace:translate-x-0.5"
+    >
+      →
+    </span>
+  </Link>
+);
 
 export const ProjectsSection: React.FC = () => {
   // Estado para la categoría de filtro seleccionada (empieza en 'todos').
@@ -169,17 +146,22 @@ export const ProjectsSection: React.FC = () => {
                   <EtiquetaTipo tipo={proyectoEstrella.tipoProyecto} tamano="md" />
                 </div>
 
-                {proyectoEstrella.enlaceDemo && (
-                  <a
-                    href={proyectoEstrella.enlaceDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo motion-safe:hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all font-mono"
-                  >
-                    <span>Ver Proyecto en Vivo</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
+                {/* Lado derecho: enlace a la página del proyecto (Fase 5) + botón al demo */}
+                <div className="flex flex-wrap items-center gap-4">
+                  <EnlaceCasoCompleto id={proyectoEstrella.id} titulo={proyectoEstrella.titulo} />
+
+                  {proyectoEstrella.enlaceDemo && (
+                    <a
+                      href={proyectoEstrella.enlaceDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl bg-texto hover:bg-superficie-alta hover:shadow-brillo motion-safe:hover:-translate-y-0.5 hover:text-texto text-tinta shadow-sm transition-all font-mono"
+                    >
+                      <span>Ver Proyecto en Vivo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Título, rol y descripción */}
@@ -196,21 +178,14 @@ export const ProjectsSection: React.FC = () => {
                 {proyectoEstrella.descripcion}
               </p>
 
-              {/* Caso de estudio (Fase 4.1): 3 columnas en PC (md:grid-cols-3), una debajo de otra
-                  en celular. <dl> = "lista de definiciones": cada <dt> es un título (Problema...)
-                  y su <dd> el texto. Así el lector de pantalla los anuncia como pares */}
-              <dl className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                {LINEAS_CASO.map((linea) => (
-                  <div key={linea}>
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-acento-suave mb-1">
-                      {TITULOS_CASO[proyectoEstrella.tipoProyecto][linea]}
-                    </dt>
-                    <dd className="text-xs sm:text-sm text-texto-suave leading-relaxed">
-                      {proyectoEstrella.casoEstudio[linea]}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              {/* Caso de estudio (Fase 4.1): 3 columnas en PC (enColumnas), una debajo de otra
+                  en celular. El componente está en ui/CasoEstudio.tsx */}
+              <CasoEstudio
+                caso={proyectoEstrella.casoEstudio}
+                tipo={proyectoEstrella.tipoProyecto}
+                enColumnas
+                className="mb-6"
+              />
 
               {/* Columnas de desglose técnico (caja oscura con 3 columnas).
                   Primer .map = una columna por cada elemento de columnasDetalle;
@@ -377,26 +352,22 @@ export const ProjectsSection: React.FC = () => {
                     )}
 
                     {/* Caso de estudio (Fase 4.1): reemplaza a la descripción en la card.
-                        3 filas: título chico en violeta + texto. Los títulos salen de TITULOS_CASO
-                        según el tipo (práctica → "Desafío / Cómo lo resolví / Qué aprendí").
-                        La descripción completa se guarda para la página de detalle (Fase 5) */}
-                    <dl className="space-y-3 mb-6">
-                      {LINEAS_CASO.map((linea) => (
-                        <div key={linea}>
-                          <dt className="font-mono text-[10px] uppercase tracking-wider text-acento-suave mb-0.5">
-                            {TITULOS_CASO[proyecto.tipoProyecto][linea]}
-                          </dt>
-                          <dd className="text-xs sm:text-sm text-texto-suave leading-relaxed">
-                            {proyecto.casoEstudio[linea]}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                        3 filas: título chico en violeta + texto (ui/CasoEstudio.tsx, sin enColumnas).
+                        La descripción completa se muestra en la página del proyecto (Fase 5) */}
+                    <CasoEstudio
+                      caso={proyecto.casoEstudio}
+                      tipo={proyecto.tipoProyecto}
+                      className="mb-6"
+                    />
                   </div>
                 </div>
 
-                {/* Etiquetas al pie de cada tarjeta */}
+                {/* Pie de cada tarjeta: enlace a su página (Fase 5) y, debajo, las etiquetas */}
                 <div className="p-6 pt-0">
+                  <div className="mb-4">
+                    <EnlaceCasoCompleto id={proyecto.id} titulo={proyecto.titulo} />
+                  </div>
+
                   <div className="flex flex-wrap gap-1.5 pt-4 border-t border-borde mt-auto">
                     {proyecto.etiquetas.map((tag) => (
                       <Badge key={tag} tamano="sm">{tag}</Badge>

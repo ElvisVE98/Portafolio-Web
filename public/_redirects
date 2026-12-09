@@ -1,0 +1,15 @@
+# _redirects — regla de Netlify para las rutas de React (Fase 5)
+# ============================================================================
+# El sitio es una SPA: existe un solo index.html y React decide qué mostrar
+# según la dirección (/, /proyectos/tareo...).
+#
+# Sin esta regla, al abrir o recargar /proyectos/tareo, Netlify busca un
+# archivo con ese nombre, no lo encuentra y responde "404".
+#
+# La regla dice: "para CUALQUIER dirección (/*), entrega /index.html con
+# código 200 (todo bien)". Los archivos que sí existen (imágenes, PDF,
+# robots.txt...) se siguen entregando normal: Netlify los busca primero.
+#
+# En `npm run dev` y `npm run preview` no hace falta: Vite ya lo hace solo.
+# ============================================================================
+/*    /index.html    200

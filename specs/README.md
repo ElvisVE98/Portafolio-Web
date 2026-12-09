@@ -17,7 +17,7 @@ Sirve para retomar el portafolio después de semanas o meses (o para que otra pe
 | 2 — Calidad profesional | [fase-2-calidad-profesional.md](fase-2-calidad-profesional.md) | ✅ Terminada |
 | 3 — Movimiento | [fase-3-movimiento.md](fase-3-movimiento.md) | ✅ Terminada |
 | 4 — Contenido que convence | [fase-4-contenido.md](fase-4-contenido.md) | ✅ Terminada |
-| 5 — Página de detalle por proyecto | [fase-5-pagina-proyecto.md](fase-5-pagina-proyecto.md) | 📝 Borrador (formato del skill `spec`) |
+| 5 — Página de detalle por proyecto | [fase-5-pagina-proyecto.md](fase-5-pagina-proyecto.md) | 🔧 Implementada (falta verificar los criterios de aceptación) |
 
 ## ¿Cómo se relaciona con los otros documentos?
 

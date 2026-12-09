@@ -113,7 +113,7 @@ Rol: Desarrollador full stack (proyecto completo)
 └──────────────────────────────────────────────────────────────┘
 [ Ver proyecto en vivo ↗ ]                     (si hay enlaceDemo)
 ┌ Problema ──────┐ ┌ Solución ──────┐ ┌ Resultado ─────┐   ← <CasoEstudio enColumnas />
-Sobre el proyecto: descripcion  (+ párrafos de historia, si hay)
+Sobre el proyecto: párrafos de historia (si hay) o, si no, descripcion
 Columnas técnicas (solo si tiene columnasDetalle, como Clickbot)
 #etiquetas de tecnologías                                   ← <Badge>
 ← Volver a proyectos
@@ -204,6 +204,18 @@ Columnas técnicas (solo si tiene columnasDetalle, como Clickbot)
 | Fecha | Paso | Qué se hizo | Commit |
 |---|---|---|---|
 | 2026-12-09 | — | Spec creado (borrador) con el formato del skill `spec` | *(pendiente)* |
+| 2026-12-09 | 1 | `npm install react-router` (instaló la **v8.5.3**, no la 7: la API declarativa es la misma). `src/main.tsx`: `<App />` envuelto en `<BrowserRouter>`. Archivos: `package.json`, `package-lock.json`, `src/main.tsx` | *(pendiente)* |
+| 2026-12-09 | 2 | `src/App.tsx`: `<HomePage />` reemplazado por `<Routes>` con `/` → `HomePage` y `*` → `<Navigate to="/" replace />`. Navbar y Footer quedan fuera de las rutas | *(pendiente)* |
+| 2026-12-09 | 3 | `public/_redirects` creado con la regla `/*    /index.html    200` (más comentarios `#`, que Netlify ignora). Comprobado que `npm run build` lo copia a `dist/` | *(pendiente)* |
+| 2026-12-09 | 4 | Nuevos `ui/EtiquetaTipo.tsx` (con `ETIQUETAS_TIPO`; props `tipo` y `tamano`) y `ui/CasoEstudio.tsx` (con `TITULOS_CASO`; props `caso`, `tipo`, `enColumnas` y `className` solo para márgenes, como el resto de `ui/`). `ProjectsSection` los usa; mismas clases, sin cambio visual. Comentarios corregidos en `Badge.tsx` y `proyectos.types.ts` | *(pendiente)* |
+| 2026-12-09 | 5 | Nuevo `pages/ProyectoPage.tsx` (esqueleto): `useParams` + `PROYECTOS.find`; si no existe, "No encontré ese proyecto" + enlace `/#projects`; si existe, solo el `h1`. Ya va dentro de `<main id="contenido">` con `pt-32` (la Navbar es fija). `App.tsx`: ruta `/proyectos/:id` | *(pendiente)* |
+| 2026-12-09 | 6 | `ProyectoPage.tsx` completa según el MAPA VISUAL: volver, tipo + categoría, `h1`, rol, captura en `Card` (o placeholder "Vista previa"), botón al demo, `<CasoEstudio enColumnas>` en `Card`, "Sobre el proyecto" (`descripcion` + `historia?`), "Detalle técnico" (si hay `columnasDetalle`), "Tecnologías" y volver. Subtítulos `h2` (columnas técnicas en `h3`). Encabezado y captura con `Aparecer alCargar`; el resto con `Aparecer` al hacer scroll. Diccionario local `NOMBRE_CATEGORIA` | *(pendiente)* |
+| 2026-12-09 | 7 | `lib/scrollSuave.ts`: nueva `irArribaAlInstante()` (Lenis `scrollTo(0, { immediate: true })` o `window.scrollTo(0, 0)`). `ProyectoPage`: `useEffect` con `[id]`, antes del `return` temprano, que sube arriba, cambia `document.title` a `"<título> — Elvis Velásquez"` y lo devuelve en la limpieza. Si el id no existe, solo sube (la pestaña conserva su título) | *(pendiente)* |
+| 2026-12-09 | 8 | `ProjectsSection.tsx`: componente interno `EnlaceCasoCompleto` (`<Link to="/proyectos/<id>">`, `font-mono text-xs text-acento-suave`, flecha que se corre con `motion-safe:`, nombre del proyecto en `sr-only` para que cada enlace sea distinto al lector de pantalla). Card estrella: a la izquierda de "Ver Proyecto en Vivo". Cards de la grilla: al pie, sobre las etiquetas | *(pendiente)* |
+| 2026-12-09 | — | Idea surgida en la revisión del Paso 8: íconos `.svg` en las etiquetas de tecnologías. **Fuera de alcance**; anotada en "Ideas para después" de `ROADMAP.md` | *(pendiente)* |
+| 2026-12-09 | 9 | `Navbar.tsx`: `useLocation()`; fuera de `/` los enlaces y el logo usan `/#seccion` y ningún enlace queda marcado como activo (no hay secciones a la vista). `hooks/useSeccionActiva.ts`: segundo parámetro `ruta`, agregado a las dependencias del efecto. Comprobado en el código de Lenis que solo intercepta enlaces de la misma ruta, así que `/#projects` desde un proyecto lo maneja el navegador. El Footer no necesita cambios (solo tiene "Volver arriba") | *(pendiente)* |
+| 2026-12-09 | 10 | Documentación: `CLAUDE.md` (2 páginas, bloque "Rutas", `_redirects`, `EtiquetaTipo` y `CasoEstudio` en `ui/`, `irArribaAlInstante`, `useSeccionActiva(ids, ruta)` y Navbar con `useLocation`); `ARQUITECTURA_FRONTEND_GUIA.md` (patrón de rutas, mapa de carpetas y glosario); `ROADMAP.md` (5.1 marcada + bitácora); `specs/README.md` (estado). Falta verificar los criterios de aceptación | *(pendiente)* |
+| 2026-12-09 | 6 (ajuste) | Decisión del dueño: "Sobre el proyecto" muestra **solo la `historia`** si existe y, si no, la `descripcion` (como dice la sección 3; el MAPA del Paso 6 decía "las dos"). Primera `historia` escrita: `inventaflow` (4 párrafos) y su `casoEstudio.resultado` suavizado ("Centraliza…", porque aún no está en uso). Comentarios de `proyectos.types.ts` y `CLAUDE.md` actualizados | *(pendiente)* |
 
 ---
 
